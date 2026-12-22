@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Foundations · Brevo Agent</title><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="../src/app/tokens.css"><link rel="stylesheet" href="../src/app/interaction.css">
+<style>
+body{margin:0;background:var(--color-bg);color:var(--color-text);font:var(--text-body)/var(--leading-body) var(--font-sans);-webkit-font-smoothing:antialiased}
+main{max-width:1160px;margin:auto;padding:48px 40px;display:grid;gap:48px}
+h1{font:600 var(--text-display)/var(--leading-display) var(--font-sans);margin:0;letter-spacing:-.01em}
+h2{font:600 var(--text-title)/var(--leading-title) var(--font-sans);margin:0 0 16px}
+p{margin:0}.m{color:var(--color-text-muted)}.c{font-size:var(--text-caption);line-height:var(--leading-caption);color:var(--color-text-muted)}
+.sw{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.sw>div>i{display:block;height:64px;border-radius:var(--radius-md);border:1px solid var(--color-divider);margin-bottom:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+table{border-spacing:16px 14px;margin-left:-16px}th{font:500 12px/18px var(--font-sans);color:var(--color-text-muted);text-align:left}
+.stack{display:grid;gap:12px;align-content:start}.line{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.demo{display:grid;grid-template-columns:var(--width-sidebar) 1fr;border:1px solid var(--color-border);border-radius:var(--radius-lg);overflow:hidden}
+.side{background:var(--color-sidebar);padding:16px 12px;display:grid;gap:4px;align-content:start}.side b{font-weight:600;padding:4px 12px 12px}
+.chat{padding:32px 40px;display:grid;gap:20px}.bubble{justify-self:end;background:var(--color-fill-1);padding:10px 18px;border-radius:var(--radius-xl)}
+.composer{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 20px;border:1px solid var(--color-border);background:var(--color-surface);border-radius:var(--radius-xl)}
+.composer span{flex:1;color:var(--color-text-placeholder)}
+.step{display:flex;gap:10px;align-items:center;color:var(--color-text-muted);font-size:14px}.dot{width:8px;height:8px;border-radius:50%;background:var(--color-primary);animation:b 1.4s ease-in-out infinite}@keyframes b{50%{opacity:.35;transform:scale(.75)}}
+</style>
+<main>
+<header><h1>Foundations</h1><p class="m">Dark theme, quiet greys and one green. Solid green marks the main action only.</p></header>
+<section><h2>Color</h2><div class="sw" id="sw"></div></section>
+<section class="two"><div><h2>Type</h2><div class="stack">
+<p style="font:600 var(--text-display)/var(--leading-display) var(--font-sans);letter-spacing:-.01em">What should we do in Brevo?</p>
+<p style="font:600 var(--text-title)/var(--leading-title) var(--font-sans)">Action catalog</p>
+<p>I created the segment and found it in your list right after.</p>
+<p class="m" style="font-size:14px;line-height:20px">Uses your signed-in session. Not in the official API docs.</p>
+<p class="c">Checked today at 14:20</p><p style="font:14px/20px var(--font-mono)">POST /contacts/lists</p></div></div>
+<div><h2>How we write</h2><div class="stack m"><p>Say what happened, then what to do next.</p><p>Buttons name the action: “Create list”, not “Submit”.</p><p>Errors say how to fix them and never blame the person.</p><p>No technical words where a plain one works.</p></div></div></section>
+<section><h2>Interaction</h2><table id="states"></table>
+<div class="two" style="margin-top:16px"><div class="stack"><input class="field" placeholder="Paste your API key"><input class="field is-hover" value="Hover: only the border changes"><input class="field is-focus" value="Focus"><input class="field" aria-invalid="true" value="Wrong key"><p class="c" style="color:var(--color-danger-text)">Anthropic rejected this key. Check it and paste it again.</p></div>
+<div class="stack"><div class="line"><span class="badge">Public</span><span class="badge badge-accent">Private</span><span class="badge badge-info">Public and private</span></div><div class="line"><span class="badge badge-accent">✓ Verified</span><span class="badge">Not tested</span><span class="badge badge-warn">Sends messages</span><span class="badge badge-danger">Deletes data</span></div><p class="c">Every badge has its own words, so color is never the only clue.</p></div></div></section>
+<section><h2>Together</h2><div class="demo"><nav class="side"><b>Brevo Agent</b><a class="button button-secondary" style="margin-bottom:12px">New chat</a><a class="row">Catalog</a><a class="row" aria-current="page">VIP contacts segment</a><a class="row is-hover">Brevo discovery</a></nav>
+<div class="chat"><div class="bubble">Create a segment with my VIP contacts</div><div class="step"><i class="dot"></i>Planning next steps</div><p>I created the segment <b style="font-weight:600">VIP contacts</b> and confirmed it in your list.</p><div class="line"><span class="badge badge-accent">Private</span><span class="badge badge-accent">✓ Confirmed</span></div><div class="composer"><span>Ask for something in Brevo</span><button class="button button-primary">Send</button></div></div></div></section>
+</main>
+<script>
+sw.innerHTML=[['bg','Page'],['sidebar','Sidebar'],['surface','Cards and fields'],['fill-1','Quiet fill'],['fill-2','Stronger fill'],['primary','Main action'],['accent-bg','Green ground'],['accent-text','Green text'],['warn-text','Warning'],['danger-text','Danger'],['info-text','Information'],['text-muted','Secondary text']].map(([k,l])=>`<div><i style="background:var(--color-${k})"></i>${l}<div class="c">${k}</div></div>`).join('');
+const S=[['Normal',''],['Hover','is-hover'],['Pressed','is-pressed'],['Focus','is-focus'],['Disabled','','disabled'],['Loading','','aria-busy=true']];
+states.innerHTML='<tr><th></th>'+S.map(s=>`<th>${s[0]}</th>`).join('')+'</tr>'+[['primary','Primary','Create list'],['secondary','Secondary','Cancel'],['quiet','Quiet','Show details']].map(([v,n,t])=>`<tr><th>${n}</th>${S.map(s=>`<td><button class="button button-${v} ${s[1]}" ${s[2]||''}>${t}</button></td>`).join('')}</tr>`).join('');
+</script></html>

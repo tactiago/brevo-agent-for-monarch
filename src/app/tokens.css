@@ -1,0 +1,78 @@
+/**
+ * Design tokens, dark theme only. Structure adapted from deepseek-ai/chat-demo
+ * (MIT). Components use these roles and never raw values.
+ */
+:root {
+  color-scheme: dark;
+
+  /* Grounds: neutral greys with a slight green cast */
+  --color-bg: #131514;
+  --color-sidebar: #191c1a;
+  --color-surface: #212422;
+  --color-fill-1: #2a2e2b;
+  --color-fill-2: #353a37;
+  --color-overlay: rgb(5 8 6 / 0.62);
+
+  /* Text */
+  --color-text: #f3f5f3;
+  --color-text-muted: #adb5af;
+  --color-text-placeholder: #8a938d;
+  --color-text-disabled: #6a726d;
+
+  /* Lines and tints */
+  --color-border: rgb(255 255 255 / 0.11);
+  --color-border-hover: rgb(255 255 255 / 0.22);
+  --color-divider: rgb(255 255 255 / 0.07);
+  --color-tint-hover: rgb(255 255 255 / 0.05);
+  --color-tint-selected: rgb(255 255 255 / 0.09);
+  --color-tint-pressed: rgb(255 255 255 / 0.13);
+
+  /* Green: solid only on the primary action, as text elsewhere */
+  --color-primary: #45b777;
+  --color-primary-hover: #57c487;
+  --color-primary-pressed: #38a267;
+  --color-on-primary: #07150d;
+  --color-accent-text: #72cf99;
+  --color-accent-bg: #1c3126;
+  --color-focus: #72cf99;
+
+  /* Status */
+  --color-warn-text: #e6b566;
+  --color-warn-bg: #342b1b;
+  --color-danger-text: #f0908a;
+  --color-danger-bg: #3a2321;
+  --color-danger-action: #d9605a;
+  --color-info-text: #9db8e0;
+  --color-info-bg: #222b38;
+
+  /* Type */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --text-caption: 12px;  --leading-caption: 18px;
+  --text-small: 14px;    --leading-small: 20px;
+  --text-body: 16px;     --leading-body: 26px;
+  --text-title: 20px;    --leading-title: 28px;
+  --text-display: 30px;  --leading-display: 38px;
+
+  /* Space, 4px base */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-12: 48px;
+
+  /* Shape */
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-xl: 24px; --radius-full: 999px;
+  --shadow: 0 6px 20px rgb(0 0 0 / 0.28);
+  --shadow-strong: 0 20px 56px rgb(0 0 0 / 0.48);
+
+  /* Layout */
+  --width-sidebar: 264px;
+  --width-chat: 760px;
+  --width-page: 1080px;
+
+  /* Motion: opening is slower than closing */
+  --quick: 140ms; --fast: 220ms; --medium: 360ms;
+  --ease: cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --quick: 0ms; --fast: 0ms; --medium: 0ms; }
+}

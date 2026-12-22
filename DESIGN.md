@@ -49,6 +49,7 @@ Words: simple, beautiful. Never like: a generic AI site (gradients, glows, spark
 - 2026-12-21 — Own interface on CopilotKit's headless hooks, no OpenIntelligentUI fork — the fork needs Python and a second paid key.
 - 2026-12-21 — Green as the main color — Tiago's choice.
 - 2026-12-21 — Dark theme only — Tiago's choice; it also halves the states to check.
+- 2026-12-21 — Foundations approved (`src/app/tokens.css`, `src/app/interaction.css`, board in `design/foundations.html`): quiet greys, solid green only on the main action.
 
 ## Open questions
 
