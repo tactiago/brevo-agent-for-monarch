@@ -35,6 +35,24 @@ export function redactString(value: string): string {
     .replace(LONG_OPAQUE, REDACTED);
 }
 
+/**
+ * For results shown to the account owner in chat: secrets still go, but their
+ * own contacts stay readable. Never use this for anything that is committed.
+ */
+export function redactSecretsOnly(value: unknown, key = ""): unknown {
+  if (typeof value === "string") {
+    if (SECRET_KEY.test(key)) return REDACTED;
+    return value.replace(JWT, REDACTED).replace(KNOWN_KEYS, REDACTED);
+  }
+  if (Array.isArray(value)) return value.map((v) => redactSecretsOnly(v, key));
+  if (value && typeof value === "object") {
+    return Object.fromEntries(
+      Object.entries(value).map(([k, v]) => [k, redactSecretsOnly(v, k)]),
+    );
+  }
+  return value;
+}
+
 export function redactJson(value: unknown, key = ""): unknown {
   if (value === null || typeof value === "boolean") return value;
   if (SECRET_KEY.test(key) && typeof value !== "object") return REDACTED;
