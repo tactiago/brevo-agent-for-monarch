@@ -29,6 +29,9 @@ importers:
       ai:
         specifier: ^6.0.352
         version: 6.0.352(zod@3.25.76)
+      langsmith:
+        specifier: ^0.16.2
+        version: 0.16.2(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.1.9)(zod@3.25.76))(@opentelemetry/api@1.10.0)(openai@7.80.0(google-auth-library@10.9.1)(undici@6.29.2)(ws@8.23.4)(zod@3.25.76))(ws@8.23.4)
       lucide-react:
         specifier: ^1.94.0
         version: 1.94.0(@types/react@19.3.4)(react@19.3.1)

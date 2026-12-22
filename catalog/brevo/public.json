@@ -1,6 +1,6 @@
 {
  "product": "brevo",
- "generatedAt": "2026-12-22T01:23:06.812Z",
+ "generatedAt": "2026-12-22T01:56:10.442Z",
  "source": "https://api.brevo.com/v3/swagger_definition_v3.yml",
  "actions": [
   {
@@ -10916,7 +10916,7 @@
    "category": "Senders",
    "visibility": "public",
    "access": "api_key",
-   "risk": "write",
+   "risk": "sends",
    "deprecated": false,
    "request": {
     "method": "POST",
