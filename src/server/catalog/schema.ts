@@ -69,6 +69,21 @@ export const catalogActionSchema = z.object({
         source: z.enum(["docs", "capture"]),
         ref: z.string(),
         note: z.string().optional(),
+        /** Redacted record of one observed exchange. Shapes, never values. */
+        capture: z
+          .object({
+            at: z.string(),
+            screen: z.string(),
+            trigger: z.string().nullable(),
+            request: z.object({
+              method: z.string(),
+              url: z.string(),
+              headers: z.record(z.string()),
+              body: z.unknown(),
+            }),
+            response: z.object({ status: z.number(), schema: jsonSchema.nullable() }).nullable(),
+          })
+          .optional(),
       }),
     )
     .min(1),

@@ -44,6 +44,10 @@ export function createTools(context: {
   approve: Approver;
   fetch?: typeof fetch;
 }) {
+  const find = (id: string) => {
+    const action = getAction(id);
+    return action?.product === context.product.id ? action : null;
+  };
   return {
     search_catalog: tool({
       description:
@@ -53,7 +57,7 @@ export function createTools(context: {
         visibility: z.enum(["public", "private", "both"]).optional(),
       }),
       execute: async ({ query, visibility }) => {
-        const actions = searchActions(query, { visibility, limit: 8 }).map(summary);
+        const actions = searchActions(query, { product: context.product.id, visibility, limit: 8 }).map(summary);
         return actions.length
           ? { actions }
           : { actions, hint: "Nothing matched. Try a synonym or a broader word." };
@@ -64,10 +68,10 @@ export function createTools(context: {
         "Get the full contract of one action: input schema, examples, response and where its IDs come from. Always call this before execute_action.",
       inputSchema: z.object({ actionId: z.string() }),
       execute: async ({ actionId }) => {
-        const action = getAction(actionId);
+        const action = find(actionId);
         return action
           ? actionDetail(action)
-          : { error: "No action has this ID.", similar: searchActions(actionId, { limit: 3 }).map((a) => a.id) };
+          : { error: "No action has this ID.", similar: searchActions(actionId, { product: context.product.id, limit: 3 }).map((a) => a.id) };
       },
     }),
     execute_action: tool({
@@ -81,7 +85,7 @@ export function createTools(context: {
         body: z.unknown().optional(),
       }),
       execute: async ({ actionId, ...rest }, { abortSignal }) => {
-        const action = getAction(actionId);
+        const action = find(actionId);
         if (!action) return { ok: false, error: "No action has this ID. Use search_catalog." };
         // Some models send the body as a JSON string.
         const input = { ...rest };

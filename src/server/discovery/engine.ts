@@ -57,12 +57,12 @@ async function work(
   product: ProductProfile,
   options: { limits?: Partial<Limits>; model?: LanguageModel; headless?: boolean; scope?: "all" | "public" },
 ): Promise<void> {
-  run.event("phase", "Reading the official API documentation");
-  try {
+  if (product.openApiUrl) run.event("phase", "Reading the official API documentation");
+  if (product.openApiUrl) try {
     run.stats.publicActions = await discoverPublic(product);
     run.event("action", `${run.stats.publicActions} public actions in the catalog`, { found: run.stats.publicActions });
   } catch (error) {
-    run.stats.publicActions = listActions().filter((a) => a.visibility === "public").length;
+    run.stats.publicActions = listActions(product.id).filter((a) => a.visibility === "public").length;
     run.event("note", `Kept the saved public actions: ${(error as Error).message.slice(0, 160)}`);
   }
 
@@ -92,12 +92,12 @@ async function work(
   const drafts = buildDrafts(exchanges, {
     product: product.id,
     session,
-    publicActions: listActions().filter((a) => a.visibility === "public"),
+    publicActions: listActions(product.id).filter((a) => a.visibility === "public"),
     evidenceRef: `run:${run.id}`,
   });
   const found = await describeDrafts(drafts, {
     model,
-    similarPublic: (text) => searchActions(text, { visibility: "public", limit: 5 }),
+    similarPublic: (text) => searchActions(text, { product: product.id, visibility: "public", limit: 5 }),
     onUsage: (tokens) => { run.stats.tokens += tokens; },
   });
   const merged = mergeWithKnown(found);

@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 export const GET = handle(() => {
   const product = currentProduct();
   const llm = secretStatus("llm");
-  const actions = listActions();
+  const actions = listActions(product.id);
   return {
     product: {
       id: product.id,

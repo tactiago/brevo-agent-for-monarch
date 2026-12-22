@@ -43,7 +43,7 @@ export function seedCatalog(product = "brevo"): void {
 let cache: CatalogAction[] | null = null;
 let seeded = false;
 
-export function listActions(): CatalogAction[] {
+export function listActions(product?: string): CatalogAction[] {
   if (!seeded) {
     seeded = true;
     seedCatalog();
@@ -59,7 +59,7 @@ export function listActions(): CatalogAction[] {
       .map((row) => JSON.parse(String(row.json)) as CatalogAction);
     cacheVersion = version;
   }
-  return cache;
+  return product ? cache.filter((a) => a.product === product) : cache;
 }
 let cacheVersion = "";
 
@@ -86,9 +86,9 @@ function tokens(text: string): string[] {
  */
 export function searchActions(
   query: string,
-  filter: { visibility?: string; limit?: number } = {},
+  filter: { product?: string; visibility?: string; limit?: number } = {},
 ): CatalogAction[] {
-  const actions = listActions().filter(
+  const actions = listActions(filter.product).filter(
     (a) => !filter.visibility || a.visibility === filter.visibility,
   );
   const terms = [...new Set(tokens(query))].filter((t) => !STOP.has(t) || t === "add");
