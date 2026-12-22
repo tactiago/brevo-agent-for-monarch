@@ -31,9 +31,13 @@ export function detectProvider(key: string): Provider {
   throw new KeyError("We don't recognize this key. Use an Anthropic, OpenAI or Google key.");
 }
 
+// Explicit, so an ANTHROPIC_BASE_URL left in the shell cannot redirect the key.
+// Tests point it at a local fake.
+const ANTHROPIC_URL = process.env.BREVO_AGENT_TEST_ANTHROPIC_URL ?? "https://api.anthropic.com/v1";
+
 const LIST_MODELS: Record<Provider, (key: string) => [string, Record<string, string>]> = {
   anthropic: (key) => [
-    "https://api.anthropic.com/v1/models?limit=100",
+    `${ANTHROPIC_URL}/models?limit=100`,
     { "x-api-key": key, "anthropic-version": "2023-06-01" },
   ],
   openai: (key) => ["https://api.openai.com/v1/models", { authorization: `Bearer ${key}` }],
@@ -120,9 +124,9 @@ export async function verifyKey(
 export function createModel(provider: Provider, model: string, apiKey: string): LanguageModel {
   switch (provider) {
     case "anthropic":
-      return createAnthropic({ apiKey })(model);
+      return createAnthropic({ apiKey, baseURL: ANTHROPIC_URL })(model);
     case "openai":
-      return createOpenAI({ apiKey })(model);
+      return createOpenAI({ apiKey, baseURL: "https://api.openai.com/v1" })(model);
     case "google":
       return createGoogleGenerativeAI({ apiKey })(model);
   }

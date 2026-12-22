@@ -9,14 +9,16 @@
   },
   "scripts": {
     "dev": "COPILOTKIT_TELEMETRY_DISABLED=true NEXT_TELEMETRY_DISABLED=1 next dev -H 127.0.0.1",
-    "build": "next build",
+    "build": "COPILOTKIT_TELEMETRY_DISABLED=true NEXT_TELEMETRY_DISABLED=1 next build",
     "start": "COPILOTKIT_TELEMETRY_DISABLED=true NEXT_TELEMETRY_DISABLED=1 next start -H 127.0.0.1",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "vitest run tests/unit tests/integration",
     "spike:browser": "tsx scripts/spike/browser.ts",
-    "spike:replay": "tsx scripts/spike/replay.ts"
+    "spike:replay": "tsx scripts/spike/replay.ts",
+    "test:e2e": "pnpm build && vitest run tests/e2e"
   },
   "dependencies": {
+    "@ag-ui/core": "1.0.5",
     "@ai-sdk/anthropic": "^3.0.150",
     "@ai-sdk/google": "^3.0.156",
     "@ai-sdk/openai": "^3.0.150",

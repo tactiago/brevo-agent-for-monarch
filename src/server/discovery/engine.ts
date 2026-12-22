@@ -24,13 +24,16 @@ export function stopDiscovery(id: string): boolean {
   return true;
 }
 
+/** After a restart nothing is running, whatever the database says. */
+export const closeDeadRuns = () => closeOrphanRuns(active.__discovery?.id ?? null);
+
 /** Starts a run in the background and returns its ID right away. */
 export function startDiscovery(
   product: ProductProfile,
   options: { limits?: Partial<Limits>; model?: LanguageModel; headless?: boolean; scope?: "all" | "public" } = {},
 ): DiscoveryRun {
   if (active.__discovery) throw new BusyError("A discovery run is already in progress.");
-  closeOrphanRuns(null);
+  closeDeadRuns();
   const run = new DiscoveryRun(product.id);
   active.__discovery = run;
   void work(run, product, options)

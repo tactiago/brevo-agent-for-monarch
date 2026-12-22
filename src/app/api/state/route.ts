@@ -1,5 +1,6 @@
 import { listActions } from "@/server/catalog/store.ts";
 import { getSetting } from "@/server/db.ts";
+import { closeDeadRuns } from "@/server/discovery/engine.ts";
 import { signInState } from "@/server/discovery/sign-in.ts";
 import { latestRun } from "@/server/discovery/runs.ts";
 import { handle } from "@/server/http/respond.ts";
@@ -9,6 +10,7 @@ import { secretStatus } from "@/server/vault/vault.ts";
 export const dynamic = "force-dynamic";
 
 export const GET = handle(() => {
+  closeDeadRuns();
   const product = currentProduct();
   const llm = secretStatus("llm");
   const actions = listActions(product.id);
