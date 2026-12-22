@@ -1,0 +1,41 @@
+{
+  "name": "brevo-agent-for-monarch",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "spike:browser": "tsx scripts/spike/browser.ts",
+    "spike:replay": "tsx scripts/spike/replay.ts"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^3.0.150",
+    "@ai-sdk/google": "^3.0.156",
+    "@ai-sdk/openai": "^3.0.150",
+    "@copilotkit/react-core": "1.93.1",
+    "@copilotkit/runtime": "1.93.1",
+    "ai": "^6.0.352",
+    "next": "^16.5.3",
+    "playwright": "^1.66.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "yaml": "^2.9.1",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

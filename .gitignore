@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+
+# Secrets, sessions and raw captures never leave this machine
+.data/
+.env
+.env.*
+!.env.example
+*.har
