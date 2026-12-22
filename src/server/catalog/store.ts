@@ -27,7 +27,7 @@ export function upsertActions(actions: CatalogAction[]): void {
 
 /** Loads the versioned catalog when its files changed since the last start. */
 export function seedCatalog(product = "brevo"): void {
-  const dir = resolve("catalog", product);
+  const dir = resolve(/* turbopackIgnore: true */ "catalog", product);
   if (!existsSync(dir)) return;
   const files = readdirSync(dir).filter((f) => f.endsWith(".json")).sort();
   for (const file of files) {

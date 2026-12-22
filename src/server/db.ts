@@ -3,8 +3,9 @@ import { join, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 
 export function dataDir(): string {
-  const dir = resolve(process.env.BREVO_AGENT_DATA_DIR ?? ".data");
+  const dir = resolve(/* turbopackIgnore: true */ process.env.BREVO_AGENT_DATA_DIR ?? ".data");
   mkdirSync(dir, { recursive: true, mode: 0o700 });
+  chmodSync(dir, 0o700);
   return dir;
 }
 
