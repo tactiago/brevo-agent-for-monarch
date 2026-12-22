@@ -2,7 +2,7 @@
 
 > If this file and the code disagree, the code wins until the person decides. Note the conflict under Open questions.
 
-Status: draft, waiting for Tiago's approval.
+Status: approved by Tiago on 2026-12-21.
 
 ## Product
 
@@ -18,14 +18,14 @@ Technical reviewers who will not read a manual. English only. Plain, short sente
 
 ## Mood
 
-Words: simple, beautiful. Never like: (open, see Open questions).
+Words: simple, beautiful. Never like: a generic AI site (gradients, glows, sparkle icons), a copy of Brevo, neon green or a hacker look.
 
 ## Brand
 
 - Main color: green. It replaces the blue of the reference.
-- Starting point for the scale: the green already in the reference's tokens, `rgb(34,197,94)` at step 500 (assumed).
-- No logo and no use of Brevo's or Monarch's logo as our own (assumed).
-- Font: system sans (assumed).
+- Starting point for the scale: the green already in the reference's tokens, `rgb(34,197,94)` at step 500.
+- No logo and no use of Brevo's or Monarch's logo as our own.
+- Font: system sans.
 
 ## References
 
@@ -40,16 +40,16 @@ Words: simple, beautiful. Never like: (open, see Open questions).
 - Discovery shows its progress live.
 - The sidebar makes clear that chats use the catalog, and links to the catalog page to request a new search.
 - Public and private actions must be easy to tell apart, and never by color alone.
-- WCAG AA contrast and full keyboard use (assumed).
-- Laptop first, usable on a phone (assumed).
+- Dark theme only.
+- WCAG AA contrast and full keyboard use.
+- Laptop first, usable on a phone.
 
 ## Decisions log
 
 - 2026-12-21 — Own interface on CopilotKit's headless hooks, no OpenIntelligentUI fork — the fork needs Python and a second paid key.
 - 2026-12-21 — Green as the main color — Tiago's choice.
+- 2026-12-21 — Dark theme only — Tiago's choice; it also halves the states to check.
 
 ## Open questions
 
-- What should it never look like?
-- Light and dark, or light only?
-- Everything marked "(assumed)" above.
+- None.
