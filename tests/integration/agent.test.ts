@@ -131,6 +131,42 @@ describe("executor", () => {
     expect(headers["api-key"]).toBeUndefined();
     expect(result).toMatchObject({ ok: false, error: expect.stringMatching(/Sign in again/) });
   });
+
+  const signedInRead = () => {
+    const action = structuredClone(find("GET", "/account"));
+    Object.assign(action, { id: "test.private_read", access: "session", visibility: "private" });
+    action.request.baseUrl = "https://app.brevo.com";
+    return action;
+  };
+  const signIn = () => saveSecret("product_session", JSON.stringify({
+    origins: [], headers: {}, browser: { "user-agent": "Chrome of the person", "accept-language": "pt-BR" },
+    cookies: [{ name: "auth", value: "secret", domain: ".brevo.com", path: "/", expires: -1, secure: true }],
+  }));
+
+  it("uses the session as the browser that signed in, because Brevo ends it otherwise", async () => {
+    signIn();
+    const calls: Call[] = [];
+    await executeAction(signedInRead(), {}, { product: brevo, fetch: fakeFetch(calls) });
+    expect(calls[0]!.init.headers).toMatchObject({ "user-agent": "Chrome of the person", "accept-language": "pt-BR" });
+  });
+
+  it("forgets a session the product ended, but not one that only lacks permission", async () => {
+    signIn();
+    const denied = await executeAction(signedInRead(), {}, { product: brevo, fetch: fakeFetch([], 403, { error: "forbidden" }) });
+    expect(denied.error).toMatch(/answered 403/);
+    expect(secretStatus("product_session").saved).toBe(true);
+    const ended = await executeAction(signedInRead(), {}, { product: brevo, fetch: fakeFetch([], 403, { error: "auth_required", redirect: "https://login.brevo.com/?target=x" }) });
+    expect(ended.error).toMatch(/sign-in has ended/);
+    expect(secretStatus("product_session").saved).toBe(false);
+  });
+
+  it("accepts an empty required value, but not a missing one", () => {
+    const action = signedInRead();
+    action.request.inputSchema = { type: "object", required: [], properties: { query: { type: "object", properties: { folder_id: { type: "string" } }, required: ["folder_id"] } } };
+    expect(missingFields(action, { query: { folder_id: "" } })).toEqual([]);
+    expect(missingFields(action, {})).toEqual(["query.folder_id"]);
+    expect(missingFields(find("DELETE", "/contacts/{identifier}"), { path: { identifier: "" } })).toEqual(["path.identifier"]);
+  });
 });
 
 describe("agent tools", () => {

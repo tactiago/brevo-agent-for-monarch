@@ -133,6 +133,7 @@ export function buildDrafts(
     }
     if (parsed.some((p) => Object.keys(p.query).length)) {
       properties.query = objectSchema(parsed.map((p) => p.query), false);
+      if ((properties.query.required as string[] | undefined)?.length) required.push("query");
     }
     if (bodies.length) {
       properties.body = inferSchema(bodies);
