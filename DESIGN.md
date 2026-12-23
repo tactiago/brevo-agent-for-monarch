@@ -58,6 +58,7 @@ Words: simple, beautiful. Never like: a generic AI site (gradients, glows, spark
 - 2026-12-23 — Architecture page in the sidebar, with Archify diagrams that open in Live mode — Tiago's choice. The diagrams keep the Archify look.
 - 2026-12-23 — First run is one step per screen with a thin progress bar and no sidebar — Tiago's choice. Both keys are required, only the sign-in can be skipped. Vault keeps every field on one page for later changes.
 - 2026-12-23 — "Start over" at the end of Vault erases everything, including actions found on this computer, with no option to keep them — Tiago's choice. It asks once, in place, with "Keep everything" focused.
+- 2026-12-23 — Charts and other visuals are drawn in the conversation with CopilotKit Open Generative UI — Tiago asked for the same in-chat chart as OpenIntelligentUI. The OpenIntelligentUI fork stays out.
 
 ## Open questions
 

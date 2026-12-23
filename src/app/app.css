@@ -140,6 +140,8 @@ select.field { background-color: var(--color-surface); color: var(--color-text);
 .answer { display: grid; gap: var(--space-3); min-width: 0; }
 .answer:empty { display: none; }
 .answer > * { min-width: 0; }
+.answer.chart { width: 100%; }
+.answer.chart iframe { display: block; width: 100%; border: 0; background: transparent; }
 .step { display: flex; align-items: flex-start; gap: var(--space-2); padding: 0; border: 0; background: none; color: var(--color-text-muted); font: var(--text-small) / var(--leading-small) var(--font-sans); text-align: left; overflow-wrap: anywhere; }
 button.step { cursor: pointer; border-radius: var(--radius-sm); }
 button.step:hover { color: var(--color-text); }

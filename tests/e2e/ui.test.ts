@@ -16,6 +16,24 @@ beforeAll(async () => {
     if (lastUser.includes("reject")) return { status: 401 };
     if (lastUser.includes("limit")) return { status: 400, error: "You have reached your specified workspace API usage limits." };
     if (lastUser.includes("wait")) return { delayMs: 20_000, text: "Too late." };
+    if (lastUser.toLowerCase().includes("chart")) {
+      if (toolResults === 0) {
+        return {
+          tool: {
+            name: "generateSandboxedUi",
+            input: {
+              initialHeight: 160,
+              placeholderMessages: ["Drawing the chart"],
+              css: "body{margin:0;background:#131514;color:#f3f5f3;font:14px system-ui} .bar{width:28px;background:#45b777}",
+              html: "<body><p>Contacts per list</p><div style='display:flex;align-items:flex-end;gap:8px;height:80px'><div class='bar' style='height:80px' title='Sua primeira lista: 1'></div><div class='bar' style='height:4px' title='Other lists: 0'></div></div></body>",
+              jsFunctions: "",
+              jsExpressions: [],
+            },
+          },
+        };
+      }
+      return { text: "Here is the chart of contacts per list." };
+    }
     return [
       { tool: { name: "search_catalog", input: { query: "delete list" } } },
       { tool: { name: "get_action", input: { actionId: DELETE } } },
@@ -97,6 +115,15 @@ it("starts the next message empty after sending a ready-made idea", async () => 
   await page.getByPlaceholder("Ask for something else…").waitFor();
   expect(await page.getByRole("textbox").inputValue()).toBe("");
 }, 30_000);
+
+it("draws a chart in the conversation when asked", async () => {
+  await ask("Create a simple chart with contacts amount per list");
+  await page.getByText("Here is the chart of contacts per list.").waitFor();
+  const frame = page.locator(".messages iframe").first();
+  await frame.waitFor();
+  expect(await page.locator(".messages iframe").count()).toBeGreaterThan(0);
+  expect(fake.requests.some((raw) => raw.includes("generateSandboxedUi"))).toBe(true);
+}, 40_000);
 
 it("says what to do when the provider rejects the key mid-chat", async () => {
   await ask("reject this");

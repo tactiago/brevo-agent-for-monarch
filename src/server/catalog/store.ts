@@ -67,9 +67,20 @@ export function getAction(id: string): CatalogAction | null {
   return listActions().find((a) => a.id === id) ?? null;
 }
 
+/** `public` and `private` include actions labeled `both`; `both` keeps that label only. */
+function matchesVisibility(action: string, filter?: string): boolean {
+  if (!filter) return true;
+  if (filter === "public") return action === "public" || action === "both";
+  if (filter === "private") return action === "private" || action === "both";
+  return action === filter;
+}
+
 const STOP = new Set(
   "a an and the to of in on for with my me i him her it them this that is are be all please add new do can you from by into".split(" "),
 );
+
+/** Public titles say "Get"; private titles and people often say "List" or "Show". */
+const ALIAS: Record<string, string[]> = { get: ["list"], list: ["get"], show: ["get", "list"] };
 
 function tokens(text: string): string[] {
   return text
@@ -88,14 +99,13 @@ export function searchActions(
   query: string,
   filter: { product?: string; visibility?: string; limit?: number } = {},
 ): CatalogAction[] {
-  const actions = listActions(filter.product).filter(
-    (a) => !filter.visibility || a.visibility === filter.visibility,
-  );
-  const terms = [...new Set(tokens(query))].filter((t) => !STOP.has(t) || t === "add");
-  if (!terms.length) return actions.slice(0, filter.limit ?? 10);
+  const actions = listActions(filter.product).filter((a) => matchesVisibility(a.visibility, filter.visibility));
+  const raw = [...new Set(tokens(query))].filter((t) => !STOP.has(t) || t === "add");
+  const terms = [...new Set([...raw, ...raw.flatMap((term) => ALIAS[term] ?? [])])];
+  if (!raw.length) return actions.slice(0, filter.limit ?? 10);
   const docs = actions.map((action) => ({
     action,
-    title: tokens(action.title),
+    title: tokens(`${action.title} ${action.category}`),
     meta: tokens(`${action.id} ${action.category} ${action.request.path}`),
     body: tokens(action.description.slice(0, 600)),
   }));
@@ -109,7 +119,7 @@ export function searchActions(
     .map(({ action, title, meta, body }) => {
       let score = 0;
       for (const term of terms) {
-        const weight = idf.get(term)!;
+        const weight = idf.get(term)! * (raw.includes(term) ? 1 : 0.55);
         if (title.includes(term)) score += (4 * weight) / (1 + title.length / 8);
         if (meta.includes(term)) score += (1.5 * weight) / (1 + meta.length / 16);
         if (body.includes(term)) score += (0.7 * weight) / (1 + body.length / 60);

@@ -1,7 +1,7 @@
 "use client";
 
 import type { Message } from "@ag-ui/core";
-import { useAgent, useCopilotKit, useRenderToolCall } from "@copilotkit/react-core/v2";
+import { useAgent, useCopilotKit, useRenderActivityMessage, useRenderToolCall } from "@copilotkit/react-core/v2";
 import { ArrowDown, RotateCw } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -30,6 +30,7 @@ export function Chat(props: { threadId: string; title: string; initialMessages: 
   const threads = useThreadList();
   const { titleOf } = useToolViews();
   const renderTool = useRenderToolCall();
+  const { renderActivityMessage } = useRenderActivityMessage();
   const [error, setError] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
   const [waiting, setWaiting] = useState(false);
@@ -123,6 +124,7 @@ export function Chat(props: { threadId: string; title: string; initialMessages: 
         <div className="messages" role="log" aria-label="Conversation">
           {messages.map((message) => {
             if (message.role === "user") return <div key={message.id} className="bubble">{textOf(message)}</div>;
+            if (message.role === "activity") return <div key={message.id} className="answer chart">{renderActivityMessage(message)}</div>;
             if (message.role !== "assistant") return null;
             const text = textOf(message);
             return (
@@ -172,14 +174,17 @@ function phase(messages: readonly Message[], results: Map<string, Message>, titl
   const last = messages.at(-1);
   if (!last || last.role === "user") return "Planning next steps";
   if (last.role === "reasoning") return "Thinking";
+  if (last.role === "activity") return "Drawing the chart";
   if (last.role === "tool") {
     const call = messages.flatMap(callsOf).find((c) => c.id === (last as { toolCallId: string }).toolCallId);
+    if (call?.function.name === "generateSandboxedUi") return "Drawing the chart";
     return call?.function.name === "execute_action" ? "Checking the result" : "Thinking";
   }
   const open = callsOf(last).find((call) => !results.has(call.id));
   if (!open) return textOf(last) ? null : "Thinking";
   if (open.function.name === "search_catalog") return "Searching the catalog";
   if (open.function.name === "get_action") return "Reading the instructions";
+  if (open.function.name === "generateSandboxedUi") return "Drawing the chart";
   const id = open.function.arguments.match(/"actionId"\s*:\s*"([^"]+)"/)?.[1];
   return titleOf(id) ? `Running “${titleOf(id)}”` : "Preparing the action";
 }
