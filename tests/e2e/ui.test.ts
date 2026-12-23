@@ -79,6 +79,16 @@ it("continues a conversation that has tool calls in it", async () => {
   await page.getByText("Planning next steps").waitFor({ state: "detached" });
 }, 30_000);
 
+it("starts the next message empty after sending a ready-made idea", async () => {
+  await page.goto(app.url);
+  await page.getByRole("button", { name: "Show my contact lists" }).click();
+  await page.waitForFunction(() => document.querySelector("textarea")?.value.startsWith("Show my contact lists"));
+  await page.keyboard.press("Enter");
+  await page.locator(".bubble", { hasText: "Show my contact lists" }).waitFor();
+  await page.getByPlaceholder("Ask for something else…").waitFor();
+  expect(await page.getByRole("textbox").inputValue()).toBe("");
+}, 30_000);
+
 it("says what to do when the provider rejects the key mid-chat", async () => {
   await ask("reject this");
   await page.getByText("The language model rejected your key").waitFor();

@@ -73,6 +73,8 @@ export function Chat(props: { threadId: string; title: string; initialMessages: 
 
   const send = useCallback(
     async (text: string) => {
+      // The conversation view mounts a new composer, which would start with the used idea.
+      setDraft("");
       agent.addMessage({ id: crypto.randomUUID(), role: "user", content: text });
       const title = titled.current ? undefined : shorten(text);
       titled.current = true;

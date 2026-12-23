@@ -56,7 +56,13 @@ function Sidebar({ open }: { open: boolean }) {
       <button className="button button-secondary new-chat" onClick={newChat} disabled={busy || locked}>
         <SquarePen aria-hidden />New chat
       </button>
-      <Link className="catalog-link" href="/catalog" aria-current={path === "/catalog" ? "page" : undefined}>
+      <nav className="threads" aria-label="Chats">
+        {data?.threads.map((thread) => (
+          <ThreadRow key={thread.id} thread={thread} active={path === `/chat/${thread.id}`} />
+        ))}
+        {data && !data.threads.length && <p className="hint">Your chats will show up here.</p>}
+      </nav>
+      <Link className="sidebar-link" href="/catalog" aria-current={path === "/catalog" ? "page" : undefined}>
         <BookOpen aria-hidden />
         <span>
           <b>Catalog</b>
@@ -65,14 +71,12 @@ function Sidebar({ open }: { open: boolean }) {
           </small>
         </span>
       </Link>
-      <nav className="threads" aria-label="Chats">
-        {data?.threads.map((thread) => (
-          <ThreadRow key={thread.id} thread={thread} active={path === `/chat/${thread.id}`} />
-        ))}
-        {data && !data.threads.length && <p className="hint">Your chats will show up here.</p>}
-      </nav>
-      <Link className="row" href="/connect" aria-current={path === "/connect" ? "page" : undefined}>
-        <KeyRound aria-hidden />Vault
+      <Link className="sidebar-link" href="/connect" aria-current={path === "/connect" ? "page" : undefined}>
+        <KeyRound aria-hidden />
+        <span>
+          <b>Vault</b>
+          <small>Your keys and sign-in</small>
+        </span>
       </Link>
     </aside>
   );
