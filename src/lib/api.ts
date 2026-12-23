@@ -54,10 +54,29 @@ export type ActionSummary = {
   replay: "untested" | "passed" | "failed";
 };
 export type ThreadSummary = { id: string; title: string; kind: "chat" | "discovery"; updatedAt: string };
+export type TokenCounts = { input: number; output: number; cacheRead: number; cacheWrite: number; reasoning: number; total: number };
+export type TraceRow = {
+  id: string;
+  at: string;
+  model: string | null;
+  durationMs: number | null;
+  finishReason: string | null;
+  threadId: string | null;
+  threadTitle: string | null;
+  tokens: TokenCounts;
+  steps: string[];
+};
+export type UsageReport = {
+  totals: TokenCounts & { runs: number };
+  byModel: (TokenCounts & { model: string; runs: number })[];
+  discovery: { runs: number; tokens: number };
+  traces: TraceRow[];
+};
 
 export const useAppState = (refreshInterval = 0) => useSWR<AppState>("/state", read, { refreshInterval });
 export const useThreadList = () => useSWR<{ threads: ThreadSummary[] }>("/threads", read);
 export const useCatalog = () => useSWR<{ actions: ActionSummary[] }>("/catalog", read);
+export const useUsage = () => useSWR<UsageReport>("/usage", read, { refreshInterval: 5000 });
 
 /** Documentation often carries markup that only makes sense on its own site. */
 export const plain = (text: string) =>

@@ -247,6 +247,30 @@ button.step:hover { color: var(--color-text); }
 .detail dl > div { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: var(--space-3); } .detail dt { color: var(--color-text-muted); }
 .detail section { display: grid; gap: var(--space-3); padding: var(--space-6) 0; border-top: 1px solid var(--color-divider); font-size: var(--text-small); line-height: 22px; }
 
+/* Usage */
+.usage-summary { margin-bottom: var(--space-2); }
+.usage-block { padding-top: var(--space-8); }
+.usage-block h2 { padding-bottom: var(--space-2); }
+.usage-chart { margin: 0 0 var(--space-5); }
+.usage-chart ul { display: grid; gap: var(--space-3); }
+.usage-chart li { display: grid; grid-template-columns: minmax(0, 22ch) minmax(0, 1fr) auto; gap: var(--space-3); align-items: center; }
+.usage-chart-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--text-small); line-height: var(--leading-small); font-weight: 500; }
+.usage-chart-track { display: block; height: var(--space-2); overflow: hidden; border-radius: var(--radius-full); background: var(--color-fill-1); }
+.usage-chart-bar { display: block; height: 100%; border-radius: inherit; background: var(--color-accent-text); }
+.usage-chart-value { font-size: var(--text-small); line-height: var(--leading-small); font-variant-numeric: tabular-nums; color: var(--color-text); }
+.usage-block h2 span { color: var(--color-text-muted); font-weight: 400; font-size: var(--text-small); font-variant-numeric: tabular-nums; }
+.usage-block .muted { margin-top: var(--space-2); max-width: 62ch; font-size: var(--text-small); line-height: var(--leading-small); }
+.usage-table { overflow-x: auto; }
+.usage-table table { width: 100%; border-collapse: collapse; font-size: var(--text-small); line-height: var(--leading-small); font-variant-numeric: tabular-nums; }
+.usage-table th, .usage-table td { padding: var(--space-3) var(--space-3) var(--space-3) 0; border-top: 1px solid var(--color-divider); text-align: right; white-space: nowrap; vertical-align: top; }
+.usage-table th:first-child, .usage-table td:first-child, .usage-table tbody th { text-align: left; font-weight: 500; }
+.usage-table th:first-child, .usage-table td:first-child { width: 1%; }
+.usage-table thead th { color: var(--color-text-muted); font-weight: 500; border-top: 0; }
+.usage-table a { color: inherit; }
+.usage-table thead th:first-child, .usage-table tbody :is(th, td):first-child { position: sticky; left: 0; z-index: 1; background: var(--color-bg); }
+.usage-model, .usage-steps, .usage-chat { text-align: left; }
+.usage-steps, .usage-chat { max-width: 28ch; overflow: hidden; text-overflow: ellipsis; }
+
 /* Visible by default: "backwards" only hides the start of the animation. */
 @keyframes rise { from { opacity: 0; transform: translateY(4px); } }
 @keyframes arrive { from { opacity: 0; transform: translateY(14px); filter: blur(6px); } }
@@ -262,6 +286,8 @@ button.step:hover { color: var(--color-text); }
   .thread-menu { opacity: 1; }
   .sidebar .row { min-height: 44px; } .thread > .row { padding-right: 40px; } .thread-menu { top: 6px; }
   .page, .messages { padding-left: var(--space-5); padding-right: var(--space-5); } .page { padding-top: var(--space-8); } .messages { padding-top: var(--space-6); }
+  .usage-chart li { grid-template-columns: minmax(0, 1fr) auto; }
+  .usage-chart-name { grid-column: 1 / -1; }
   .dock { padding-left: var(--space-3); padding-right: var(--space-3); } .welcome { padding: var(--space-6) var(--space-5); }
   .architecture header { padding: var(--space-4) var(--space-5); }
   .inline-form { flex-wrap: wrap; } .inline-form .field { flex-basis: 100%; }
