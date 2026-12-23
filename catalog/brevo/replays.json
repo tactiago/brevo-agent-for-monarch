@@ -1,0 +1,3661 @@
+[
+ {
+  "actionId": "account.get_account",
+  "at": "2026-12-23T18:37:01.121Z",
+  "task": "Please do this in Brevo: Get account details. Use the catalog action \"account.get_account\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 9990,
+  "steps": [
+   {
+    "action": "account.get_account",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "account.get_account",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "account.get_account_activity",
+  "at": "2026-12-23T18:37:07.795Z",
+  "task": "Please do this in Brevo: Get user activity logs. Use the catalog action \"account.get_account_activity\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "failed",
+  "note": "Brevo answered 400: Upgrade to Enterprise plan to access this API.",
+  "tokens": 7065,
+  "steps": [
+   {
+    "action": "account.get_account_activity",
+    "status": 400
+   }
+  ],
+  "request": {},
+  "responseStatus": 400,
+  "check": null
+ },
+ {
+  "actionId": "account.get_account_permission_private",
+  "at": "2026-12-23T18:37:12.042Z",
+  "task": "Please do this in Brevo: Get your account permissions and enabled apps. Use the catalog action \"account.get_account_permission_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 6986,
+  "steps": [
+   {
+    "action": "account.get_account_permission_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "account.get_account_permission_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "account.get_account_private",
+  "at": "2026-12-23T18:37:17.912Z",
+  "task": "Please do this in Brevo: Get signed-in account and organization details. Use the catalog action \"account.get_account_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 8846,
+  "steps": [
+   {
+    "action": "account.get_account_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "account.get_account_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "account.get_account_profile_private",
+  "at": "2026-12-23T18:37:23.566Z",
+  "task": "Please do this in Brevo: Get current user and organization details. Use the catalog action \"account.get_account_profile_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 7106,
+  "steps": [
+   {
+    "action": "account.get_account_profile_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "account.get_account_profile_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "account.get_account_settings_private",
+  "at": "2026-12-23T18:37:29.312Z",
+  "task": "Please do this in Brevo: Get account settings. Use the catalog action \"account.get_account_settings_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 5808,
+  "steps": [
+   {
+    "action": "account.get_account_settings_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "account.get_account_settings_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "account.get_client_profile_private",
+  "at": "2026-12-23T18:37:34.267Z",
+  "task": "Please do this in Brevo: Get client account profile. Use the catalog action \"account.get_client_profile_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 5935,
+  "steps": [
+   {
+    "action": "account.get_client_profile_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "account.get_client_profile_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "account.get_client_profile_private_2",
+  "at": "2026-12-23T18:37:39.486Z",
+  "task": "Please do this in Brevo: Get marketing client profile. Use the catalog action \"account.get_client_profile_private_2\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 5859,
+  "steps": [
+   {
+    "action": "account.get_client_profile_private_2",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "account.get_client_profile_private_2",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "account.get_dashboard_information_private",
+  "at": "2026-12-23T18:37:45.145Z",
+  "task": "Please do this in Brevo: Get dashboard account overview. Use the catalog action \"account.get_dashboard_information_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 7464,
+  "steps": [
+   {
+    "action": "account.get_dashboard_information_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "account.get_dashboard_information_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "account.get_marketing_configuration_private",
+  "at": "2026-12-23T18:37:50.915Z",
+  "task": "Please do this in Brevo: Get marketing plan, credits and campaign settings. Use the catalog action \"account.get_marketing_configuration_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 8769,
+  "steps": [
+   {
+    "action": "account.get_marketing_configuration_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "account.get_marketing_configuration_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "account.get_usage_totals_private",
+  "at": "2026-12-23T18:37:58.111Z",
+  "task": "Please do this in Brevo: Get total counts and plan figures. Use the catalog action \"account.get_usage_totals_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 6420,
+  "steps": [
+   {
+    "action": "account.get_usage_totals_private",
+    "status": 200
+   }
+  ],
+  "request": {
+   "query": {
+    "language": "en"
+   }
+  },
+  "responseStatus": 200,
+  "check": {
+   "action": "account.get_usage_totals_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "account.get_user_info_private",
+  "at": "2026-12-23T18:38:03.980Z",
+  "task": "Please do this in Brevo: Get signed-in user and organization info. Use the catalog action \"account.get_user_info_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 5990,
+  "steps": [
+   {
+    "action": "account.get_user_info_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "account.get_user_info_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "ai_settings.list_ai_agent_setting_private",
+  "at": "2026-12-23T18:36:55.506Z",
+  "task": "Please do this in Brevo: List AI agent settings. Use the catalog action \"ai_settings.list_ai_agent_setting_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 5892,
+  "steps": [
+   {
+    "action": "ai_settings.list_ai_agent_setting_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "ai_settings.list_ai_agent_setting_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "assistant.list_assistant_chat_private",
+  "at": "2026-12-23T18:38:09.032Z",
+  "task": "Please do this in Brevo: List Brevo assistant chats. Use the catalog action \"assistant.list_assistant_chat_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 5367,
+  "steps": [
+   {
+    "action": "assistant.list_assistant_chat_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "assistant.list_assistant_chat_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "automation.create_workflow",
+  "at": "2026-12-23T18:50:16.646Z",
+  "task": "Please do this in Brevo: Create an automation workflow. Use the catalog action \"automation.create_workflow\".\nThis is a test, so work only with test items. Give anything you create or rename the name agent-test-2006cd-139 (emails: agent-test-2006cd-139@example.com). If it needs an existing item, use one from the list below or create one first.\nRun that action successfully once, then stop.",
+  "status": "untested",
+  "note": "It ran without errors, but no separate read could confirm the effect.",
+  "tokens": 199274,
+  "steps": [
+   {
+    "action": "contact_lists.list_contact_list_private",
+    "status": 200
+   },
+   {
+    "action": "contacts.create_folder",
+    "status": 201
+   },
+   {
+    "action": "contacts.get_folder",
+    "status": 200
+   },
+   {
+    "action": "automation.create_workflow",
+    "status": 400
+   },
+   {
+    "action": "automation.create_workflow",
+    "status": 201
+   }
+  ],
+  "request": {
+   "body": {
+    "name": "agent-test-2006cd-139",
+    "description": "Test draft agent-test-2006cd-139",
+    "triggers": [
+     {
+      "type": "manual_trigger"
+     }
+    ],
+    "steps": [
+     {
+      "id": "<id>",
+      "type": "call_webhook",
+      "call_webhook": {
+       "url": "https://example.com/agent-test-2006cd-139",
+       "include_contact_attributes": false,
+       "include_event_data": false
+      },
+      "next": null
+     }
+    ]
+   }
+  },
+  "responseStatus": 201,
+  "check": {
+   "action": "automation.list_workflows",
+   "status": 200,
+   "confirmed": false
+  }
+ },
+ {
+  "actionId": "automation.get_automation_catalog",
+  "at": "2026-12-23T18:38:13.714Z",
+  "task": "Please do this in Brevo: List automation trigger and step types. Use the catalog action \"automation.get_automation_catalog\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 13399,
+  "steps": [
+   {
+    "action": "automation.get_automation_catalog",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "automation.get_automation_catalog",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "automation.list_workflows",
+  "at": "2026-12-23T18:38:23.931Z",
+  "task": "Please do this in Brevo: List automation workflows. Use the catalog action \"automation.list_workflows\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 6778,
+  "steps": [
+   {
+    "action": "automation.list_workflows",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "automation.list_workflows",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "automation.validate_workflow",
+  "at": "2026-12-23T18:51:04.201Z",
+  "task": "Please do this in Brevo: Validate an automation workflow. Use the catalog action \"automation.validate_workflow\".\nThis is a test, so work only with test items. Give anything you create or rename the name agent-test-2006cd-140 (emails: agent-test-2006cd-140@example.com). If it needs an existing item, use one from the list below or create one first.\nTest items that already exist:\n- 7 (from contacts.create_folder)\n- 1 (from automation.create_workflow)\nRun that action successfully once, then stop.",
+  "status": "untested",
+  "note": "It ran without errors, but no separate read could confirm the effect.",
+  "tokens": 25995,
+  "steps": [
+   {
+    "action": "automation.validate_workflow",
+    "status": 200
+   }
+  ],
+  "request": {
+   "body": {
+    "name": "agent-test-2006cd-140",
+    "triggers": [
+     {
+      "type": "manual_trigger"
+     }
+    ],
+    "steps": [
+     {
+      "id": "<id>",
+      "type": "call_webhook",
+      "call_webhook": {
+       "url": "https://example.com/agent-test-2006cd-140"
+      },
+      "next": null
+     }
+    ]
+   }
+  },
+  "responseStatus": 200,
+  "check": null
+ },
+ {
+  "actionId": "automations.activate_automation_private",
+  "at": "2026-12-23T18:51:12.181Z",
+  "task": "Please do this in Brevo: Activate marketing automation. Use the catalog action \"automations.activate_automation_private\".\nThis is a test, so work only with test items. Give anything you create or rename the name agent-test-2006cd-141 (emails: agent-test-2006cd-141@example.com). If it needs an existing item, use one from the list below or create one first.\nTest items that already exist:\n- 7 (from contacts.create_folder)\n- 1 (from automation.create_workflow)\nRun that action successfully once, then stop.",
+  "status": "untested",
+  "note": "The agent did not run it. The account may lack the data it needs.",
+  "tokens": 5709,
+  "steps": [],
+  "request": null,
+  "responseStatus": null,
+  "check": null
+ },
+ {
+  "actionId": "automations.get_automation_contact_count_private",
+  "at": "2026-12-23T18:38:27.665Z",
+  "task": "Please do this in Brevo: Get automation contact count and limit. Use the catalog action \"automations.get_automation_contact_count_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 5505,
+  "steps": [
+   {
+    "action": "automations.get_automation_contact_count_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "automations.get_automation_contact_count_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "automations.get_automation_processing_status_private",
+  "at": "2026-12-23T18:38:31.963Z",
+  "task": "Please do this in Brevo: Get automation processing status. Use the catalog action \"automations.get_automation_processing_status_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 5815,
+  "steps": [
+   {
+    "action": "automations.get_automation_processing_status_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "automations.get_automation_processing_status_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "automations.get_deferred_email_count_private",
+  "at": "2026-12-23T18:38:36.813Z",
+  "task": "Please do this in Brevo: Get deferred automation email count. Use the catalog action \"automations.get_deferred_email_count_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 5724,
+  "steps": [
+   {
+    "action": "automations.get_deferred_email_count_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "automations.get_deferred_email_count_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "billing.get_organization_currency_private",
+  "at": "2026-12-23T18:38:41.941Z",
+  "task": "Please do this in Brevo: Get organization billing currency. Use the catalog action \"billing.get_organization_currency_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 5278,
+  "steps": [
+   {
+    "action": "billing.get_organization_currency_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "billing.get_organization_currency_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "branding.fetch_brand_from_website",
+  "at": "2026-12-23T18:51:19.213Z",
+  "task": "Please do this in Brevo: Suggest a brand kit from a website. Use the catalog action \"branding.fetch_brand_from_website\".\nThis is a test, so work only with test items. Give anything you create or rename the name agent-test-2006cd-142 (emails: agent-test-2006cd-142@example.com). If it needs an existing item, use one from the list below or create one first.\nTest items that already exist:\n- 7 (from contacts.create_folder)\n- 1 (from automation.create_workflow)\nRun that action successfully once, then stop.",
+  "status": "untested",
+  "note": "The agent did not run it. The account may lack the data it needs.",
+  "tokens": 21819,
+  "steps": [
+   {
+    "action": "domains.get_domains",
+    "status": 200
+   },
+   {
+    "action": "account.get_account",
+    "status": 200
+   }
+  ],
+  "request": null,
+  "responseStatus": null,
+  "check": null
+ },
+ {
+  "actionId": "branding.get_brand",
+  "at": "2026-12-23T18:38:46.949Z",
+  "task": "Please do this in Brevo: Get the brand kit. Use the catalog action \"branding.get_brand\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 6415,
+  "steps": [
+   {
+    "action": "branding.get_brand",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "branding.get_brand",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "branding.get_social_icons",
+  "at": "2026-12-23T18:38:51.876Z",
+  "task": "Please do this in Brevo: List custom social icons. Use the catalog action \"branding.get_social_icons\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 5397,
+  "steps": [
+   {
+    "action": "branding.get_social_icons",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "branding.get_social_icons",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "branding.update_brand",
+  "at": "2026-12-23T18:51:28.188Z",
+  "task": "Please do this in Brevo: Update the brand kit. Use the catalog action \"branding.update_brand\".\nThis is a test, so work only with test items. Give anything you create or rename the name agent-test-2006cd-143 (emails: agent-test-2006cd-143@example.com). If it needs an existing item, use one from the list below or create one first.\nTest items that already exist:\n- 7 (from contacts.create_folder)\n- 1 (from automation.create_workflow)\nRun that action successfully once, then stop.",
+  "status": "untested",
+  "note": "The agent did not run it. The account may lack the data it needs.",
+  "tokens": 12553,
+  "steps": [
+   {
+    "action": "branding.get_brand",
+    "status": 200
+   }
+  ],
+  "request": null,
+  "responseStatus": null,
+  "check": null
+ },
+ {
+  "actionId": "branding.update_brand_website",
+  "at": "2026-12-23T18:51:40.575Z",
+  "task": "Please do this in Brevo: Set the website of the brand kit. Use the catalog action \"branding.update_brand_website\".\nThis is a test, so work only with test items. Give anything you create or rename the name agent-test-2006cd-144 (emails: agent-test-2006cd-144@example.com). If it needs an existing item, use one from the list below or create one first.\nTest items that already exist:\n- 7 (from contacts.create_folder)\n- 1 (from automation.create_workflow)\nRun that action successfully once, then stop.",
+  "status": "untested",
+  "note": "It ran without errors, but no separate read could confirm the effect.",
+  "tokens": 18037,
+  "steps": [
+   {
+    "action": "branding.get_brand",
+    "status": 200
+   },
+   {
+    "action": "branding.update_brand_website",
+    "status": 200
+   },
+   {
+    "action": "branding.get_brand",
+    "status": 200
+   }
+  ],
+  "request": {
+   "body": {
+    "website": "agent-test-2006cd-144.example.com"
+   }
+  },
+  "responseStatus": 200,
+  "check": null
+ },
+ {
+  "actionId": "branding.upsert_social_icon",
+  "at": "2026-12-23T18:51:50.229Z",
+  "task": "Please do this in Brevo: Add or update a custom social icon. Use the catalog action \"branding.upsert_social_icon\".\nThis is a test, so work only with test items. Give anything you create or rename the name agent-test-2006cd-145 (emails: agent-test-2006cd-145@example.com). If it needs an existing item, use one from the list below or create one first.\nTest items that already exist:\n- 7 (from contacts.create_folder)\n- 1 (from automation.create_workflow)\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a separate read outside the agent found the change.",
+  "tokens": 12808,
+  "steps": [
+   {
+    "action": "branding.get_social_icons",
+    "status": 200
+   },
+   {
+    "action": "branding.upsert_social_icon",
+    "status": 200
+   },
+   {
+    "action": "branding.get_social_icons",
+    "status": 200
+   }
+  ],
+  "request": {
+   "body": {
+    "title": "agent-test-2006cd-145",
+    "thumbnailUrl": "https://example.com/agent-test-2006cd-145.png"
+   }
+  },
+  "responseStatus": 200,
+  "check": {
+   "action": "branding.get_social_icons",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "campaign_reports.get_campaign_calendar_private",
+  "at": "2026-12-23T18:39:19.479Z",
+  "task": "Please do this in Brevo: Get campaign calendar dates. Use the catalog action \"campaign_reports.get_campaign_calendar_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 8129,
+  "steps": [
+   {
+    "action": "campaign_reports.get_campaign_calendar_private",
+    "status": 400
+   },
+   {
+    "action": "campaign_reports.get_campaign_calendar_private",
+    "status": 200
+   }
+  ],
+  "request": {
+   "query": {
+    "startDate": "2024-12-23",
+    "endDate": "2026-12-23"
+   }
+  },
+  "responseStatus": 200,
+  "check": {
+   "action": "campaign_reports.get_campaign_calendar_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "campaign_reports.get_campaign_statistics_private",
+  "at": "2026-12-23T18:39:26.601Z",
+  "task": "Please do this in Brevo: Get campaign statistics for a date range. Use the catalog action \"campaign_reports.get_campaign_statistics_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 8432,
+  "steps": [
+   {
+    "action": "campaign_reports.get_campaign_statistics_private",
+    "status": 200
+   }
+  ],
+  "request": {
+   "query": {
+    "startDate": "2025-01-01",
+    "endDate": "2026-12-31",
+    "page": 1,
+    "pageSize": 10,
+    "sortBy": "sendDate",
+    "sortOrder": "desc",
+    "campaignType": "email"
+   }
+  },
+  "responseStatus": 200,
+  "check": {
+   "action": "campaign_reports.get_campaign_statistics_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "campaigns.check_campaign_schedule_status_private",
+  "at": "2026-12-23T18:39:32.523Z",
+  "task": "Please do this in Brevo: Check whether a campaign is scheduled. Use the catalog action \"campaigns.check_campaign_schedule_status_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 5429,
+  "steps": [
+   {
+    "action": "campaigns.check_campaign_schedule_status_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "campaigns.check_campaign_schedule_status_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "companies.create_a_company",
+  "at": "2026-12-23T18:52:01.993Z",
+  "task": "Please do this in Brevo: Create a company. Use the catalog action \"companies.create_a_company\".\nThis is a test, so work only with test items. Give anything you create or rename the name agent-test-2006cd-146 (emails: agent-test-2006cd-146@example.com). If it needs an existing item, use one from the list below or create one first.\nTest items that already exist:\n- 7 (from contacts.create_folder)\n- 1 (from automation.create_workflow)\n- 3b5a8e56-d577-4e27-ab87-e88cb184db8c (from branding.upsert_social_icon)\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a separate read outside the agent found the change.",
+  "tokens": 13609,
+  "steps": [
+   {
+    "action": "companies.create_a_company",
+    "status": 200
+   },
+   {
+    "action": "companies.get_a_company",
+    "status": 200
+   }
+  ],
+  "request": {
+   "body": {
+    "name": "agent-test-2006cd-146"
+   }
+  },
+  "responseStatus": 200,
+  "check": {
+   "action": "companies.get_a_company",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "companies.create_a_company_deal_attribute",
+  "at": "2026-12-23T18:52:08.276Z",
+  "task": "Please do this in Brevo: Create a company/deal attribute. Use the catalog action \"companies.create_a_company_deal_attribute\".\nThis is a test, so work only with test items. Give anything you create or rename the name agent-test-2006cd-147 (emails: agent-test-2006cd-147@example.com). If it needs an existing item, use one from the list below or create one first.\nTest items that already exist:\n- 7 (from contacts.create_folder)\n- 1 (from automation.create_workflow)\n- 3b5a8e56-d577-4e27-ab87-e88cb184db8c (from branding.upsert_social_icon)\n- 6b2c1854911d751e6997cbb6 (from companies.create_a_company)\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a separate read outside the agent found the change.",
+  "tokens": 21041,
+  "steps": [
+   {
+    "action": "companies.create_a_company_deal_attribute",
+    "status": 201
+   },
+   {
+    "action": "companies.get_company_attributes",
+    "status": 200
+   }
+  ],
+  "request": {
+   "body": {
+    "label": "agent-test-2006cd-147",
+    "attributeType": "text",
+    "objectType": "companies"
+   }
+  },
+  "responseStatus": 201,
+  "check": {
+   "action": "companies.get_company_attributes",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "companies.get_all_companies",
+  "at": "2026-12-23T18:39:37.011Z",
+  "task": "Please do this in Brevo: Get all Companies. Use the catalog action \"companies.get_all_companies\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 7681,
+  "steps": [
+   {
+    "action": "companies.get_all_companies",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "companies.get_all_companies",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "companies.get_company_attributes",
+  "at": "2026-12-23T18:39:42.533Z",
+  "task": "Please do this in Brevo: Get company attributes. Use the catalog action \"companies.get_company_attributes\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 7312,
+  "steps": [
+   {
+    "action": "companies.get_company_attributes",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "companies.get_company_attributes",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "companies.import_companies_creation_and_updation",
+  "at": "2026-12-23T18:52:16.648Z",
+  "task": "Please do this in Brevo: Import companies(creation and updation). Use the catalog action \"companies.import_companies_creation_and_updation\".\nThis is a test, so work only with test items. Give anything you create or rename the name agent-test-2006cd-148 (emails: agent-test-2006cd-148@example.com). If it needs an existing item, use one from the list below or create one first.\nTest items that already exist:\n- 7 (from contacts.create_folder)\n- 1 (from automation.create_workflow)\n- 3b5a8e56-d577-4e27-ab87-e88cb184db8c (from branding.upsert_social_icon)\n- 6b2c1854911d751e6997cbb6 (from companies.create_a_company)\n- 6b2c185a0cc9ca272bc36d90 (from companies.create_a_company_deal_attribute)\nRun that action successfully once, then stop.",
+  "status": "failed",
+  "note": "Brevo answered 500.",
+  "tokens": 30138,
+  "steps": [
+   {
+    "action": "companies.import_companies_creation_and_updation",
+    "status": 500
+   },
+   {
+    "action": "companies.import_companies_creation_and_updation",
+    "status": 500
+   },
+   {
+    "action": "companies.import_companies_creation_and_updation",
+    "status": 500
+   },
+   {
+    "action": "companies.get_all_companies",
+    "status": 400
+   },
+   {
+    "action": "companies.get_all_companies",
+    "status": 200
+   }
+  ],
+  "request": {
+   "body": "{\"file\":\"data:text/csv;name=agent-test-2006cd-148.csv;base64,bmFtZQphZ2VudC10ZXN0LTIwMDZjZC0xNDgK\",\"mapping\":{\"link_entities\":false,\"unlink_entities\":false,\"update_existing_records\":false,\"unset_empty_attributes\":false}}"
+  },
+  "responseStatus": 500,
+  "check": null
+ },
+ {
+  "actionId": "companies.list_company_private",
+  "at": "2026-12-23T18:39:49.184Z",
+  "task": "Please do this in Brevo: List CRM companies. Use the catalog action \"companies.list_company_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 6434,
+  "steps": [
+   {
+    "action": "companies.list_company_private",
+    "status": 200
+   }
+  ],
+  "request": {
+   "query": {
+    "page": 1,
+    "limit": 20,
+    "sort": "desc",
+    "sortBy": "attributes.created_at",
+    "viewMode": "minimal"
+   }
+  },
+  "responseStatus": 200,
+  "check": {
+   "action": "companies.list_company_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "consent_groups.create_consent_group",
+  "at": "2026-12-23T18:52:34.983Z",
+  "task": "Please do this in Brevo: Create a consent group. Use the catalog action \"consent_groups.create_consent_group\".\nThis is a test, so work only with test items. Give anything you create or rename the name agent-test-2006cd-149 (emails: agent-test-2006cd-149@example.com). If it needs an existing item, use one from the list below or create one first.\nTest items that already exist:\n- 7 (from contacts.create_folder)\n- 1 (from automation.create_workflow)\n- 3b5a8e56-d577-4e27-ab87-e88cb184db8c (from branding.upsert_social_icon)\n- 6b2c1854911d751e6997cbb6 (from companies.create_a_company)\n- 6b2c185a0cc9ca272bc36d90 (from companies.create_a_company_deal_attribute)\nRun that action successfully once, then stop.",
+  "status": "failed",
+  "note": "Brevo answered 403: consent group is not enabled for this client.",
+  "tokens": 8429,
+  "steps": [
+   {
+    "action": "consent_groups.create_consent_group",
+    "status": 403
+   }
+  ],
+  "request": {
+   "body": {
+    "name": "agent-test-2006cd-149",
+    "signupMode": "manual"
+   }
+  },
+  "responseStatus": 403,
+  "check": null
+ },
+ {
+  "actionId": "consent_groups.get_consent_groups",
+  "at": "2026-12-23T18:39:58.425Z",
+  "task": "Please do this in Brevo: List all consent groups. Use the catalog action \"consent_groups.get_consent_groups\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "failed",
+  "note": "Brevo answered 403: consent group is not enabled for this client.",
+  "tokens": 7782,
+  "steps": [
+   {
+    "action": "consent_groups.get_consent_groups",
+    "status": 403
+   }
+  ],
+  "request": {
+   "query": {
+    "limit": 50,
+    "offset": 0
+   }
+  },
+  "responseStatus": 403,
+  "check": null
+ },
+ {
+  "actionId": "consent_groups.list_consent_group_private",
+  "at": "2026-12-23T18:39:54.174Z",
+  "task": "Please do this in Brevo: List consent groups. Use the catalog action \"consent_groups.list_consent_group_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 5506,
+  "steps": [
+   {
+    "action": "consent_groups.list_consent_group_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "consent_groups.list_consent_group_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "contact_attributes.list_contact_attribute_private",
+  "at": "2026-12-23T18:40:03.972Z",
+  "task": "Please do this in Brevo: List contact attribute definitions. Use the catalog action \"contact_attributes.list_contact_attribute_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 23161,
+  "steps": [
+   {
+    "action": "contact_attributes.list_contact_attribute_private",
+    "status": 200
+   }
+  ],
+  "request": {
+   "query": {
+    "includeCalculated": true,
+    "includeSpecial": true
+   }
+  },
+  "responseStatus": 200,
+  "check": {
+   "action": "contact_attributes.list_contact_attribute_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "contact_attributes.list_contact_attribute_private_2",
+  "at": "2026-12-23T18:40:10.487Z",
+  "task": "Please do this in Brevo: List contact attributes and column settings. Use the catalog action \"contact_attributes.list_contact_attribute_private_2\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 6568,
+  "steps": [
+   {
+    "action": "contact_attributes.list_contact_attribute_private_2",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "contact_attributes.list_contact_attribute_private_2",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "contact_imports.prepare_contact_import_private",
+  "at": "2026-12-23T18:52:41.384Z",
+  "task": "Please do this in Brevo: Submit pasted contacts for column mapping. Use the catalog action \"contact_imports.prepare_contact_import_private\".\nThis is a test, so work only with test items. Give anything you create or rename the name agent-test-2006cd-150 (emails: agent-test-2006cd-150@example.com). If it needs an existing item, use one from the list below or create one first.\nTest items that already exist:\n- 7 (from contacts.create_folder)\n- 1 (from automation.create_workflow)\n- 3b5a8e56-d577-4e27-ab87-e88cb184db8c (from branding.upsert_social_icon)\n- 6b2c1854911d751e6997cbb6 (from companies.create_a_company)\n- 6b2c185a0cc9ca272bc36d90 (from companies.create_a_company_deal_attribute)\nRun that action successfully once, then stop.",
+  "status": "failed",
+  "note": "Brevo answered 400.",
+  "tokens": 117108,
+  "steps": [
+   {
+    "action": "contact_imports.prepare_contact_import_private",
+    "status": 400
+   },
+   {
+    "action": "contact_imports.validate_contact_import_data_private",
+    "status": 400
+   },
+   {
+    "action": "contact_imports.validate_contact_import_data_private",
+    "status": 400
+   },
+   {
+    "action": "contact_imports.prepare_contact_import_private",
+    "status": 400
+   }
+  ],
+  "request": {
+   "body": "{\"content\":\"EMAIL\\nagent-test-2006cd-150@example.com\",\"import_field_delimiter\":\",\",\"email_tag_position\":0,\"mobile_tag_position\":\"NO\",\"whatsapp_tag_position\":\"NO\",\"contact_id_tag_position\":\"NO\",\"landline_tag_position\":\"NO\",\"ext_id_tag_position\":\"NO\",\"type\":\"email\",\"language\":\"en\"}"
+  },
+  "responseStatus": 400,
+  "check": null
+ },
+ {
+  "actionId": "contact_imports.suggest_import_column_mapping_private",
+  "at": "2026-12-23T18:53:01.606Z",
+  "task": "Please do this in Brevo: Suggest attribute mapping for import columns. Use the catalog action \"contact_imports.suggest_import_column_mapping_private\".\nThis is a test, so work only with test items. Give anything you create or rename the name agent-test-2006cd-151 (emails: agent-test-2006cd-151@example.com). If it needs an existing item, use one from the list below or create one first.\nTest items that already exist:\n- 7 (from contacts.create_folder)\n- 1 (from automation.create_workflow)\n- 3b5a8e56-d577-4e27-ab87-e88cb184db8c (from branding.upsert_social_icon)\n- 6b2c1854911d751e6997cbb6 (from companies.create_a_company)\n- 6b2c185a0cc9ca272bc36d90 (from companies.create_a_company_deal_attribute)\nRun that action successfully once, then stop.",
+  "status": "failed",
+  "note": "Brevo answered 400.",
+  "tokens": 15543,
+  "steps": [
+   {
+    "action": "contact_imports.suggest_import_column_mapping_private",
+    "status": 400
+   },
+   {
+    "action": "contact_imports.suggest_import_column_mapping_private",
+    "status": 400
+   },
+   {
+    "action": "contact_imports.suggest_import_column_mapping_private",
+    "status": 400
+   }
+  ],
+  "request": {
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": "{\"import_headers\":[\"EMAIL\"],\"sample_rows\":[{\"EMAIL\":\"agent-test-2006cd-151@example.com\"}]}"
+  },
+  "responseStatus": 400,
+  "check": null
+ },
+ {
+  "actionId": "contact_imports.validate_contact_import_data_private",
+  "at": "2026-12-23T18:53:16.703Z",
+  "task": "Please do this in Brevo: Validate pasted contact data for import. Use the catalog action \"contact_imports.validate_contact_import_data_private\".\nThis is a test, so work only with test items. Give anything you create or rename the name agent-test-2006cd-152 (emails: agent-test-2006cd-152@example.com). If it needs an existing item, use one from the list below or create one first.\nTest items that already exist:\n- 7 (from contacts.create_folder)\n- 1 (from automation.create_workflow)\n- 3b5a8e56-d577-4e27-ab87-e88cb184db8c (from branding.upsert_social_icon)\n- 6b2c1854911d751e6997cbb6 (from companies.create_a_company)\n- 6b2c185a0cc9ca272bc36d90 (from companies.create_a_company_deal_attribute)\nRun that action successfully once, then stop.",
+  "status": "failed",
+  "note": "Brevo answered 400.",
+  "tokens": 14263,
+  "steps": [
+   {
+    "action": "contact_imports.validate_contact_import_data_private",
+    "status": 400
+   },
+   {
+    "action": "contact_imports.validate_contact_import_data_private",
+    "status": 400
+   },
+   {
+    "action": "contact_imports.validate_contact_import_data_private",
+    "status": 400
+   }
+  ],
+  "request": {
+   "body": "{\"content\":[\"EMAIL;FIRSTNAME;LASTNAME\",\"agent-test-2006cd-152@example.com;agent-test-2006cd-152;agent-test-2006cd-152\"],\"language\":\"en\"}"
+  },
+  "responseStatus": 400,
+  "check": null
+ },
+ {
+  "actionId": "contact_lists.create_contact_list_private",
+  "at": "2026-12-23T18:53:29.180Z",
+  "task": "Please do this in Brevo: Create a contact list. Use the catalog action \"contact_lists.create_contact_list_private\".\nThis is a test, so work only with test items. Give anything you create or rename the name agent-test-2006cd-153 (emails: agent-test-2006cd-153@example.com). If it needs an existing item, use one from the list below or create one first.\nTest items that already exist:\n- 7 (from contacts.create_folder)\n- 1 (from automation.create_workflow)\n- 3b5a8e56-d577-4e27-ab87-e88cb184db8c (from branding.upsert_social_icon)\n- 6b2c1854911d751e6997cbb6 (from companies.create_a_company)\n- 6b2c185a0cc9ca272bc36d90 (from companies.create_a_company_deal_attribute)\nRun that action successfully once, then stop.",
+  "status": "failed",
+  "note": "Brevo answered 400.",
+  "tokens": 44208,
+  "steps": [
+   {
+    "action": "contact_lists.create_contact_list_private",
+    "status": 400
+   },
+   {
+    "action": "contact_lists.list_contact_list_private",
+    "status": 200
+   },
+   {
+    "action": "contact_lists.create_contact_list_private",
+    "status": 400
+   },
+   {
+    "action": "contact_lists.create_contact_list_private",
+    "status": 400
+   },
+   {
+    "action": "contact_lists.list_contact_list_private",
+    "status": 200
+   }
+  ],
+  "request": {
+   "body": "{\"name\":\"agent-test-2006cd-153\",\"is_folder\":false,\"folder_id\":\"7\",\"folder_name\":\"agent-test-2006cd-139\"}"
+  },
+  "responseStatus": 400,
+  "check": null
+ },
+ {
+  "actionId": "contact_lists.list_contact_list_private",
+  "at": "2026-12-23T18:40:17.252Z",
+  "task": "Please do this in Brevo: List contact lists and folders. Use the catalog action \"contact_lists.list_contact_list_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 8668,
+  "steps": [
+   {
+    "action": "contact_lists.list_contact_list_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "contact_lists.list_contact_list_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "contact_lists.list_contact_list_private_2",
+  "at": "2026-12-23T18:40:23.439Z",
+  "task": "Please do this in Brevo: List contact lists by folder. Use the catalog action \"contact_lists.list_contact_list_private_2\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 5797,
+  "steps": [
+   {
+    "action": "contact_lists.list_contact_list_private_2",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "contact_lists.list_contact_list_private_2",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "contacts.check_contact_private",
+  "at": "2026-12-23T18:40:28.386Z",
+  "task": "Please do this in Brevo: Check whether a contact email already exists. Use the catalog action \"contacts.check_contact_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 30104,
+  "steps": [
+   {
+    "action": "contacts.get_contacts",
+    "status": 200
+   },
+   {
+    "action": "contacts.check_contact_private",
+    "status": 200
+   }
+  ],
+  "request": {
+   "query": {
+    "email": "agent-test-1a02feagent-test-1a02fe@example.com"
+   }
+  },
+  "responseStatus": 200,
+  "check": {
+   "action": "contacts.check_contact_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "contacts.create_contact",
+  "at": "2026-12-23T18:53:50.309Z",
+  "task": "Please do this in Brevo: Create a contact. Use the catalog action \"contacts.create_contact\".\nThis is a test, so work only with test items. Give anything you create or rename the name agent-test-2006cd-154 (emails: agent-test-2006cd-154@example.com). If it needs an existing item, use one from the list below or create one first.\nTest items that already exist:\n- 7 (from contacts.create_folder)\n- 1 (from automation.create_workflow)\n- 3b5a8e56-d577-4e27-ab87-e88cb184db8c (from branding.upsert_social_icon)\n- 6b2c1854911d751e6997cbb6 (from companies.create_a_company)\n- 6b2c185a0cc9ca272bc36d90 (from companies.create_a_company_deal_attribute)\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a separate read outside the agent found the change.",
+  "tokens": 23181,
+  "steps": [
+   {
+    "action": "contacts.create_contact",
+    "status": 201
+   },
+   {
+    "action": "contacts.get_contact_info",
+    "status": 200
+   }
+  ],
+  "request": {
+   "body": {
+    "email": "agent-test-2006cd-154@example.com"
+   }
+  },
+  "responseStatus": 201,
+  "check": {
+   "action": "contacts.get_contact_info",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "contacts.create_contact_private",
+  "at": "2026-12-23T18:53:57.299Z",
+  "task": "Please do this in Brevo: Create a contact. Use the catalog action \"contacts.create_contact_private\".\nThis is a test, so work only with test items. Give anything you create or rename the name agent-test-2006cd-155 (emails: agent-test-2006cd-155@example.com). If it needs an existing item, use one from the list below or create one first.\nTest items that already exist:\n- 7 (from contacts.create_folder)\n- 1 (from automation.create_workflow)\n- 3b5a8e56-d577-4e27-ab87-e88cb184db8c (from branding.upsert_social_icon)\n- 6b2c1854911d751e6997cbb6 (from companies.create_a_company)\n- 6b2c185a0cc9ca272bc36d90 (from companies.create_a_company_deal_attribute)\n- 4 (from contacts.create_contact)\nRun that action successfully once, then stop.",
+  "status": "untested",
+  "note": "It ran without errors, but no separate read could confirm the effect.",
+  "tokens": 24332,
+  "steps": [
+   {
+    "action": "contacts.create_contact_private",
+    "status": 200
+   },
+   {
+    "action": "contacts.get_contact_info",
+    "status": 200
+   }
+  ],
+  "request": {
+   "body": {
+    "email": "agent-test-2006cd-155@example.com",
+    "listIds": [],
+    "attributes": {}
+   }
+  },
+  "responseStatus": 200,
+  "check": null
+ },
+ {
+  "actionId": "contacts.create_folder",
+  "at": "2026-12-23T18:54:05.744Z",
+  "task": "Please do this in Brevo: Create a folder. Use the catalog action \"contacts.create_folder\".\nThis is a test, so work only with test items. Give anything you create or rename the name agent-test-2006cd-156 (emails: agent-test-2006cd-156@example.com). If it needs an existing item, use one from the list below or create one first.\nTest items that already exist:\n- 7 (from contacts.create_folder)\n- 1 (from automation.create_workflow)\n- 3b5a8e56-d577-4e27-ab87-e88cb184db8c (from branding.upsert_social_icon)\n- 6b2c1854911d751e6997cbb6 (from companies.create_a_company)\n- 6b2c185a0cc9ca272bc36d90 (from companies.create_a_company_deal_attribute)\n- 4 (from contacts.create_contact)\n- 5 (from contacts.create_contact_private)\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a separate read outside the agent found the change.",
+  "tokens": 12491,
+  "steps": [
+   {
+    "action": "contacts.create_folder",
+    "status": 201
+   },
+   {
+    "action": "contacts.get_folder",
+    "status": 200
+   }
+  ],
+  "request": {
+   "body": {
+    "name": "agent-test-2006cd-156"
+   }
+  },
+  "responseStatus": 201,
+  "check": {
+   "action": "contacts.get_folder",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "contacts.create_list",
+  "at": "2026-12-23T18:54:11.994Z",
+  "task": "Please do this in Brevo: Create a list. Use the catalog action \"contacts.create_list\".\nThis is a test, so work only with test items. Give anything you create or rename the name agent-test-2006cd-157 (emails: agent-test-2006cd-157@example.com). If it needs an existing item, use one from the list below or create one first.\nTest items that already exist:\n- 7 (from contacts.create_folder)\n- 1 (from automation.create_workflow)\n- 3b5a8e56-d577-4e27-ab87-e88cb184db8c (from branding.upsert_social_icon)\n- 6b2c1854911d751e6997cbb6 (from companies.create_a_company)\n- 6b2c185a0cc9ca272bc36d90 (from companies.create_a_company_deal_attribute)\n- 4 (from contacts.create_contact)\n- 5 (from contacts.create_contact_private)\n- 10 (from contacts.create_folder)\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a separate read outside the agent found the change.",
+  "tokens": 16112,
+  "steps": [
+   {
+    "action": "contacts.create_list",
+    "status": 201
+   },
+   {
+    "action": "contacts.get_list",
+    "status": 200
+   }
+  ],
+  "request": {
+   "body": {
+    "name": "agent-test-2006cd-157",
+    "folderId": "<folderId>"
+   }
+  },
+  "responseStatus": 201,
+  "check": {
+   "action": "contacts.get_list",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "contacts.get_attributes",
+  "at": "2026-12-23T18:40:39.117Z",
+  "task": "Please do this in Brevo: List all attributes. Use the catalog action \"contacts.get_attributes\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 23032,
+  "steps": [
+   {
+    "action": "contacts.get_attributes",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "contacts.get_attributes",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "contacts.get_contact_summary_private",
+  "at": "2026-12-23T18:40:45.644Z",
+  "task": "Please do this in Brevo: Get contact count summary. Use the catalog action \"contacts.get_contact_summary_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 5622,
+  "steps": [
+   {
+    "action": "contacts.get_contact_summary_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "contacts.get_contact_summary_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "contacts.get_contacts",
+  "at": "2026-12-23T18:40:50.401Z",
+  "task": "Please do this in Brevo: Get all the contacts. Use the catalog action \"contacts.get_contacts\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 9657,
+  "steps": [
+   {
+    "action": "contacts.get_contacts",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "contacts.get_contacts",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "contacts.get_folders",
+  "at": "2026-12-23T18:40:56.095Z",
+  "task": "Please do this in Brevo: Get all folders. Use the catalog action \"contacts.get_folders\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 6506,
+  "steps": [
+   {
+    "action": "contacts.get_folders",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "contacts.get_folders",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "contacts.get_lists",
+  "at": "2026-12-23T18:41:00.454Z",
+  "task": "Please do this in Brevo: Get all the lists. Use the catalog action \"contacts.get_lists\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 6980,
+  "steps": [
+   {
+    "action": "contacts.get_lists",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "contacts.get_lists",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "contacts.get_segments",
+  "at": "2026-12-23T18:41:05.238Z",
+  "task": "Please do this in Brevo: Get all the segments. Use the catalog action \"contacts.get_segments\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 6548,
+  "steps": [
+   {
+    "action": "contacts.get_segments",
+    "status": 200
+   }
+  ],
+  "request": {
+   "query": {
+    "limit": 50,
+    "offset": 0
+   }
+  },
+  "responseStatus": 200,
+  "check": {
+   "action": "contacts.get_segments",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "contacts.import_contacts",
+  "at": "2026-12-23T18:54:18.619Z",
+  "task": "Please do this in Brevo: Import contacts. Use the catalog action \"contacts.import_contacts\".\nThis is a test, so work only with test items. Give anything you create or rename the name agent-test-2006cd-158 (emails: agent-test-2006cd-158@example.com). If it needs an existing item, use one from the list below or create one first.\nTest items that already exist:\n- 7 (from contacts.create_folder)\n- 1 (from automation.create_workflow)\n- 3b5a8e56-d577-4e27-ab87-e88cb184db8c (from branding.upsert_social_icon)\n- 6b2c1854911d751e6997cbb6 (from companies.create_a_company)\n- 6b2c185a0cc9ca272bc36d90 (from companies.create_a_company_deal_attribute)\n- 4 (from contacts.create_contact)\n- 5 (from contacts.create_contact_private)\n- 10 (from contacts.create_folder)\n- 11 (from contacts.create_list)\nRun that action successfully once, then stop.",
+  "status": "untested",
+  "note": "It ran without errors, but no separate read could confirm the effect.",
+  "tokens": 39504,
+  "steps": [
+   {
+    "action": "contacts.import_contacts",
+    "status": 202
+   },
+   {
+    "action": "process.get_process",
+    "status": 200
+   },
+   {
+    "action": "contacts.get_contact_info",
+    "status": 200
+   }
+  ],
+  "request": {
+   "body": {
+    "jsonBody": [
+     {
+      "email": "agent-test-2006cd-158@example.com"
+     }
+    ],
+    "listIds": [
+     "<listIds>"
+    ],
+    "disableNotification": true
+   }
+  },
+  "responseStatus": 202,
+  "check": null
+ },
+ {
+  "actionId": "contacts.list_contact_attribute_private",
+  "at": "2026-12-23T18:41:09.733Z",
+  "task": "Please do this in Brevo: List contact attributes. Use the catalog action \"contacts.list_contact_attribute_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 22569,
+  "steps": [
+   {
+    "action": "contacts.list_contact_attribute_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "contacts.list_contact_attribute_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "contacts.list_contact_owner_private",
+  "at": "2026-12-23T18:41:15.554Z",
+  "task": "Please do this in Brevo: List contact owners. Use the catalog action \"contacts.list_contact_owner_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 5527,
+  "steps": [
+   {
+    "action": "contacts.list_contact_owner_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "contacts.list_contact_owner_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "contacts.request_contact_export",
+  "at": "2026-12-23T18:54:30.261Z",
+  "task": "Please do this in Brevo: Export contacts. Use the catalog action \"contacts.request_contact_export\".\nThis is a test, so work only with test items. Give anything you create or rename the name agent-test-2006cd-159 (emails: agent-test-2006cd-159@example.com). If it needs an existing item, use one from the list below or create one first.\nTest items that already exist:\n- 7 (from contacts.create_folder)\n- 1 (from automation.create_workflow)\n- 3b5a8e56-d577-4e27-ab87-e88cb184db8c (from branding.upsert_social_icon)\n- 6b2c1854911d751e6997cbb6 (from companies.create_a_company)\n- 6b2c185a0cc9ca272bc36d90 (from companies.create_a_company_deal_attribute)\n- 4 (from contacts.create_contact)\n- 5 (from contacts.create_contact_private)\n- 10 (from contacts.create_folder)\n- 11 (from contacts.create_list)\n- 7 (from contacts.import_contacts)\nRun that action successfully once, then stop.",
+  "status": "untested",
+  "note": "The agent did not run it. The account may lack the data it needs.",
+  "tokens": 80156,
+  "steps": [
+   {
+    "action": "contacts.get_contacts_from_list",
+    "status": 200
+   },
+   {
+    "action": "contacts.create_list",
+    "status": 201
+   },
+   {
+    "action": "contacts.get_list",
+    "status": 200
+   }
+  ],
+  "request": null,
+  "responseStatus": null,
+  "check": null
+ },
+ {
+  "actionId": "coupons.get_coupon_collections",
+  "at": "2026-12-23T18:41:20.030Z",
+  "task": "Please do this in Brevo: Get all your coupon collections. Use the catalog action \"coupons.get_coupon_collections\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "failed",
+  "note": "Brevo answered 403: Forbidden.",
+  "tokens": 7160,
+  "steps": [
+   {
+    "action": "coupons.get_coupon_collections",
+    "status": 403
+   }
+  ],
+  "request": {},
+  "responseStatus": 403,
+  "check": null
+ },
+ {
+  "actionId": "crm_attributes.list_attribute_group_private",
+  "at": "2026-12-23T18:38:55.727Z",
+  "task": "Please do this in Brevo: List CRM attribute groups. Use the catalog action \"crm_attributes.list_attribute_group_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 6141,
+  "steps": [
+   {
+    "action": "crm_attributes.list_attribute_group_private",
+    "status": 200
+   }
+  ],
+  "request": {
+   "query": {
+    "object_type": "deal"
+   }
+  },
+  "responseStatus": 200,
+  "check": {
+   "action": "crm_attributes.list_attribute_group_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "crm_settings.get_crm_configuration_private",
+  "at": "2026-12-23T18:39:01.538Z",
+  "task": "Please do this in Brevo: Get CRM configuration. Use the catalog action \"crm_settings.get_crm_configuration_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 7037,
+  "steps": [
+   {
+    "action": "crm_settings.get_crm_configuration_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "crm_settings.get_crm_configuration_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "crm_settings.get_crm_configuration_private_2",
+  "at": "2026-12-23T18:39:06.979Z",
+  "task": "Please do this in Brevo: Get CRM organization settings. Use the catalog action \"crm_settings.get_crm_configuration_private_2\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 6822,
+  "steps": [
+   {
+    "action": "crm_settings.get_crm_configuration_private_2",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "crm_settings.get_crm_configuration_private_2",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "crm_settings.list_crm_attribute_private",
+  "at": "2026-12-23T18:39:12.558Z",
+  "task": "Please do this in Brevo: List CRM attribute definitions. Use the catalog action \"crm_settings.list_crm_attribute_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 9115,
+  "steps": [
+   {
+    "action": "crm_settings.list_crm_attribute_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "crm_settings.list_crm_attribute_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "custom_objects.get_custom_object_plan_private",
+  "at": "2026-12-23T18:41:25.716Z",
+  "task": "Please do this in Brevo: Get custom objects plan and limits. Use the catalog action \"custom_objects.get_custom_object_plan_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 5821,
+  "steps": [
+   {
+    "action": "custom_objects.get_custom_object_plan_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "custom_objects.get_custom_object_plan_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "custom_objects.get_object_access_private",
+  "at": "2026-12-23T18:41:30.690Z",
+  "task": "Please do this in Brevo: Check your access to custom object features. Use the catalog action \"custom_objects.get_object_access_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 5501,
+  "steps": [
+   {
+    "action": "custom_objects.get_object_access_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "custom_objects.get_object_access_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "deals.get_all_deals",
+  "at": "2026-12-23T18:41:34.728Z",
+  "task": "Please do this in Brevo: Get all deals. Use the catalog action \"deals.get_all_deals\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 7818,
+  "steps": [
+   {
+    "action": "deals.get_all_deals",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "deals.get_all_deals",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "deals.get_all_pipelines",
+  "at": "2026-12-23T18:41:39.513Z",
+  "task": "Please do this in Brevo: Get all pipelines. Use the catalog action \"deals.get_all_pipelines\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 6733,
+  "steps": [
+   {
+    "action": "deals.get_all_pipelines",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "deals.get_all_pipelines",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "deals.get_deal_attributes",
+  "at": "2026-12-23T18:41:45.775Z",
+  "task": "Please do this in Brevo: Get deal attributes. Use the catalog action \"deals.get_deal_attributes\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 8396,
+  "steps": [
+   {
+    "action": "deals.get_deal_attributes",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "deals.get_deal_attributes",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "domains.get_domains",
+  "at": "2026-12-23T18:41:53.316Z",
+  "task": "Please do this in Brevo: Get the list of all sender domains. Use the catalog action \"domains.get_domains\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 6739,
+  "steps": [
+   {
+    "action": "domains.get_domains",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "domains.get_domains",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "domains.list_domain_private",
+  "at": "2026-12-23T18:41:57.014Z",
+  "task": "Please do this in Brevo: List account domains. Use the catalog action \"domains.list_domain_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 5651,
+  "steps": [
+   {
+    "action": "domains.list_domain_private",
+    "status": 200
+   }
+  ],
+  "request": {
+   "query": {
+    "limit": 10,
+    "page": 1
+   }
+  },
+  "responseStatus": 200,
+  "check": {
+   "action": "domains.list_domain_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "ecommerce.get_attribution_metrics_for_one_or_more_brevo_campaigns_or_workflows",
+  "at": "2026-12-23T18:42:01.551Z",
+  "task": "Please do this in Brevo: Get attribution metrics for one or more Brevo campaigns or workflows. Use the catalog action \"ecommerce.get_attribution_metrics_for_one_or_more_brevo_campaigns_or_workflows\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "failed",
+  "note": "Brevo answered 403: Forbidden.",
+  "tokens": 30749,
+  "steps": [
+   {
+    "action": "email_campaigns.list_email_campaign_private",
+    "status": 200
+   },
+   {
+    "action": "ecommerce.get_attribution_metrics_for_one_or_more_brevo_campaigns_or_workflows",
+    "status": 403
+   },
+   {
+    "action": "ecommerce.get_attribution_metrics_for_one_or_more_brevo_campaigns_or_workflows",
+    "status": 403
+   }
+  ],
+  "request": {},
+  "responseStatus": 403,
+  "check": null
+ },
+ {
+  "actionId": "ecommerce.get_categories",
+  "at": "2026-12-23T18:42:14.973Z",
+  "task": "Please do this in Brevo: Return all your categories. Use the catalog action \"ecommerce.get_categories\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "failed",
+  "note": "Brevo answered 403: Your eCommerce section is not yet activated.",
+  "tokens": 7414,
+  "steps": [
+   {
+    "action": "ecommerce.get_categories",
+    "status": 403
+   }
+  ],
+  "request": {
+   "query": {
+    "limit": 100,
+    "offset": 0
+   }
+  },
+  "responseStatus": 403,
+  "check": null
+ },
+ {
+  "actionId": "ecommerce.get_orders",
+  "at": "2026-12-23T18:42:19.916Z",
+  "task": "Please do this in Brevo: Get order details. Use the catalog action \"ecommerce.get_orders\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "failed",
+  "note": "Brevo answered 403: Your eCommerce section is not yet activated.",
+  "tokens": 6302,
+  "steps": [
+   {
+    "action": "ecommerce.get_orders",
+    "status": 403
+   }
+  ],
+  "request": {},
+  "responseStatus": 403,
+  "check": null
+ },
+ {
+  "actionId": "ecommerce.get_products",
+  "at": "2026-12-23T18:42:24.953Z",
+  "task": "Please do this in Brevo: Return all your products. Use the catalog action \"ecommerce.get_products\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "failed",
+  "note": "Brevo answered 403: Your eCommerce section is not yet activated.",
+  "tokens": 9969,
+  "steps": [
+   {
+    "action": "ecommerce.get_products",
+    "status": 403
+   }
+  ],
+  "request": {},
+  "responseStatus": 403,
+  "check": null
+ },
+ {
+  "actionId": "ecommerce.get_the_iso_4217_compliant_display_currency_code_for_your_brevo_account",
+  "at": "2026-12-23T18:42:29.685Z",
+  "task": "Please do this in Brevo: Get the ISO 4217 compliant display currency code for your Brevo account. Use the catalog action \"ecommerce.get_the_iso_4217_compliant_display_currency_code_for_your_brevo_account\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "failed",
+  "note": "Brevo answered 403: Forbidden.",
+  "tokens": 6067,
+  "steps": [
+   {
+    "action": "ecommerce.get_the_iso_4217_compliant_display_currency_code_for_your_brevo_account",
+    "status": 403
+   }
+  ],
+  "request": {},
+  "responseStatus": 403,
+  "check": null
+ },
+ {
+  "actionId": "ecommerce.get_wishlists",
+  "at": "2026-12-23T18:42:34.916Z",
+  "task": "Please do this in Brevo: Return the wishlists of a contact. Use the catalog action \"ecommerce.get_wishlists\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "failed",
+  "note": "Brevo answered 403.",
+  "tokens": 33156,
+  "steps": [
+   {
+    "action": "contacts.get_contacts",
+    "status": 200
+   },
+   {
+    "action": "ecommerce.get_wishlists",
+    "status": 403
+   }
+  ],
+  "request": {
+   "query": {
+    "email_id": "<email_id>"
+   }
+  },
+  "responseStatus": 403,
+  "check": null
+ },
+ {
+  "actionId": "email_campaigns.get_email_campaign_count_private",
+  "at": "2026-12-23T18:42:50.456Z",
+  "task": "Please do this in Brevo: Get email campaign counts. Use the catalog action \"email_campaigns.get_email_campaign_count_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 5487,
+  "steps": [
+   {
+    "action": "email_campaigns.get_email_campaign_count_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "email_campaigns.get_email_campaign_count_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "email_campaigns.get_email_campaign_settings_private",
+  "at": "2026-12-23T18:42:54.813Z",
+  "task": "Please do this in Brevo: Get campaign plan limits and permissions. Use the catalog action \"email_campaigns.get_email_campaign_settings_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 9429,
+  "steps": [
+   {
+    "action": "email_campaigns.get_email_campaign_settings_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "email_campaigns.get_email_campaign_settings_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "email_campaigns.get_email_campaigns",
+  "at": "2026-12-23T18:42:44.679Z",
+  "task": "Please do this in Brevo: Return all your created email campaigns. Use the catalog action \"email_campaigns.get_email_campaigns\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 27933,
+  "steps": [
+   {
+    "action": "email_campaigns.get_email_campaigns",
+    "status": 200
+   }
+  ],
+  "request": {
+   "query": {
+    "excludeHtmlContent": true
+   }
+  },
+  "responseStatus": 200,
+  "check": {
+   "action": "email_campaigns.get_email_campaigns",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "email_campaigns.get_sending_health_private",
+  "at": "2026-12-23T18:43:00.613Z",
+  "task": "Please do this in Brevo: Get email sending health verdict. Use the catalog action \"email_campaigns.get_sending_health_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 5617,
+  "steps": [
+   {
+    "action": "email_campaigns.get_sending_health_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "email_campaigns.get_sending_health_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "email_campaigns.list_email_campaign_private",
+  "at": "2026-12-23T18:43:04.908Z",
+  "task": "Please do this in Brevo: List email campaigns. Use the catalog action \"email_campaigns.list_email_campaign_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 6982,
+  "steps": [
+   {
+    "action": "email_campaigns.list_email_campaign_private",
+    "status": 200
+   }
+  ],
+  "request": {
+   "query": {
+    "pageNumber": 1,
+    "pagingLimit": 25,
+    "showTotal": true
+   }
+  },
+  "responseStatus": 200,
+  "check": {
+   "action": "email_campaigns.list_email_campaign_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "email_campaigns.list_tag_private",
+  "at": "2026-12-23T18:43:09.616Z",
+  "task": "Please do this in Brevo: List tags. Use the catalog action \"email_campaigns.list_tag_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 5201,
+  "steps": [
+   {
+    "action": "email_campaigns.list_tag_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "email_campaigns.list_tag_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "email_editor.list_language_private",
+  "at": "2026-12-23T18:43:14.032Z",
+  "task": "Please do this in Brevo: List email editor localization languages. Use the catalog action \"email_editor.list_language_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 8550,
+  "steps": [
+   {
+    "action": "email_editor.list_language_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "email_editor.list_language_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "event.get_events",
+  "at": "2026-12-23T18:43:22.961Z",
+  "task": "Please do this in Brevo: Get events. Use the catalog action \"event.get_events\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 6815,
+  "steps": [
+   {
+    "action": "event.get_events",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "event.get_events",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "events.list_event_date_private",
+  "at": "2026-12-23T18:43:28.471Z",
+  "task": "Please do this in Brevo: List event dates in a date range. Use the catalog action \"events.list_event_date_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 6416,
+  "steps": [
+   {
+    "action": "events.list_event_date_private",
+    "status": 200
+   }
+  ],
+  "request": {
+   "query": {
+    "startDate": "2026-01-01",
+    "endDate": "2026-12-31",
+    "timezone": "UTC"
+   }
+  },
+  "responseStatus": 200,
+  "check": {
+   "action": "events.list_event_date_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "events.list_event_private",
+  "at": "2026-12-23T18:43:36.528Z",
+  "task": "Please do this in Brevo: List events by type and status. Use the catalog action \"events.list_event_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 5828,
+  "steps": [
+   {
+    "action": "events.list_event_private",
+    "status": 200
+   }
+  ],
+  "request": {
+   "query": {
+    "limit": 3,
+    "sort": "desc",
+    "eventType": "campaign",
+    "status": "sent"
+   }
+  },
+  "responseStatus": 200,
+  "check": {
+   "action": "events.list_event_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "external_feeds.get_all_external_feeds",
+  "at": "2026-12-23T18:43:41.444Z",
+  "task": "Please do this in Brevo: Get all external feeds. Use the catalog action \"external_feeds.get_all_external_feeds\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "failed",
+  "note": "Brevo answered 403: This feature is only available to customers with an Enterprise plan. To enable it, please contact your customer success manager.",
+  "tokens": 8722,
+  "steps": [
+   {
+    "action": "external_feeds.get_all_external_feeds",
+    "status": 403
+   }
+  ],
+  "request": {},
+  "responseStatus": 403,
+  "check": null
+ },
+ {
+  "actionId": "files.get_all_files",
+  "at": "2026-12-23T18:43:46.387Z",
+  "task": "Please do this in Brevo: Get all files. Use the catalog action \"files.get_all_files\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 6649,
+  "steps": [
+   {
+    "action": "files.get_all_files",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "files.get_all_files",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "folders.get_folder_private",
+  "at": "2026-12-23T18:43:50.669Z",
+  "task": "Please do this in Brevo: Get folder details by ID. Use the catalog action \"folders.get_folder_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 56183,
+  "steps": [
+   {
+    "action": "templates.get_folder_layers_private",
+    "status": 204
+   },
+   {
+    "action": "folders.get_folder_private",
+    "status": 400
+   },
+   {
+    "action": "contact_lists.list_contact_list_private",
+    "status": 200
+   },
+   {
+    "action": "folders.get_folder_private",
+    "status": 200
+   }
+  ],
+  "request": {
+   "query": {
+    "service": "email",
+    "type": "template",
+    "ids": "<ids>"
+   }
+  },
+  "responseStatus": 200,
+  "check": {
+   "action": "folders.get_folder_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "forms.get_forms_account_settings_private",
+  "at": "2026-12-23T18:44:12.076Z",
+  "task": "Please do this in Brevo: Get account settings for forms. Use the catalog action \"forms.get_forms_account_settings_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 6703,
+  "steps": [
+   {
+    "action": "forms.get_forms_account_settings_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "forms.get_forms_account_settings_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "forms.list_attribute_private",
+  "at": "2026-12-23T18:44:17.723Z",
+  "task": "Please do this in Brevo: List contact and company attributes for forms. Use the catalog action \"forms.list_attribute_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 43202,
+  "steps": [
+   {
+    "action": "forms.list_attribute_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "forms.list_attribute_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "forms.list_contact_list_private",
+  "at": "2026-12-23T18:44:24.097Z",
+  "task": "Please do this in Brevo: List contact lists and folders for forms. Use the catalog action \"forms.list_contact_list_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 6566,
+  "steps": [
+   {
+    "action": "forms.list_contact_list_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "forms.list_contact_list_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "forms.list_email_template_private",
+  "at": "2026-12-23T18:44:29.112Z",
+  "task": "Please do this in Brevo: List email templates for forms. Use the catalog action \"forms.list_email_template_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 6095,
+  "steps": [
+   {
+    "action": "forms.list_email_template_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "forms.list_email_template_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "forms.list_font_private",
+  "at": "2026-12-23T18:44:34.027Z",
+  "task": "Please do this in Brevo: List web fonts for the editor. Use the catalog action \"forms.list_font_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 5468,
+  "steps": [
+   {
+    "action": "forms.list_font_private",
+    "status": 200
+   }
+  ],
+  "request": {
+   "query": {
+    "orderDir": "asc"
+   }
+  },
+  "responseStatus": 200,
+  "check": {
+   "action": "forms.list_font_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "forms.list_form_private",
+  "at": "2026-12-23T18:44:38.672Z",
+  "task": "Please do this in Brevo: List forms. Use the catalog action \"forms.list_form_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 7349,
+  "steps": [
+   {
+    "action": "forms.list_form_private",
+    "status": 200
+   }
+  ],
+  "request": {
+   "query": {
+    "type": "subscription",
+    "limit": 50,
+    "offset": 0
+   }
+  },
+  "responseStatus": 200,
+  "check": {
+   "action": "forms.list_form_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "forms.list_profile_form_private",
+  "at": "2026-12-23T18:44:45.577Z",
+  "task": "Please do this in Brevo: List profile forms for the email editor. Use the catalog action \"forms.list_profile_form_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 5274,
+  "steps": [
+   {
+    "action": "forms.list_profile_form_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "forms.list_profile_form_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "inbound_parsing.get_inbound_email_events",
+  "at": "2026-12-23T18:44:49.960Z",
+  "task": "Please do this in Brevo: Get the list of all the events for the received emails.. Use the catalog action \"inbound_parsing.get_inbound_email_events\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 6647,
+  "steps": [
+   {
+    "action": "inbound_parsing.get_inbound_email_events",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "inbound_parsing.get_inbound_email_events",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "master_account.get_corporate_invited_users_list",
+  "at": "2026-12-23T18:44:55.065Z",
+  "task": "Please do this in Brevo: Get the list of all admin users. Use the catalog action \"master_account.get_corporate_invited_users_list\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "failed",
+  "note": "Brevo answered 403: Current account is not a corporate user.",
+  "tokens": 7408,
+  "steps": [
+   {
+    "action": "master_account.get_corporate_invited_users_list",
+    "status": 403
+   }
+  ],
+  "request": {},
+  "responseStatus": 403,
+  "check": null
+ },
+ {
+  "actionId": "master_account.get_sub_account_groups",
+  "at": "2026-12-23T18:44:59.647Z",
+  "task": "Please do this in Brevo: Get the list of groups. Use the catalog action \"master_account.get_sub_account_groups\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "failed",
+  "note": "Brevo answered 403: Current account is not a corporate user.",
+  "tokens": 5599,
+  "steps": [
+   {
+    "action": "master_account.get_sub_account_groups",
+    "status": 403
+   }
+  ],
+  "request": {},
+  "responseStatus": 403,
+  "check": null
+ },
+ {
+  "actionId": "master_account.get_the_details_of_requested_master_account",
+  "at": "2026-12-23T18:45:04.833Z",
+  "task": "Please do this in Brevo: Get the details of requested master account. Use the catalog action \"master_account.get_the_details_of_requested_master_account\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "failed",
+  "note": "Brevo answered 403: Current account is not a corporate user.",
+  "tokens": 7313,
+  "steps": [
+   {
+    "action": "master_account.get_the_details_of_requested_master_account",
+    "status": 403
+   }
+  ],
+  "request": {},
+  "responseStatus": 403,
+  "check": null
+ },
+ {
+  "actionId": "master_account.get_the_list_of_all_the_sub_accounts_of_the_master_account",
+  "at": "2026-12-23T18:45:10.178Z",
+  "task": "Please do this in Brevo: Get the list of all the sub-accounts of the master account.. Use the catalog action \"master_account.get_the_list_of_all_the_sub_accounts_of_the_master_account\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "failed",
+  "note": "Brevo answered 403: Current account is not a corporate user.",
+  "tokens": 6516,
+  "steps": [
+   {
+    "action": "master_account.get_the_list_of_all_the_sub_accounts_of_the_master_account",
+    "status": 403
+   }
+  ],
+  "request": {
+   "query": {
+    "offset": 0,
+    "limit": 50
+   }
+  },
+  "responseStatus": 403,
+  "check": null
+ },
+ {
+  "actionId": "master_account.list_of_all_ips",
+  "at": "2026-12-23T18:45:15.523Z",
+  "task": "Please do this in Brevo: List of all IPs. Use the catalog action \"master_account.list_of_all_ips\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "failed",
+  "note": "Brevo answered 403: Current account is not a corporate user.",
+  "tokens": 5539,
+  "steps": [
+   {
+    "action": "master_account.list_of_all_ips",
+    "status": 403
+   }
+  ],
+  "request": {},
+  "responseStatus": 403,
+  "check": null
+ },
+ {
+  "actionId": "notes.get_all_notes",
+  "at": "2026-12-23T18:45:20.751Z",
+  "task": "Please do this in Brevo: Get all notes. Use the catalog action \"notes.get_all_notes\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 7800,
+  "steps": [
+   {
+    "action": "notes.get_all_notes",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "notes.get_all_notes",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "notifications.list_notification_private",
+  "at": "2026-12-23T18:45:27.613Z",
+  "task": "Please do this in Brevo: List account notifications. Use the catalog action \"notifications.list_notification_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 7635,
+  "steps": [
+   {
+    "action": "notifications.list_notification_private",
+    "status": 200
+   }
+  ],
+  "request": {
+   "query": {
+    "number": 20,
+    "page": 1
+   }
+  },
+  "responseStatus": 200,
+  "check": {
+   "action": "notifications.list_notification_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "pipelines.list_pipeline_private",
+  "at": "2026-12-23T18:45:35.462Z",
+  "task": "Please do this in Brevo: List deal pipelines with stages and settings. Use the catalog action \"pipelines.list_pipeline_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 13361,
+  "steps": [
+   {
+    "action": "pipelines.list_pipeline_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "pipelines.list_pipeline_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "pipelines.list_pipeline_template_private",
+  "at": "2026-12-23T18:45:43.767Z",
+  "task": "Please do this in Brevo: List deal pipeline templates. Use the catalog action \"pipelines.list_pipeline_template_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 6786,
+  "steps": [
+   {
+    "action": "pipelines.list_pipeline_template_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "pipelines.list_pipeline_template_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "plans.get_crm_plan_private",
+  "at": "2026-12-23T18:45:50.168Z",
+  "task": "Please do this in Brevo: Get CRM plan and usage limits. Use the catalog action \"plans.get_crm_plan_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 6449,
+  "steps": [
+   {
+    "action": "plans.get_crm_plan_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "plans.get_crm_plan_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "plans_and_credits.get_plan_credit_private",
+  "at": "2026-12-23T18:45:55.290Z",
+  "task": "Please do this in Brevo: Get plan and remaining credits. Use the catalog action \"plans_and_credits.get_plan_credit_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 8603,
+  "steps": [
+   {
+    "action": "plans_and_credits.get_plan_credit_private",
+    "status": 200
+   }
+  ],
+  "request": {
+   "query": {
+    "apps": "transactional"
+   }
+  },
+  "responseStatus": 200,
+  "check": {
+   "action": "plans_and_credits.get_plan_credit_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "process.get_processes",
+  "at": "2026-12-23T18:46:01.893Z",
+  "task": "Please do this in Brevo: Get background processes. Use the catalog action \"process.get_processes\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 8257,
+  "steps": [
+   {
+    "action": "process.get_processes",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "process.get_processes",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "program.get_lplist",
+  "at": "2026-12-23T18:46:06.826Z",
+  "task": "Please do this in Brevo: Get loyalty program list. Use the catalog action \"program.get_lplist\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 6734,
+  "steps": [
+   {
+    "action": "program.get_lplist",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "program.get_lplist",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "scores.get_score_days_private",
+  "at": "2026-12-23T18:46:18.957Z",
+  "task": "Please do this in Brevo: Get score days data. Use the catalog action \"scores.get_score_days_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 5398,
+  "steps": [
+   {
+    "action": "scores.get_score_days_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "scores.get_score_days_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "scores.get_score_history_private",
+  "at": "2026-12-23T18:46:23.435Z",
+  "task": "Please do this in Brevo: Get score history. Use the catalog action \"scores.get_score_history_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 5380,
+  "steps": [
+   {
+    "action": "scores.get_score_history_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "scores.get_score_history_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "segments.list_category_private",
+  "at": "2026-12-23T18:46:27.396Z",
+  "task": "Please do this in Brevo: List categories and their sources. Use the catalog action \"segments.list_category_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 5796,
+  "steps": [
+   {
+    "action": "segments.list_category_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "segments.list_category_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "segments.list_contact_association_private",
+  "at": "2026-12-23T18:46:32.488Z",
+  "task": "Please do this in Brevo: List objects associated with contacts. Use the catalog action \"segments.list_contact_association_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 15178,
+  "steps": [
+   {
+    "action": "segments.list_contact_association_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "segments.list_contact_association_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "segments.list_contact_property_private",
+  "at": "2026-12-23T18:46:39.449Z",
+  "task": "Please do this in Brevo: List contact properties for segmentation. Use the catalog action \"segments.list_contact_property_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 44849,
+  "steps": [
+   {
+    "action": "segments.list_contact_property_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "segments.list_contact_property_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "segments.list_event_private",
+  "at": "2026-12-23T18:46:46.814Z",
+  "task": "Please do this in Brevo: List events available for segmentation. Use the catalog action \"segments.list_event_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 6696,
+  "steps": [
+   {
+    "action": "segments.list_event_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "segments.list_event_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "segments.list_segment_folder_private",
+  "at": "2026-12-23T18:46:52.601Z",
+  "task": "Please do this in Brevo: List segment folders. Use the catalog action \"segments.list_segment_folder_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 5596,
+  "steps": [
+   {
+    "action": "segments.list_segment_folder_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "segments.list_segment_folder_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "senders.get_ips",
+  "at": "2026-12-23T18:46:56.653Z",
+  "task": "Please do this in Brevo: Get all the dedicated IPs for your account. Use the catalog action \"senders.get_ips\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 6066,
+  "steps": [
+   {
+    "action": "senders.get_ips",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "senders.get_ips",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "senders.get_senders",
+  "at": "2026-12-23T18:47:00.953Z",
+  "task": "Please do this in Brevo: Get email senders. Use the catalog action \"senders.get_senders\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 6927,
+  "steps": [
+   {
+    "action": "senders.get_senders",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "senders.get_senders",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "senders.list_sender_private",
+  "at": "2026-12-23T18:47:05.276Z",
+  "task": "Please do this in Brevo: List active email senders. Use the catalog action \"senders.list_sender_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 5721,
+  "steps": [
+   {
+    "action": "senders.list_sender_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "senders.list_sender_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "sms_campaigns.get_sms_campaigns",
+  "at": "2026-12-23T18:46:10.777Z",
+  "task": "Please do this in Brevo: Returns the information for all your created SMS campaigns. Use the catalog action \"sms_campaigns.get_sms_campaigns\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 9528,
+  "steps": [
+   {
+    "action": "sms_campaigns.get_sms_campaigns",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "sms_campaigns.get_sms_campaigns",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "sms_templates.get_smstemplates",
+  "at": "2026-12-23T18:46:14.862Z",
+  "task": "Please do this in Brevo: Return all your created SMS templates. Use the catalog action \"sms_templates.get_smstemplates\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 7093,
+  "steps": [
+   {
+    "action": "sms_templates.get_smstemplates",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "sms_templates.get_smstemplates",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "tags.list_tag_private",
+  "at": "2026-12-23T18:47:10.388Z",
+  "task": "Please do this in Brevo: List tags. Use the catalog action \"tags.list_tag_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 5557,
+  "steps": [
+   {
+    "action": "tags.list_tag_private",
+    "status": 200
+   }
+  ],
+  "request": {
+   "query": {
+    "limit": 50,
+    "offset": 0
+   }
+  },
+  "responseStatus": 200,
+  "check": {
+   "action": "tags.list_tag_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "tasks.get_all_task_types",
+  "at": "2026-12-23T18:47:14.618Z",
+  "task": "Please do this in Brevo: Get all task types. Use the catalog action \"tasks.get_all_task_types\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 5927,
+  "steps": [
+   {
+    "action": "tasks.get_all_task_types",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "tasks.get_all_task_types",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "tasks.get_all_tasks",
+  "at": "2026-12-23T18:47:19.623Z",
+  "task": "Please do this in Brevo: Get all tasks. Use the catalog action \"tasks.get_all_tasks\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 7947,
+  "steps": [
+   {
+    "action": "tasks.get_all_tasks",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "tasks.get_all_tasks",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "tasks.list_task_type_private",
+  "at": "2026-12-23T18:47:23.802Z",
+  "task": "Please do this in Brevo: List CRM task types. Use the catalog action \"tasks.list_task_type_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 5824,
+  "steps": [
+   {
+    "action": "tasks.list_task_type_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "tasks.list_task_type_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "templates.get_folder_layers_private",
+  "at": "2026-12-23T18:47:28.836Z",
+  "task": "Please do this in Brevo: Get folder layers. Use the catalog action \"templates.get_folder_layers_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 5281,
+  "steps": [
+   {
+    "action": "templates.get_folder_layers_private",
+    "status": 204
+   }
+  ],
+  "request": {},
+  "responseStatus": 204,
+  "check": {
+   "action": "templates.get_folder_layers_private",
+   "status": 204,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "templates.list_email_template_private",
+  "at": "2026-12-23T18:47:34.043Z",
+  "task": "Please do this in Brevo: List email templates. Use the catalog action \"templates.list_email_template_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 6826,
+  "steps": [
+   {
+    "action": "templates.list_email_template_private",
+    "status": 200
+   }
+  ],
+  "request": {
+   "query": {
+    "page_number": 1,
+    "paging_limit": 50,
+    "sort_by": "id",
+    "sort_order": "desc"
+   }
+  },
+  "responseStatus": 200,
+  "check": {
+   "action": "templates.list_email_template_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "tracking_settings.get_utm_settings_private",
+  "at": "2026-12-23T18:47:39.764Z",
+  "task": "Please do this in Brevo: Get UTM tracking settings. Use the catalog action \"tracking_settings.get_utm_settings_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 6829,
+  "steps": [
+   {
+    "action": "tracking_settings.get_utm_settings_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "tracking_settings.get_utm_settings_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "transactional_emails.get_aggregated_smtp_report",
+  "at": "2026-12-23T18:48:20.442Z",
+  "task": "Please do this in Brevo: Get your transactional email activity aggregated over a period of time. Use the catalog action \"transactional_emails.get_aggregated_smtp_report\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 7474,
+  "steps": [
+   {
+    "action": "transactional_emails.get_aggregated_smtp_report",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "transactional_emails.get_aggregated_smtp_report",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "transactional_emails.get_blocked_domains",
+  "at": "2026-12-23T18:48:25.349Z",
+  "task": "Please do this in Brevo: Get the list of blocked domains. Use the catalog action \"transactional_emails.get_blocked_domains\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 5414,
+  "steps": [
+   {
+    "action": "transactional_emails.get_blocked_domains",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "transactional_emails.get_blocked_domains",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "transactional_emails.get_email_event_report",
+  "at": "2026-12-23T18:48:29.093Z",
+  "task": "Please do this in Brevo: Get all your transactional email activity (unaggregated events). Use the catalog action \"transactional_emails.get_email_event_report\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 8254,
+  "steps": [
+   {
+    "action": "transactional_emails.get_email_event_report",
+    "status": 200
+   }
+  ],
+  "request": {
+   "query": {
+    "days": 90,
+    "limit": 5000
+   }
+  },
+  "responseStatus": 200,
+  "check": {
+   "action": "transactional_emails.get_email_event_report",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "transactional_emails.get_smtp_report",
+  "at": "2026-12-23T18:48:35.070Z",
+  "task": "Please do this in Brevo: Get your transactional email activity aggregated per day. Use the catalog action \"transactional_emails.get_smtp_report\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 7456,
+  "steps": [
+   {
+    "action": "transactional_emails.get_smtp_report",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "transactional_emails.get_smtp_report",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "transactional_emails.get_smtp_settings_private",
+  "at": "2026-12-23T18:48:39.375Z",
+  "task": "Please do this in Brevo: Get SMTP connection settings. Use the catalog action \"transactional_emails.get_smtp_settings_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 5701,
+  "steps": [
+   {
+    "action": "transactional_emails.get_smtp_settings_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "transactional_emails.get_smtp_settings_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "transactional_emails.get_smtp_templates",
+  "at": "2026-12-23T18:48:43.982Z",
+  "task": "Please do this in Brevo: Get the list of email templates. Use the catalog action \"transactional_emails.get_smtp_templates\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 15477,
+  "steps": [
+   {
+    "action": "transactional_emails.get_smtp_templates",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "transactional_emails.get_smtp_templates",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "transactional_emails.get_transac_blocked_contacts",
+  "at": "2026-12-23T18:48:49.997Z",
+  "task": "Please do this in Brevo: Get the list of blocked or unsubscribed transactional contacts. Use the catalog action \"transactional_emails.get_transac_blocked_contacts\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 7445,
+  "steps": [
+   {
+    "action": "transactional_emails.get_transac_blocked_contacts",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "transactional_emails.get_transac_blocked_contacts",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "transactional_emails.get_transac_emails_list",
+  "at": "2026-12-23T18:48:55.031Z",
+  "task": "Please do this in Brevo: Get the list of transactional emails on the basis of allowed filters. Use the catalog action \"transactional_emails.get_transac_emails_list\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 58202,
+  "steps": [
+   {
+    "action": "transactional_emails.get_email_event_report",
+    "status": 200
+   },
+   {
+    "action": "transactional_emails.get_smtp_templates",
+    "status": 200
+   },
+   {
+    "action": "transactional_emails.get_transac_emails_list",
+    "status": 200
+   }
+  ],
+  "request": {
+   "query": {
+    "templateId": "<templateId>"
+   }
+  },
+  "responseStatus": 200,
+  "check": {
+   "action": "transactional_emails.get_transac_emails_list",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "transactional_emails.get_transactional_email_statistics_private",
+  "at": "2026-12-23T18:49:08.272Z",
+  "task": "Please do this in Brevo: Get transactional email summary statistics. Use the catalog action \"transactional_emails.get_transactional_email_statistics_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 5711,
+  "steps": [
+   {
+    "action": "transactional_emails.get_transactional_email_statistics_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "transactional_emails.get_transactional_email_statistics_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "transactional_emails.list_email_log_filter_option_private",
+  "at": "2026-12-23T18:49:13.583Z",
+  "task": "Please do this in Brevo: List email log filter options. Use the catalog action \"transactional_emails.list_email_log_filter_option_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 5523,
+  "steps": [
+   {
+    "action": "transactional_emails.list_email_log_filter_option_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "transactional_emails.list_email_log_filter_option_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "transactional_emails.list_real_time_email_event_private",
+  "at": "2026-12-23T18:49:17.894Z",
+  "task": "Please do this in Brevo: Get real-time transactional email activity. Use the catalog action \"transactional_emails.list_real_time_email_event_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 5644,
+  "steps": [
+   {
+    "action": "transactional_emails.list_real_time_email_event_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "transactional_emails.list_real_time_email_event_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "transactional_sms.get_sms_events",
+  "at": "2026-12-23T18:47:46.195Z",
+  "task": "Please do this in Brevo: Get all your SMS activity (unaggregated events). Use the catalog action \"transactional_sms.get_sms_events\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "failed",
+  "note": "Brevo answered 500: Invalid Request.",
+  "tokens": 14479,
+  "steps": [
+   {
+    "action": "transactional_sms.get_sms_events",
+    "status": 500
+   },
+   {
+    "action": "transactional_sms.get_sms_events",
+    "status": 500
+   },
+   {
+    "action": "transactional_sms.get_sms_events",
+    "status": 500
+   }
+  ],
+  "request": {
+   "query": {
+    "days": 7
+   }
+  },
+  "responseStatus": 500,
+  "check": null
+ },
+ {
+  "actionId": "transactional_sms.get_transac_aggregated_sms_report",
+  "at": "2026-12-23T18:47:55.315Z",
+  "task": "Please do this in Brevo: Get your SMS activity aggregated over a period of time. Use the catalog action \"transactional_sms.get_transac_aggregated_sms_report\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "failed",
+  "note": "Brevo answered 500: Invalid Request.",
+  "tokens": 14076,
+  "steps": [
+   {
+    "action": "transactional_sms.get_transac_aggregated_sms_report",
+    "status": 500
+   },
+   {
+    "action": "transactional_sms.get_transac_aggregated_sms_report",
+    "status": 500
+   },
+   {
+    "action": "transactional_sms.get_transac_aggregated_sms_report",
+    "status": 500
+   }
+  ],
+  "request": {
+   "query": {
+    "startDate": "2025-01-01",
+    "endDate": "2025-01-31"
+   }
+  },
+  "responseStatus": 500,
+  "check": null
+ },
+ {
+  "actionId": "transactional_sms.get_transac_sms_report",
+  "at": "2026-12-23T18:48:05.514Z",
+  "task": "Please do this in Brevo: Get your SMS activity aggregated per day. Use the catalog action \"transactional_sms.get_transac_sms_report\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "failed",
+  "note": "Brevo answered 500: Invalid Request.",
+  "tokens": 14133,
+  "steps": [
+   {
+    "action": "transactional_sms.get_transac_sms_report",
+    "status": 500
+   },
+   {
+    "action": "transactional_sms.get_transac_sms_report",
+    "status": 500
+   },
+   {
+    "action": "transactional_sms.get_transac_sms_report",
+    "status": 500
+   }
+  ],
+  "request": {
+   "query": {
+    "days": 7,
+    "sort": "desc"
+   }
+  },
+  "responseStatus": 500,
+  "check": null
+ },
+ {
+  "actionId": "transactional_whats_app.get_whatsapp_event_report",
+  "at": "2026-12-23T18:48:15.316Z",
+  "task": "Please do this in Brevo: Get all your WhatsApp activity (unaggregated events). Use the catalog action \"transactional_whats_app.get_whatsapp_event_report\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 7545,
+  "steps": [
+   {
+    "action": "transactional_whats_app.get_whatsapp_event_report",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "transactional_whats_app.get_whatsapp_event_report",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "user.get_custom_roles",
+  "at": "2026-12-23T18:49:23.727Z",
+  "task": "Please do this in Brevo: Get custom roles. Use the catalog action \"user.get_custom_roles\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "failed",
+  "note": "Brevo answered 403: custom roles are only available for enterprise sub-accounts.",
+  "tokens": 6230,
+  "steps": [
+   {
+    "action": "user.get_custom_roles",
+    "status": 403
+   }
+  ],
+  "request": {},
+  "responseStatus": 403,
+  "check": null
+ },
+ {
+  "actionId": "user.get_invited_users_list",
+  "at": "2026-12-23T18:49:28.568Z",
+  "task": "Please do this in Brevo: Get the list of all your users. Use the catalog action \"user.get_invited_users_list\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 6210,
+  "steps": [
+   {
+    "action": "user.get_invited_users_list",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "user.get_invited_users_list",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "users.get_user_permission_private",
+  "at": "2026-12-23T18:49:34.204Z",
+  "task": "Please do this in Brevo: Get my user permissions. Use the catalog action \"users.get_user_permission_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 7452,
+  "steps": [
+   {
+    "action": "users.get_user_permission_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "users.get_user_permission_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "users.list_user_private",
+  "at": "2026-12-23T18:49:39.857Z",
+  "task": "Please do this in Brevo: List CRM users. Use the catalog action \"users.list_user_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 6030,
+  "steps": [
+   {
+    "action": "users.list_user_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "users.list_user_private",
+   "status": 200,
+   "confirmed": true
+  }
+ },
+ {
+  "actionId": "webhooks.get_webhooks",
+  "at": "2026-12-23T18:49:44.927Z",
+  "task": "Please do this in Brevo: Get all webhooks. Use the catalog action \"webhooks.get_webhooks\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "failed",
+  "note": "Brevo answered 400: Webhook record does not exist.",
+  "tokens": 14583,
+  "steps": [
+   {
+    "action": "webhooks.get_webhooks",
+    "status": 400
+   },
+   {
+    "action": "webhooks.get_webhooks",
+    "status": 400
+   },
+   {
+    "action": "webhooks.get_webhooks",
+    "status": 400
+   }
+  ],
+  "request": {
+   "query": {
+    "type": "inbound"
+   }
+  },
+  "responseStatus": 400,
+  "check": null
+ },
+ {
+  "actionId": "whats_app_campaigns.get_whats_app_campaigns",
+  "at": "2026-12-23T18:49:54.557Z",
+  "task": "Please do this in Brevo: Return all your created WhatsApp campaigns. Use the catalog action \"whats_app_campaigns.get_whats_app_campaigns\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "failed",
+  "note": "Brevo answered 403: plan not eligible for using whatsapp.",
+  "tokens": 8197,
+  "steps": [
+   {
+    "action": "whats_app_campaigns.get_whats_app_campaigns",
+    "status": 403
+   }
+  ],
+  "request": {},
+  "responseStatus": 403,
+  "check": null
+ },
+ {
+  "actionId": "whats_app_campaigns.get_whats_app_config",
+  "at": "2026-12-23T18:49:59.660Z",
+  "task": "Please do this in Brevo: Get your WhatsApp API account information. Use the catalog action \"whats_app_campaigns.get_whats_app_config\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "failed",
+  "note": "Brevo answered 403: plan not eligible for using whatsapp.",
+  "tokens": 6535,
+  "steps": [
+   {
+    "action": "whats_app_campaigns.get_whats_app_config",
+    "status": 403
+   }
+  ],
+  "request": {},
+  "responseStatus": 403,
+  "check": null
+ },
+ {
+  "actionId": "whats_app_campaigns.get_whats_app_templates",
+  "at": "2026-12-23T18:50:05.436Z",
+  "task": "Please do this in Brevo: Return all your created WhatsApp templates. Use the catalog action \"whats_app_campaigns.get_whats_app_templates\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "failed",
+  "note": "Brevo answered 403: plan not eligible for using whatsapp.",
+  "tokens": 7543,
+  "steps": [
+   {
+    "action": "whats_app_campaigns.get_whats_app_templates",
+    "status": 403
+   }
+  ],
+  "request": {},
+  "responseStatus": 403,
+  "check": null
+ },
+ {
+  "actionId": "whats_app_campaigns.get_whatsapp_account_info_private",
+  "at": "2026-12-23T18:50:10.604Z",
+  "task": "Please do this in Brevo: Get WhatsApp campaign account info. Use the catalog action \"whats_app_campaigns.get_whatsapp_account_info_private\".\nIt only reads. If it needs an ID, get one from the account first.\nRun that action successfully once, then stop.",
+  "status": "passed",
+  "note": "A fresh agent ran it, and a second call outside the agent returned the same fields.",
+  "tokens": 6899,
+  "steps": [
+   {
+    "action": "whats_app_campaigns.get_whatsapp_account_info_private",
+    "status": 200
+   }
+  ],
+  "request": {},
+  "responseStatus": 200,
+  "check": {
+   "action": "whats_app_campaigns.get_whatsapp_account_info_private",
+   "status": 200,
+   "confirmed": true
+  }
+ }
+]

@@ -17,7 +17,7 @@ Open http://127.0.0.1:3000 and follow the steps, one per screen. The app opens t
 2. **Product.** `brevo.com` is filled in. "Find sign-in options" opens the sign-in page and lists the ways to sign in.
 3. **Brevo API key.** In Brevo, open Settings, SMTP & API, API Keys & MCP. The key starts with `xkeysib-`. Choose Full access, because a restricted key makes some actions fail. An SMTP or MCP key will not work.
 4. **Brevo sign-in.** A separate Chrome window opens on Brevo's own page. Sign in the way you usually do, wait for your Brevo home page, leave the window open and choose "I'm signed in" in the app. The app connects to that window only then, reads the Brevo session, closes it and deletes its temporary profile.
-5. **Ready.** Open the chat, or choose "Look for more actions" to start discovery and watch its progress live. You can skip discovery: the public actions are already included. Private actions appear only after discovery runs on your account.
+5. **Ready.** Open the chat, or choose "Look for more actions" to start discovery and watch its progress live. You can skip discovery: the public and private actions from this project are already included. Running discovery on your own account updates the private catalog.
 
 Everything can be changed later in Vault.
 
@@ -61,14 +61,16 @@ flowchart LR
 
 ## The catalog
 
-The repository includes the public actions. You build the private part yourself, with discovery on your own account. The app loads every catalog file in `catalog/brevo/` on first start:
+The repository includes the catalog from this account: 326 public actions, 83 private actions and 18 labeled both. Each private action has a redacted capture. The app loads every catalog file in `catalog/brevo/` on first start:
 
 | File | Content | How to get it |
 | --- | --- | --- |
 | `public.json` | Actions from the official API | Included |
-| `private.json` | Actions found while signed in, each with a redacted capture | `pnpm catalog:export`, after discovery |
-| `replays.json` | What each fresh agent ran, and the separate read that checked it | `pnpm catalog:export`, after replay |
+| `private.json` | Actions found while signed in, each with a redacted capture | Included. `pnpm catalog:export` after a new discovery |
+| `replays.json` | What each fresh agent ran, and the separate read that checked it | Included. `pnpm catalog:export` after replay |
 | `coverage.json` | Tasks from Brevo's help center, with and without a matching action | `pnpm coverage` |
+
+Replay on this account marked 121 actions verified, 29 failed and 277 untested. Of the 101 private or shared actions, 77 passed. The run stopped at the token limit after 159 attempts.
 
 Each action has an ID, a plain description, visibility (`public`, `private` or `both`), what it needs (API key or sign-in), risk, a JSON Schema for input and output, errors, where its IDs come from, which read confirms it, evidence and replay status.
 
@@ -103,9 +105,14 @@ Every agent run is traced in `.data/app.db` (table `traces`) with steps, tokens 
 
 ## Known gaps
 
-- No action is marked verified yet. The replay tool is tested on a simulated product, not on the whole catalog.
+- Replay stopped at the 2 million token limit after 159 of 327 queued reads and writes. 121 actions are verified, 29 failed and 277 remain untested.
+- Most failures are free-plan or product limits: corporate account, WhatsApp, eCommerce, consent groups, Enterprise APIs. Four private writes returned 400: three contact-import steps and creating a contact list in the signed-in app.
+- Twenty private or shared actions are still untested, including deleting an import, three private reads (`forms.get_form_private`, `forms.get_form_share_code_private`, `senders.check_sender_private`) and several writes. Replay skips sends, billing, access changes and deletes unless `--clean` is set.
 - The help center coverage report has not been generated.
 - Discovery still checks the token budget between screens and between naming batches, so the current screen or batch can finish slightly over 1.5 million tokens.
 - The sign-in window has no automated test, because it needs a real account.
+- Test items created during discovery and replay may still be in the Brevo account.
+
+With more time: finish the remaining replay, including deletes with `--clean`; generate `coverage.json`; and run discovery again on the reviewer's own account.
 
 Open work is tracked in the repository's issues.
