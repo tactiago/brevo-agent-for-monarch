@@ -17,7 +17,7 @@ Open http://127.0.0.1:3000 and follow the steps, one per screen. The app opens t
 2. **Product.** `brevo.com` is filled in. "Find sign-in options" opens the sign-in page and lists the ways to sign in.
 3. **Brevo API key.** In Brevo, open Settings, SMTP & API, API Keys & MCP. The key starts with `xkeysib-`. Choose Full access, because a restricted key makes some actions fail. An SMTP or MCP key will not work.
 4. **Brevo sign-in.** A separate Chrome window opens on Brevo's own page. Sign in the way you usually do, wait for your Brevo home page, leave the window open and choose "I'm signed in" in the app. The app connects to that window only then, reads the Brevo session, closes it and deletes its temporary profile.
-5. **Ready.** Open the chat, or choose "Look for more actions" to start discovery and watch its progress live. You can skip discovery: the repository already includes a catalog.
+5. **Ready.** Open the chat, or choose "Look for more actions" to start discovery and watch its progress live. You can skip discovery: the public actions are already included. Private actions appear only after discovery runs on your account.
 
 Everything can be changed later in Vault.
 
@@ -61,14 +61,14 @@ flowchart LR
 
 ## The catalog
 
-`catalog/brevo/` holds what the app loads on first start:
+The repository includes the public actions. You build the private part yourself, with discovery on your own account. The app loads every catalog file in `catalog/brevo/` on first start:
 
-| File | Content |
-| --- | --- |
-| `public.json` | Actions from the official API |
-| `private.json` | Actions found while signed in, each with a redacted capture |
-| `replays.json` | What each fresh agent ran, and the separate read that checked it |
-| `coverage.json` | Tasks from Brevo's help center, with and without a matching action |
+| File | Content | How to get it |
+| --- | --- | --- |
+| `public.json` | Actions from the official API | Included |
+| `private.json` | Actions found while signed in, each with a redacted capture | `pnpm catalog:export`, after discovery |
+| `replays.json` | What each fresh agent ran, and the separate read that checked it | `pnpm catalog:export`, after replay |
+| `coverage.json` | Tasks from Brevo's help center, with and without a matching action | `pnpm coverage` |
 
 Each action has an ID, a plain description, visibility (`public`, `private` or `both`), what it needs (API key or sign-in), risk, a JSON Schema for input and output, errors, where its IDs come from, which read confirms it, evidence and replay status.
 
@@ -101,3 +101,11 @@ Every agent run is traced in `.data/app.db` (table `traces`) with steps, tokens 
 - **Other products.** What is specific to Brevo lives in `src/server/products/brevo.ts`. For another URL the app detects sign-in methods and explores with a generic profile. Only Brevo has been tested.
 - **Private endpoints are not a contract.** Brevo can change them at any time. Running discovery again updates them.
 
+## Known gaps
+
+- No action is marked verified yet. The replay tool is tested on a simulated product, not on the whole catalog.
+- The help center coverage report has not been generated.
+- Discovery can pass its token limit, because the limit is checked between screens and naming the actions comes after it. The last two full runs used 1.66 and 1.77 million tokens.
+- The sign-in window has no automated test, because it needs a real account.
+
+Open work is tracked in the repository's issues.
