@@ -1,5 +1,5 @@
 import { getSetting, setSetting } from "../db.ts";
-import { deleteSecret } from "../vault/vault.ts";
+import { deleteSecret, secretStatus } from "../vault/vault.ts";
 import { brevo } from "./brevo.ts";
 import type { ProductProfile } from "./types.ts";
 
@@ -45,8 +45,19 @@ export function profileFor(url: URL): ProductProfile {
   };
 }
 
-export const currentProduct = (): ProductProfile =>
-  profileFor(new URL(getSetting("product_url") ?? "https://brevo.com/"));
+const DEFAULT_URL = "https://brevo.com/";
+
+export const currentProduct = (): ProductProfile => profileFor(new URL(getSetting("product_url") ?? DEFAULT_URL));
+
+/** The address as the person knows it, and whether they have confirmed it. */
+export function productAddress(): { address: string; chosen: boolean } {
+  const chosen = getSetting("product_url");
+  const url = new URL(chosen ?? DEFAULT_URL);
+  return { address: url.hostname + url.pathname.replace(/\/$/, ""), chosen: chosen !== null };
+}
+
+/** The keys the app cannot work without. Signing in is optional. */
+export const isSetUp = (): boolean => secretStatus("llm").saved && (!currentProduct().apiKey || secretStatus("product_api_key").saved);
 
 export function selectProduct(url: URL): ProductProfile {
   const previous = currentProduct();

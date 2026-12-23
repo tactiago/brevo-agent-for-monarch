@@ -10,7 +10,7 @@ Local web app that discovers what Brevo can do, turns it into a catalog of actio
 
 Main job: ask for something in the chat and see it done and confirmed.
 
-Screens: connect (keys and sign-in), chat, discovery chat (live progress), catalog, action detail.
+Screens: setup (first run, one step per screen), Vault (keys and sign-in), chat, discovery chat (live progress), catalog, action detail.
 
 ## Audience and voice
 
@@ -53,7 +53,9 @@ Words: simple, beautiful. Never like: a generic AI site (gradients, glows, spark
 - 2026-12-21 — Five screens built (`src/components/`, layout in `src/app/app.css`) — approved by Tiago as screens and states. The red solid button appears only when approving a deletion.
 - 2026-12-21 — Catalog filter counts follow the search text — a total next to filtered results was misleading.
 - 2026-12-22 — Vault keeps its key in a local file, no system keychain — Tiago's choice, for a simpler review. The connect screen and README recommend spend limits and expiry dates instead.
+- 2026-12-22 — A complete key is checked and saved as soon as it is pasted — Tiago's choice. The button stays for formats the app does not recognize.
 - 2026-12-22 — Sign-in opens an ordinary Chrome window and the person confirms with "I'm signed in" — Google refuses sign-in in a controlled browser, so the app only looks after the person finishes.
+- 2026-12-23 — First run is one step per screen with a thin progress bar and no sidebar — Tiago's choice. Both keys are required, only the sign-in can be skipped. Vault keeps every field on one page for later changes.
 
 ## Open questions
 
