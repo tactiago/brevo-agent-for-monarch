@@ -38,7 +38,7 @@ The file that unlocks the vault is in the same folder, so anyone who copies all 
 | [Google](https://aistudio.google.com/docs/billing) | Monthly cap on the project | None, so delete the key afterwards |
 | [Brevo](https://app.brevo.com/settings/keys/api) | Does not apply | From 7 days |
 
-Providers can take some minutes to enforce a limit, so spending may pass it slightly. Full discovery stops at 1.5 million tokens or 45 minutes. When you finish, delete the keys and choose "Forget" next to the Brevo sign-in.
+Providers can take some minutes to enforce a limit, so spending may pass it slightly. Full discovery stops at 1.5 million tokens or 45 minutes. The token cap covers exploration and naming. Each screen is limited to 8 model steps, and each page view sent to the model is cut at 8,000 characters. When you finish, delete the keys and choose "Forget" next to the Brevo sign-in.
 
 ## How it works
 
@@ -53,7 +53,7 @@ flowchart LR
 
 **Public actions** come from Brevo's OpenAPI file, converted by code. `pnpm catalog:public` compares every value with the source.
 
-**Private actions** come from free exploration. A model walks through the signed-in app in a browser and tries what it finds, using test items. Code records the requests behind each click, removes secrets and infers the input and output shapes. The model only names and describes them. It can raise an action's risk level but never lower it.
+**Private actions** come from free exploration. A model walks through the signed-in app in a browser and tries what it finds, using test items. Code records the requests behind each click, removes secrets and infers the input and output shapes. The model only names and describes them. It can raise an action's risk level but never lower it. Exploration keeps each screen's conversation append-only, caches the prompt prefix, and uses low effort. If the token budget runs out while naming, the run keeps the actions already named.
 
 **The network guard** decides what leaves the browser during discovery. It blocks every change except creating test items, named `agent-test-…`, and editing items the run itself created. It matches both the ID and the kind of item, because list 7 and contact 7 can both exist. Sending, deleting, buying and changing access are blocked, whatever the model tries. A blocked request is still cataloged, without a response.
 
@@ -105,7 +105,7 @@ Every agent run is traced in `.data/app.db` (table `traces`) with steps, tokens 
 
 - No action is marked verified yet. The replay tool is tested on a simulated product, not on the whole catalog.
 - The help center coverage report has not been generated.
-- Discovery can pass its token limit, because the limit is checked between screens and naming the actions comes after it. The last two full runs used 1.66 and 1.77 million tokens.
+- Discovery still checks the token budget between screens and between naming batches, so the current screen or batch can finish slightly over 1.5 million tokens.
 - The sign-in window has no automated test, because it needs a real account.
 
 Open work is tracked in the repository's issues.

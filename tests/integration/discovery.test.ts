@@ -51,7 +51,7 @@ beforeAll(async () => {
       }
       if (req.method === "DELETE") return json(200, {});
       res.writeHead(200, { "content-type": "text/html" });
-      res.end(req.url === "/segments" ? SEGMENTS : PAGE("<h1>Home</h1>"));
+      res.end(req.url === "/segments" ? SEGMENTS : PAGE(`<h1>Home</h1><p>${"x".repeat(20_000)}</p>`));
     });
   });
   await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
@@ -124,6 +124,7 @@ it("discovers a private action, blocks the delete and replays without a browser"
   const everything = JSON.stringify([actions, events, seenByModel]);
   expect(everything).not.toContain(SECRET);
   expect(everything).not.toContain("csrf-token-987654");
+  expect(seenByModel.join("\n")).not.toContain("[older view removed]");
 
   // The executor only talks HTTPS, so the test maps the call to local HTTP.
   const local: typeof fetch = (url, init) => fetch(String(url).replace("https:", "http:"), init);
@@ -131,4 +132,99 @@ it("discovers a private action, blocks the delete and replays without a browser"
   const result = await executeAction(secure, { body: { name: "Replayed", rules: [] } }, { product, fetch: local });
   expect(result).toMatchObject({ ok: true, status: 201 });
   expect(segments.map((s) => s.name)).toContain("Replayed");
+}, 60_000);
+
+const usage = { inputTokens: { total: 10, noCache: 10, cacheRead: 0, cacheWrite: 0 }, outputTokens: { total: 5, text: 5, reasoning: 0 } };
+const reply = (content: unknown[], reason: string) =>
+  ({ content, finishReason: { unified: reason, raw: reason }, usage, warnings: [] }) as never;
+const call = (toolName: string, input: unknown) =>
+  reply([{ type: "tool-call", toolCallId: String(Math.random()), toolName, input: JSON.stringify(input) }], "tool-calls");
+
+async function waitFor(id: string) {
+  while (getRun(id)!.status === "running") await new Promise((r) => setTimeout(r, 100));
+}
+
+it("keeps earlier screen views and caps a long view at 8000 characters", async () => {
+  const seen: string[] = [];
+  const model = new MockLanguageModelV3({
+    doGenerate: async ({ prompt, responseFormat }) => {
+      const text = JSON.stringify(prompt);
+      seen.push(text);
+      if (responseFormat?.type === "json") {
+        const items = JSON.parse((prompt.at(-1)!.content as { text: string }[])[0]!.text) as { index: number }[];
+        return reply([{ type: "text", text: JSON.stringify({ actions: items.map(({ index }) => ({ index, useful: false, verb: "list", object: "item", title: "List items", description: "x", category: "Items", risk: "read", samePublicAction: null })) }) }], "stop");
+      }
+      return call("done", { note: "Looked" });
+    },
+  });
+  const run = startDiscovery(product, { model, headless: true, limits: { paceMs: 0, maxScreens: 1 } });
+  await waitFor(run.id);
+  expect(getRun(run.id)!.status).toBe("completed");
+  const home = seen.find((text) => text.includes("Home"))!;
+  expect(home).toContain("[truncated]");
+  expect((home.match(/x/g) ?? []).length).toBeLessThanOrEqual(8_000);
+  expect(seen.join("\n")).not.toContain("[older view removed]");
+}, 60_000);
+
+it("stops a screen after 8 steps", async () => {
+  let exploreCalls = 0;
+  const model = new MockLanguageModelV3({
+    doGenerate: async ({ responseFormat }) => {
+      if (responseFormat?.type === "json") {
+        return reply([{ type: "text", text: JSON.stringify({ actions: [] }) }], "stop");
+      }
+      exploreCalls++;
+      return call("press", { key: "Tab" });
+    },
+  });
+  const run = startDiscovery(product, { model, headless: true, limits: { paceMs: 0, maxScreens: 1 } });
+  await waitFor(run.id);
+  expect(exploreCalls).toBe(8);
+}, 60_000);
+
+it("sends Anthropic cache control and low effort on exploration and naming", async () => {
+  const model = new MockLanguageModelV3({
+    provider: "anthropic.messages",
+    doGenerate: async ({ prompt, responseFormat }) => {
+      if (responseFormat?.type === "json") {
+        const items = JSON.parse((prompt.at(-1)!.content as { text: string }[])[0]!.text) as { index: number; call: string }[];
+        const actions = items.map(({ index, call: path }) => ({
+          index, useful: true, verb: path.startsWith("GET") ? "list" : "create", object: "segment",
+          title: "Name segment", description: "x", category: "Segments", risk: "read", samePublicAction: null,
+        }));
+        return reply([{ type: "text", text: JSON.stringify({ actions }) }], "stop");
+      }
+      return call("done", { note: "Looked" });
+    },
+  });
+  const run = startDiscovery(product, { model, headless: true, limits: { paceMs: 0 } });
+  await waitFor(run.id);
+  expect(getRun(run.id)!.status).toBe("completed");
+  expect(model.doGenerateCalls.length).toBeGreaterThan(1);
+  for (const request of model.doGenerateCalls) {
+    expect(request.providerOptions).toMatchObject({ anthropic: { effort: "low" } });
+    const system = request.prompt.find((message) => message.role === "system");
+    expect(system?.providerOptions).toMatchObject({ anthropic: { cacheControl: { type: "ephemeral" } } });
+    expect(request.prompt.at(-1)?.providerOptions).toMatchObject({ anthropic: { cacheControl: { type: "ephemeral" } } });
+  }
+}, 60_000);
+
+it("does not name another batch after the token budget is spent", async () => {
+  let namingCalls = 0;
+  const model = new MockLanguageModelV3({
+    doGenerate: async ({ prompt, responseFormat }) => {
+      if (responseFormat?.type === "json") {
+        namingCalls++;
+        const items = JSON.parse((prompt.at(-1)!.content as { text: string }[])[0]!.text) as { index: number }[];
+        return reply([{ type: "text", text: JSON.stringify({ actions: items.map(({ index }) => ({ index, useful: true, verb: "list", object: "segment", title: "List segments", description: "x", category: "Segments", risk: "read", samePublicAction: null })) }) }], "stop");
+      }
+      const text = JSON.stringify(prompt);
+      if (!text.includes("Segment name")) return call("done", { note: "Nothing here" });
+      return call("done", { note: "Looked" });
+    },
+  });
+  const run = startDiscovery(product, { model, headless: true, limits: { paceMs: 0, maxTokens: 20 } });
+  await waitFor(run.id);
+  expect(namingCalls).toBe(0);
+  expect(getRun(run.id)!.stats.tokens).toBeGreaterThanOrEqual(20);
 }, 60_000);

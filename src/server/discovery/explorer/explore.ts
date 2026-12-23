@@ -25,7 +25,7 @@ export const DEFAULT_LIMITS: Limits = {
   maxTokens: 1_500_000,
   maxMinutes: 45,
   drySpell: 12,
-  stepsPerScreen: 14,
+  stepsPerScreen: 8,
   paceMs: 1500,
 };
 
@@ -163,7 +163,7 @@ export async function explore(options: {
   async function view(): Promise<string> {
     const tree = (await page.ariaSnapshot({ mode: "ai" } as never)) as string;
     const text = redactString(tree);
-    return text.length > 16_000 ? `${text.slice(0, 16_000)}\n[truncated]` : text;
+    return text.length > 8_000 ? `${text.slice(0, 8_000)}\n[truncated]` : text;
   }
 
   async function act(label: string, work: () => Promise<unknown>): Promise<string> {
@@ -187,25 +187,18 @@ export async function explore(options: {
       if (!/^(f\d+)?e\d+$/.test(ref)) throw new Error("Unknown ref");
       return page.locator(`aria-ref=${ref}`);
     };
+    const cache = { anthropic: { cacheControl: { type: "ephemeral" as const } } };
     const { totalUsage } = await generateText({
       model,
-      system: prompt(product, marker),
+      system: { role: "system", content: prompt(product, marker), providerOptions: cache },
       prompt: `Screen: ${recorder.screen}\nAlready visited: ${run.stats.screens} screens.\n\n${await view()}`,
       stopWhen: [stepCountIs(limits.stepsPerScreen), ({ steps }) => steps.at(-1)?.toolCalls.some((c) => c.toolName === "done") ?? false],
       abortSignal: run.controller.signal,
-      // Old page snapshots are stale and dominate the cost.
+      providerOptions: { anthropic: { effort: "low" } },
+      // Keep the prefix stable so thinking blocks and the cache still match.
       prepareStep: ({ messages }) => ({
         messages: messages.map((message, index) =>
-          message.role === "tool" && index < messages.length - 3
-            ? {
-                ...message,
-                content: message.content.map((part) =>
-                  part.type === "tool-result"
-                    ? { ...part, output: { type: "text" as const, value: "[older view removed]" } }
-                    : part,
-                ),
-              }
-            : message,
+          index === messages.length - 1 ? { ...message, providerOptions: cache } : message,
         ),
       }),
       tools: {

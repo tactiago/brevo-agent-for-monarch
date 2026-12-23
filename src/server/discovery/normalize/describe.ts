@@ -45,10 +45,14 @@ export async function describeDrafts(
     similarPublic: (text: string) => CatalogAction[];
     onUsage?: (tokens: number) => void;
     abortSignal?: AbortSignal;
+    maxTokens?: number;
+    tokensUsed?: () => number;
   },
 ): Promise<CatalogAction[]> {
   const named: { draft: Draft; action: CatalogAction }[] = [];
+  const cache = { anthropic: { cacheControl: { type: "ephemeral" as const } } };
   for (let start = 0; start < drafts.length; start += 12) {
+    if (options.maxTokens != null && (options.tokensUsed?.() ?? 0) >= options.maxTokens) break;
     const batch = drafts.slice(start, start + 12);
     const items = batch.map((draft, index) => {
       const { request, response } = draft.action;
@@ -69,8 +73,9 @@ export async function describeDrafts(
     const { object, usage } = await generateObject({
       model: options.model,
       schema: descriptionSchema,
-      system: PROMPT,
-      prompt: JSON.stringify(items),
+      system: { role: "system", content: PROMPT, providerOptions: cache },
+      messages: [{ role: "user", content: JSON.stringify(items), providerOptions: cache }],
+      providerOptions: { anthropic: { effort: "low" } },
       abortSignal: options.abortSignal,
     });
     options.onUsage?.(usage.totalTokens ?? 0);
