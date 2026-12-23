@@ -2,6 +2,7 @@ import { generateText, stepCountIs, tool, type LanguageModel } from "ai";
 import type { BrowserContext, Page } from "playwright";
 import { z } from "zod";
 import type { ProductProfile } from "../../products/types.ts";
+import { isSpendLimit } from "../../../lib/llm-errors.ts";
 import { redactString } from "../capture/redact.ts";
 import { Recorder, type Exchange } from "../capture/recorder.ts";
 import { templatePath } from "../normalize/shape.ts";
@@ -121,7 +122,8 @@ export async function explore(options: {
     try {
       if (page.isClosed()) page = await context.newPage();
       await page.goto(target, { waitUntil: "domcontentloaded", timeout: 30_000 });
-      await quiet(page);
+      await page.waitForLoadState("networkidle", { timeout: 4000 }).catch(() => undefined);
+      await recorder.settle();
     } catch {
       run.event("note", `Could not open ${redactString(new URL(target).pathname)}.`);
       continue;
@@ -171,7 +173,7 @@ export async function explore(options: {
     } catch (error) {
       return `Failed: ${redactString((error as Error).message.split("\n")[0]!)}\n\n${await view()}`;
     }
-    await quiet(page);
+    await recorder.settle();
     const host = new URL(page.url()).hostname;
     if (host !== new URL(product.appUrl).hostname) {
       await page.goBack().catch(() => undefined);
@@ -242,12 +244,8 @@ export async function explore(options: {
   }
 }
 
-/** Waits for the page to calm down, without hanging on apps that keep polling. */
-async function quiet(page: Page): Promise<void> {
-  await page.waitForLoadState("networkidle", { timeout: 4000 }).catch(() => undefined);
-}
 
 function isFatal(error: unknown): boolean {
   const status = (error as { statusCode?: number }).statusCode;
-  return status === 401 || status === 402 || status === 403 || /credit|quota|billing/i.test((error as Error).message ?? "");
+  return status === 401 || status === 402 || status === 403 || /credit|quota|billing/i.test((error as Error).message ?? "") || isSpendLimit((error as Error).message ?? "");
 }

@@ -6,6 +6,7 @@ import { ArrowDown, RotateCw } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api, useAppState, useThreadList } from "@/lib/api.ts";
+import { isSpendLimit, SPEND_LIMIT_MESSAGE } from "@/lib/llm-errors.ts";
 import { Approval } from "./Approval.tsx";
 import { Composer } from "./Composer.tsx";
 import { Markdown } from "./Markdown.tsx";
@@ -185,9 +186,10 @@ const shorten = (text: string) => (text.length > 56 ? `${text.slice(0, 55).repla
 
 function friendly(message: string): string {
   if (/abort/i.test(message)) return "Stopped. What was already done stays done.";
+  if (isSpendLimit(message)) return SPEND_LIMIT_MESSAGE;
   if (/credit|quota|billing/i.test(message)) return "Your language model account is out of credit. Add credit with the provider, or replace the key in Vault.";
   if (/rate.?limit|429|overloaded/i.test(message)) return "The language model is busy right now. Wait a moment and try again.";
-  if (/401|403|api.?key|unauthorized|authentication/i.test(message)) return "The language model rejected your key. Replace it in Vault, then try again.";
+  if (/401|403|api.?key|unauthorized|authentication/i.test(message)) return "The language model rejected your key. It may have expired. Replace it in Vault, then try again.";
   if (/Vault/.test(message)) return message;
   return "The agent stopped before finishing. If it was changing something, check whether it was applied before you try again.";
 }

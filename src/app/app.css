@@ -84,6 +84,8 @@ select.field { background-color: var(--color-surface); color: var(--color-text);
 /* Connect */
 .connect section { padding: var(--space-6) 0; border-top: 1px solid var(--color-divider); }
 .connect section > p { margin: var(--space-1) 0 var(--space-4); font-size: var(--text-small); line-height: 22px; max-width: 64ch; }
+.limits { margin-bottom: var(--space-4); font-size: var(--text-small); line-height: 22px; max-width: 64ch; }
+.limits ul { display: grid; gap: var(--space-2); }
 .inline-form { display: flex; gap: var(--space-2); }
 .inline-form .field { flex: 1; min-width: 0; }
 .inline-form .button { min-height: 44px; }

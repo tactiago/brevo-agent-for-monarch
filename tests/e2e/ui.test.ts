@@ -14,6 +14,7 @@ let page: Page;
 beforeAll(async () => {
   fake = await startFakeAnthropic(({ lastUser, toolResults }) => {
     if (lastUser.includes("reject")) return { status: 401 };
+    if (lastUser.includes("limit")) return { status: 400, error: "You have reached your specified workspace API usage limits." };
     if (lastUser.includes("wait")) return { delayMs: 20_000, text: "Too late." };
     return [
       { tool: { name: "search_catalog", input: { query: "delete list" } } },
@@ -82,6 +83,11 @@ it("says what to do when the provider rejects the key mid-chat", async () => {
   await ask("reject this");
   await page.getByText("The language model rejected your key").waitFor();
   expect(await page.getByRole("button", { name: "Try again" }).isVisible()).toBe(true);
+}, 30_000);
+
+it("does not call a spend limit a busy model", async () => {
+  await ask("limit this");
+  await page.getByText("reached its spend limit").waitFor();
 }, 30_000);
 
 it("searches the catalog and opens an action by keyboard", async () => {
