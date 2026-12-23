@@ -82,7 +82,8 @@ async function work(
   const session = JSON.parse(raw) as ProductSession;
   const model = options.model ?? (() => { const c = currentModel(); return createModel(c.provider, c.model, c.apiKey); })();
   run.event("phase", `Exploring ${product.name} while signed in`);
-  const browser = await launchBrowser(options.headless ?? true);
+  // Visible by default: Brevo dropped a signed-in session opened in a background browser.
+  const browser = await launchBrowser(options.headless ?? false);
   let exchanges: Exchange[] = [];
   let stopReason = "";
   try {

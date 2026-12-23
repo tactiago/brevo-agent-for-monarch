@@ -4,9 +4,9 @@ import { startDiscovery } from "../src/server/discovery/engine.ts";
 import { getRun, runEvents } from "../src/server/discovery/runs.ts";
 import { currentProduct } from "../src/server/products/index.ts";
 
-const { values } = parseArgs({ options: { screens: { type: "string" }, tokens: { type: "string" }, window: { type: "boolean", default: false } } });
+const { values } = parseArgs({ options: { screens: { type: "string" }, tokens: { type: "string" }, background: { type: "boolean", default: false } } });
 const run = startDiscovery(currentProduct(), {
-  headless: !values.window,
+  headless: values.background,
   limits: { ...(values.screens ? { maxScreens: Number(values.screens) } : {}), ...(values.tokens ? { maxTokens: Number(values.tokens) } : {}) },
 });
 process.on("SIGINT", () => run.controller.abort());

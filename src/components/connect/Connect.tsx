@@ -261,12 +261,23 @@ function SignIn({ state, onChange }: { state: NonNullable<ReturnType<typeof useA
   const waiting = signIn.status === "waiting";
   const open = async () => { await api("/session", { method: "POST" }).catch(() => undefined); onChange(); };
 
-  if (waiting) {
+  if (signIn.status === "checking") {
     return (
       <div className="saved" role="status">
-        <span className="saved-text"><span className="pulse" aria-hidden />Waiting for you to sign in, in the window that opened…</span>
+        <span className="saved-text"><span className="pulse" aria-hidden />Checking your sign-in…</span>
+      </div>
+    );
+  }
+  if (waiting) {
+    return (
+      <>
+      <div className="saved" role="status">
+        <span className="saved-text"><span className="pulse" aria-hidden />Use the window that opened. When you see your {product.name} home page, leave it open and come back here.</span>
+        <button className="button button-small button-secondary" onClick={async () => { await api("/session", { method: "PATCH" }).catch(() => undefined); onChange(); }}>I’m signed in</button>
         <button className="button button-small button-quiet" onClick={async () => { await api("/session", { method: "DELETE" }); onChange(); }}>Cancel</button>
       </div>
+      {signIn.error && <p className="error" role="alert">{signIn.error}</p>}
+      </>
     );
   }
   if (vault.session.saved) {
@@ -282,7 +293,7 @@ function SignIn({ state, onChange }: { state: NonNullable<ReturnType<typeof useA
     <>
       <button className="button button-secondary" onClick={open}>Sign in to {product.name}<ExternalLink aria-hidden /></button>
       <p className={signIn.status === "failed" ? "error" : "help"} role={signIn.status === "failed" ? "alert" : undefined}>
-        {signIn.status === "failed" ? signIn.error : "Email and password works best. Google may block sign-in in this window."}
+        {signIn.status === "failed" ? signIn.error : "Opens a separate Chrome window. Sign in the way you usually do."}
       </p>
     </>
   );

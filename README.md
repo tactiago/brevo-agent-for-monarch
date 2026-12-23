@@ -16,7 +16,7 @@ Open http://127.0.0.1:3000 and follow the page:
 1. **Language model.** Paste a key from Anthropic (`sk-ant-`), OpenAI (`sk-`) or Google (`AIza` or `AQ.`). The app recognizes the provider, checks the key and lists its models.
 2. **Product.** `brevo.com` is filled in. "Find sign-in options" opens the sign-in page and lists the ways to sign in.
 3. **Brevo API key.** In Brevo, open Settings, SMTP & API, API Keys & MCP. The key starts with `xkeysib-`. Choose Full access, because a restricted key makes some actions fail. An SMTP or MCP key will not work.
-4. **Brevo sign-in.** A Chrome window opens on Brevo's own page. Email and password works best, because Google may block sign-in in this window.
+4. **Brevo sign-in.** A separate Chrome window opens on Brevo's own page. Sign in the way you usually do, wait for your Brevo home page, leave the window open and choose "I'm signed in" in the app. The app connects to that window only then, reads the Brevo session, closes it and deletes its temporary profile.
 5. **Start discovery.** A chat opens and shows progress live. You can skip this: the repository already includes a catalog.
 
 Then start a new chat and try:

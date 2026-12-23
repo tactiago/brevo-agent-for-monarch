@@ -104,7 +104,7 @@ it("discovers a private action, blocks the delete and replays without a browser"
     },
   });
 
-  const run = startDiscovery(product, { model, limits: { paceMs: 0 } });
+  const run = startDiscovery(product, { model, headless: true, limits: { paceMs: 0 } });
   while (getRun(run.id)!.status === "running") await new Promise((r) => setTimeout(r, 100));
   const events = runEvents(run.id);
   expect(getRun(run.id), JSON.stringify(events)).toMatchObject({ status: "completed" });
