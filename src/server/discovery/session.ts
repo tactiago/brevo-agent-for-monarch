@@ -3,7 +3,9 @@ import type { ProductSession } from "../agent/executor.ts";
 import type { ProductProfile } from "../products/types.ts";
 import { saveSecret } from "../vault/vault.ts";
 
-export class BrowserError extends Error {}
+export class BrowserError extends Error {
+  override name = "BrowserError";
+}
 
 export async function launchBrowser(headless: boolean): Promise<Browser> {
   try {

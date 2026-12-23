@@ -2,6 +2,7 @@ import type { ProductSession } from "../../agent/executor.ts";
 import { classifyRisk } from "../../catalog/risk.ts";
 import { slug, type CatalogAction, type JsonSchema } from "../../catalog/schema.ts";
 import type { Exchange } from "../capture/recorder.ts";
+import { redactHeaders, redactString } from "../capture/redact.ts";
 import { collectIds, inferSchema, isIdKey, safeExample, templatePath } from "./shape.ts";
 
 /** An action before the LLM names it, plus the context it needs to do so. */
@@ -205,6 +206,23 @@ export function buildDrafts(
             note: worked.length
               ? `Observed ${worked.length} time(s) in the signed-in app.`
               : `Request observed but blocked before it was sent (${blocked[0]!.blocked}).`,
+            capture: {
+              at: samples.at(-1)!.at,
+              screen: redactString(samples.at(-1)!.screen),
+              trigger: samples.at(-1)!.trigger && redactString(samples.at(-1)!.trigger!),
+              request: {
+                method: first.method,
+                url: `${url.origin}${template}`,
+                headers: redactHeaders(samples.at(-1)!.requestHeaders),
+                body: safeExample(example.value) ?? null,
+              },
+              response: worked.length
+                ? {
+                    status: worked.at(-1)!.status!,
+                    schema: worked.at(-1)!.responseBody === null ? null : inferSchema([worked.at(-1)!.responseBody]),
+                  }
+                : null,
+            },
           },
         ],
         replay: { status: "untested", at: null, ref: null, note: null },

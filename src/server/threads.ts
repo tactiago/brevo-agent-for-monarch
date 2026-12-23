@@ -11,9 +11,15 @@ export function createThread(kind: ThreadKind, title: string, messages: unknown[
   return { id, title, kind };
 }
 
+/** Reuses an untouched chat, so clicking "New chat" twice leaves no clutter. */
+export function openEmptyChat() {
+  const row = db().prepare("SELECT id FROM threads WHERE kind = 'chat' AND messages = '[]' ORDER BY updated_at DESC LIMIT 1").get();
+  return row ? { id: String(row.id) } : createThread("chat", "New chat");
+}
+
 export function listThreads() {
   return db()
-    .prepare("SELECT id, title, kind, updated_at FROM threads ORDER BY updated_at DESC LIMIT 200")
+    .prepare("SELECT id, title, kind, updated_at FROM threads WHERE messages != '[]' ORDER BY updated_at DESC LIMIT 200")
     .all()
     .map((r) => ({ id: String(r.id), title: String(r.title), kind: String(r.kind) as ThreadKind, updatedAt: String(r.updated_at) }));
 }

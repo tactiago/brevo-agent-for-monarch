@@ -3,6 +3,7 @@ import type { DiscoveryGuard } from "../explorer/guard.ts";
 
 /** Raw exchange. Lives in memory during a run; never logged, sent or saved. */
 export type Exchange = {
+  at: string;
   method: string;
   url: string;
   requestHeaders: Record<string, string>;
@@ -51,6 +52,7 @@ export class Recorder {
     if (verdict.allow) return route.continue();
     if (verdict.record) {
       this.exchanges.push({
+        at: new Date().toISOString(),
         method: target.method,
         url: target.url,
         requestHeaders: request.headers(),
@@ -89,6 +91,7 @@ export class Recorder {
     }
     this.guard.learn(target, response.status(), responseBody);
     this.exchanges.push({
+      at: new Date().toISOString(),
       method: target.method,
       url: target.url,
       requestHeaders: await request.allHeaders(),
