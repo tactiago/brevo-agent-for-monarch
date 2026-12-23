@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 
 export function Providers({ children }: { children: ReactNode }) {
   return (
-    <CopilotKitProvider runtimeUrl="/api/copilotkit" showDevConsole={false}>
+    <CopilotKitProvider runtimeUrl="/api/copilotkit" enableInspector={false}>
       {children}
     </CopilotKitProvider>
   );
