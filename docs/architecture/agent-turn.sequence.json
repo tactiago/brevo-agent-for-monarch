@@ -1,0 +1,441 @@
+{
+ "schema_version": 1,
+ "diagram_type": "sequence",
+ "meta": {
+  "title": "How one agent turn runs",
+  "locale": "en",
+  "output": "public/architecture/agent-turn.html",
+  "quality_profile": "showcase",
+  "feedback_links": false,
+  "legend": {
+   "entries": {
+    "default": {
+     "label": "Local read or write"
+    },
+    "emphasis": {
+     "label": "Call that moves the turn forward"
+    },
+    "security": {
+     "label": "Approval by the person"
+    },
+    "dashed": {
+     "label": "Record only"
+    },
+    "return": {
+     "label": "Result or stream"
+    }
+   }
+  }
+ },
+ "participants": [
+  {
+   "id": "person",
+   "type": "external",
+   "label": "Person",
+   "sublabel": "in the browser",
+   "explanation": "Writes the request and approves or declines risky actions."
+  },
+  {
+   "id": "chat",
+   "type": "frontend",
+   "label": "Chat UI",
+   "sublabel": "CopilotKit hooks",
+   "explanation": "src/components/chat/Chat.tsx. useAgent holds the live message list, copilotkit.runAgent starts a run, and useRenderToolCall draws each tool call as a readable step."
+  },
+  {
+   "id": "db",
+   "type": "database",
+   "label": "SQLite",
+   "sublabel": "threads + records",
+   "explanation": "threads is the chat memory: the full message list of each chat. confirmations, executions and traces record what happened during runs."
+  },
+  {
+   "id": "runtime",
+   "type": "backend",
+   "label": "CopilotKit",
+   "sublabel": "BuiltInAgent",
+   "explanation": "src/app/api/copilotkit. Converts the thread to AI SDK messages, calls runAgent and turns the AI SDK stream into AG-UI events. Its default in-memory runner also keeps recent runs until the server restarts; the app relies on SQLite to reopen chats."
+  },
+  {
+   "id": "loop",
+   "type": "backend",
+   "label": "Agent loop",
+   "sublabel": "AI SDK streamText",
+   "explanation": "src/server/agent/run.ts. Repeats model call, tool call, tool result, for up to 16 steps in one turn."
+  },
+  {
+   "id": "model",
+   "type": "cloud",
+   "label": "LLM",
+   "sublabel": "chosen model",
+   "explanation": "Decides the next step. The app sets no thinking options, so thinking appears only when the chosen model produces it by default."
+  },
+  {
+   "id": "tools",
+   "type": "backend",
+   "label": "Tools",
+   "sublabel": "server code",
+   "explanation": "src/server/agent/tools.ts, with the risk gate and the HTTP executor. The model asks for a tool; this code decides whether and how it runs."
+  },
+  {
+   "id": "brevo",
+   "type": "external",
+   "label": "Brevo",
+   "sublabel": "HTTP API",
+   "explanation": "Receives a direct HTTPS call with the credential from the vault. The model never sees the credential."
+  }
+ ],
+ "segments": [
+  {
+   "from": 148,
+   "to": 364,
+   "label": "1. The turn starts"
+  },
+  {
+   "from": 382,
+   "to": 698,
+   "label": "2. Think and find the action"
+  },
+  {
+   "from": 716,
+   "to": 1098,
+   "label": "3. Run it, with approval if risky"
+  },
+  {
+   "from": 1116,
+   "to": 1328,
+   "label": "4. Answer and remember"
+  }
+ ],
+ "messages": [
+  {
+   "id": "ask",
+   "from": "person",
+   "to": "chat",
+   "y": 170,
+   "label": "request",
+   "variant": "emphasis"
+  },
+  {
+   "id": "save-start",
+   "from": "chat",
+   "to": "db",
+   "y": 204,
+   "label": "save thread",
+   "variant": "default"
+  },
+  {
+   "id": "post",
+   "from": "chat",
+   "to": "runtime",
+   "y": 238,
+   "label": "full thread",
+   "variant": "emphasis",
+   "note": "Every turn resends all messages"
+  },
+  {
+   "id": "run",
+   "from": "runtime",
+   "to": "loop",
+   "y": 308,
+   "label": "runAgent()",
+   "variant": "emphasis",
+   "note": "Past thinking is left out"
+  },
+  {
+   "id": "call-1",
+   "from": "loop",
+   "to": "model",
+   "y": 404,
+   "label": "history + tools",
+   "variant": "emphasis"
+  },
+  {
+   "id": "thinking",
+   "from": "model",
+   "to": "loop",
+   "y": 438,
+   "label": "thinking",
+   "variant": "return"
+  },
+  {
+   "id": "reasoning",
+   "from": "loop",
+   "to": "runtime",
+   "y": 472,
+   "label": "reasoning",
+   "variant": "return"
+  },
+  {
+   "id": "status",
+   "from": "runtime",
+   "to": "chat",
+   "y": 506,
+   "label": "\"Thinking\"",
+   "variant": "return",
+   "note": "Shown as status, not as text"
+  },
+  {
+   "id": "want-search",
+   "from": "model",
+   "to": "loop",
+   "y": 576,
+   "label": "tool call",
+   "variant": "return"
+  },
+  {
+   "id": "search",
+   "from": "loop",
+   "to": "tools",
+   "y": 610,
+   "label": "search_catalog, then get_action",
+   "variant": "emphasis"
+  },
+  {
+   "id": "read-catalog",
+   "from": "tools",
+   "to": "db",
+   "y": 644,
+   "label": "read actions table",
+   "variant": "default"
+  },
+  {
+   "id": "found",
+   "from": "tools",
+   "to": "loop",
+   "y": 678,
+   "label": "result joins the history",
+   "variant": "return"
+  },
+  {
+   "id": "call-2",
+   "from": "loop",
+   "to": "model",
+   "y": 738,
+   "label": "next step",
+   "variant": "emphasis"
+  },
+  {
+   "id": "want-exec",
+   "from": "model",
+   "to": "loop",
+   "y": 772,
+   "label": "tool call",
+   "variant": "return"
+  },
+  {
+   "id": "exec",
+   "from": "loop",
+   "to": "tools",
+   "y": 806,
+   "label": "execute_action",
+   "variant": "emphasis"
+  },
+  {
+   "id": "pending",
+   "from": "tools",
+   "to": "db",
+   "y": 840,
+   "label": "if risky: wait for approval",
+   "variant": "security"
+  },
+  {
+   "id": "poll",
+   "from": "db",
+   "to": "chat",
+   "y": 874,
+   "label": "pending",
+   "variant": "security"
+  },
+  {
+   "id": "decide",
+   "from": "person",
+   "to": "chat",
+   "y": 908,
+   "label": "approve",
+   "variant": "security"
+  },
+  {
+   "id": "approved",
+   "from": "chat",
+   "to": "db",
+   "y": 942,
+   "label": "decision",
+   "variant": "security"
+  },
+  {
+   "id": "https",
+   "from": "tools",
+   "to": "brevo",
+   "y": 976,
+   "label": "HTTPS call",
+   "variant": "emphasis"
+  },
+  {
+   "id": "json",
+   "from": "brevo",
+   "to": "tools",
+   "y": 1010,
+   "label": "response",
+   "variant": "return"
+  },
+  {
+   "id": "record",
+   "from": "tools",
+   "to": "db",
+   "y": 1044,
+   "label": "record execution",
+   "variant": "default"
+  },
+  {
+   "id": "outcome",
+   "from": "tools",
+   "to": "loop",
+   "y": 1078,
+   "label": "result without secrets",
+   "variant": "return"
+  },
+  {
+   "id": "call-3",
+   "from": "loop",
+   "to": "model",
+   "y": 1138,
+   "label": "next step",
+   "variant": "emphasis"
+  },
+  {
+   "id": "text",
+   "from": "model",
+   "to": "loop",
+   "y": 1172,
+   "label": "answer",
+   "variant": "return"
+  },
+  {
+   "id": "stream",
+   "from": "loop",
+   "to": "runtime",
+   "y": 1206,
+   "label": "text",
+   "variant": "return"
+  },
+  {
+   "id": "sse",
+   "from": "runtime",
+   "to": "chat",
+   "y": 1240,
+   "label": "AG-UI stream",
+   "variant": "return"
+  },
+  {
+   "id": "trace",
+   "from": "loop",
+   "to": "db",
+   "y": 1274,
+   "label": "tokens + steps",
+   "variant": "dashed"
+  },
+  {
+   "id": "save-end",
+   "from": "chat",
+   "to": "db",
+   "y": 1308,
+   "label": "save thread",
+   "variant": "default"
+  }
+ ],
+ "activations": [
+  {
+   "participant": "chat",
+   "from": 164,
+   "to": 1316,
+   "type": "frontend"
+  },
+  {
+   "participant": "runtime",
+   "from": 232,
+   "to": 1248,
+   "type": "backend"
+  },
+  {
+   "participant": "loop",
+   "from": 302,
+   "to": 1282,
+   "type": "backend"
+  },
+  {
+   "participant": "model",
+   "from": 398,
+   "to": 584,
+   "type": "cloud"
+  },
+  {
+   "participant": "tools",
+   "from": 604,
+   "to": 686,
+   "type": "backend"
+  },
+  {
+   "participant": "model",
+   "from": 732,
+   "to": 780,
+   "type": "cloud"
+  },
+  {
+   "participant": "tools",
+   "from": 800,
+   "to": 1086,
+   "type": "backend"
+  },
+  {
+   "participant": "brevo",
+   "from": 970,
+   "to": 1018,
+   "type": "external"
+  },
+  {
+   "participant": "model",
+   "from": 1132,
+   "to": 1180,
+   "type": "cloud"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "Turns",
+   "items": [
+    "One message from the person starts one run",
+    "A run is a loop: model call, tool call, result, repeat",
+    "It ends when the model answers without a tool call, or after 16 steps"
+   ]
+  },
+  {
+   "dot": "violet",
+   "title": "Memory",
+   "items": [
+    "Each chat remembers its own full message list, saved in SQLite",
+    "The browser sends that list again on every turn",
+    "Nothing is shared between chats, summarized or trimmed"
+   ]
+  },
+  {
+   "dot": "amber",
+   "title": "Thinking",
+   "items": [
+    "The app does not turn it on: it depends on the chosen model",
+    "The chat shows “Thinking” as status, never the text",
+    "Thinking from earlier turns is not sent back to the model"
+   ]
+  },
+  {
+   "dot": "emerald",
+   "title": "Tool calling",
+   "items": [
+    "Three tools: search_catalog, get_action, execute_action",
+    "They run on the server, and each result feeds the next step",
+    "Risky actions pause until the person approves; the model cannot approve"
+   ]
+  }
+ ]
+}

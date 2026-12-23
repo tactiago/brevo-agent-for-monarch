@@ -1,0 +1,723 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "System architecture",
+  "locale": "en",
+  "output": "public/architecture/system.html",
+  "quality_profile": "showcase",
+  "feedback_links": false,
+  "legend": {
+   "entries": {
+    "frontend": {
+     "label": "Interface"
+    },
+    "backend": {
+     "label": "Server logic"
+    },
+    "database": {
+     "label": "Local data"
+    },
+    "cloud": {
+     "label": "Language model"
+    },
+    "security": {
+     "label": "Safety control"
+    },
+    "external": {
+     "label": "Person or outside system"
+    }
+   }
+  },
+  "views": [
+   {
+    "id": "chat",
+    "label": "Chat",
+    "focus": [
+     "person",
+     "ui",
+     "proxy",
+     "thread",
+     "runtime",
+     "agent",
+     "llm",
+     "tools",
+     "catalog",
+     "gate",
+     "approval",
+     "executor",
+     "vault",
+     "brevo",
+     "history"
+    ],
+    "note": "From a plain request to an HTTP call."
+   },
+   {
+    "id": "discovery",
+    "label": "Discovery",
+    "focus": [
+     "proxy",
+     "engine",
+     "explorer",
+     "guard",
+     "brevoapp",
+     "normalizer",
+     "importer",
+     "llm",
+     "catalog"
+    ],
+    "note": "How public and private actions reach the catalog."
+   },
+   {
+    "id": "safety",
+    "label": "Safety",
+    "focus": [
+     "proxy",
+     "guard",
+     "gate",
+     "approval",
+     "vault",
+     "executor",
+     "signin"
+    ],
+    "note": "Controls enforced in code, not in the prompt."
+   },
+   {
+    "id": "proof",
+    "label": "Replay",
+    "focus": [
+     "replay",
+     "agent",
+     "tools",
+     "catalog",
+     "gate",
+     "executor",
+     "brevo",
+     "history"
+    ],
+    "note": "A fresh agent runs it, then code confirms it."
+   }
+  ]
+ },
+ "components": [
+  {
+   "id": "person",
+   "type": "external",
+   "label": "Person",
+   "sublabel": "owns the Brevo account",
+   "pos": [
+    70,
+    40
+   ],
+   "size": [
+    196,
+    74
+   ],
+   "explanation": "Runs the app on their own computer: saves keys, signs in to Brevo, starts discovery, chats, and approves risky actions."
+  },
+  {
+   "id": "ui",
+   "type": "frontend",
+   "label": "Next.js interface",
+   "sublabel": "Vault, Catalog and Chat",
+   "pos": [
+    380,
+    40
+   ],
+   "size": [
+    196,
+    74
+   ],
+   "explanation": "React 19. The chat uses CopilotKit headless hooks (useAgent, useCopilotKit, useRenderToolCall) with its own components in src/components/chat. Saved secrets never return to the browser, only their status."
+  },
+  {
+   "id": "proxy",
+   "type": "security",
+   "label": "Local proxy",
+   "sublabel": "checks Host and Origin",
+   "pos": [
+    690,
+    40
+   ],
+   "size": [
+    196,
+    74
+   ],
+   "explanation": "src/proxy.ts. The app has no login, so it only accepts a local Host and refuses calls from other websites. The server listens on 127.0.0.1."
+  },
+  {
+   "id": "thread",
+   "type": "database",
+   "label": "Chat memory",
+   "sublabel": "SQLite: threads table",
+   "pos": [
+    1000,
+    40
+   ],
+   "size": [
+    196,
+    74
+   ],
+   "explanation": "src/server/threads.ts. One row per chat with the full message list: user text, answers, tool calls, tool results and any reasoning messages. The interface saves it when a message is sent and when a run ends, and loads it when the chat is reopened. There is no memory shared between chats, and no summarizing or trimming."
+  },
+  {
+   "id": "engine",
+   "type": "backend",
+   "label": "Discovery engine",
+   "sublabel": "one run at a time",
+   "pos": [
+    380,
+    170
+   ],
+   "size": [
+    196,
+    74
+   ],
+   "explanation": "src/server/discovery/engine.ts. POST /api/runs starts background work and returns at once. The public API is imported first. Private discovery runs only when the vault holds a Brevo session."
+  },
+  {
+   "id": "explorer",
+   "type": "backend",
+   "label": "Explorer",
+   "sublabel": "LLM + Playwright per screen",
+   "pos": [
+    380,
+    300
+   ],
+   "size": [
+    196,
+    74
+   ],
+   "explanation": "src/server/discovery/explorer/explore.ts. Visits the app breadth-first. On each screen the model gets a redacted accessibility snapshot and can click, fill, select, press or finish. Default limits: 60 screens, 1.5 million tokens, 45 minutes, or 12 screens in a row with nothing new."
+  },
+  {
+   "id": "guard",
+   "type": "security",
+   "label": "Guard + recorder",
+   "sublabel": "filters and records traffic",
+   "pos": [
+    380,
+    430
+   ],
+   "size": [
+    196,
+    74
+   ],
+   "explanation": "explorer/guard.ts and capture/recorder.ts. Every browser request is intercepted. Reads pass. Writes pass only for test items this run created. Sending, deleting, billing and access changes are blocked, but their request shape is still recorded. This does not depend on the model obeying."
+  },
+  {
+   "id": "normalizer",
+   "type": "backend",
+   "label": "Normalizer",
+   "sublabel": "code: contract, LLM: names",
+   "pos": [
+    380,
+    560
+   ],
+   "size": [
+    196,
+    74
+   ],
+   "explanation": "normalize/build-actions.ts derives the method, path, schemas, ID sources and session references in code. describe.ts asks the model for a title, description and category. The model can raise the risk level, never lower it."
+  },
+  {
+   "id": "importer",
+   "type": "backend",
+   "label": "OpenAPI importer",
+   "sublabel": "reads the official YAML",
+   "pos": [
+    380,
+    690
+   ],
+   "size": [
+    196,
+    74
+   ],
+   "explanation": "public/import-openapi.ts turns the official Brevo OpenAPI document into public actions and links the IDs they depend on. If the download fails, saved actions are kept."
+  },
+  {
+   "id": "brevoapp",
+   "type": "external",
+   "label": "app.brevo.com",
+   "sublabel": "signed-in web app",
+   "pos": [
+    70,
+    430
+   ],
+   "size": [
+    196,
+    74
+   ],
+   "explanation": "The private Brevo interface, opened in a Playwright browser that starts with the session saved in the vault."
+  },
+  {
+   "id": "llm",
+   "type": "cloud",
+   "label": "LLM provider",
+   "sublabel": "Anthropic, OpenAI or Google",
+   "pos": [
+    690,
+    300
+   ],
+   "size": [
+    196,
+    74
+   ],
+   "explanation": "src/server/llm/providers.ts, through AI SDK 6. The provider is detected from the key and models come from its live list. Chat, exploration and naming use the same configured model. The app sets no thinking options, so thinking appears only when the chosen model produces it."
+  },
+  {
+   "id": "seed",
+   "type": "database",
+   "label": "Versioned catalog",
+   "sublabel": "catalog/brevo/*.json",
+   "pos": [
+    690,
+    430
+   ],
+   "size": [
+    196,
+    74
+   ],
+   "explanation": "Files in the repository, loaded into SQLite when their generatedAt changes. scripts/export-catalog.ts writes them and refuses if a saved secret would leak."
+  },
+  {
+   "id": "catalog",
+   "type": "database",
+   "label": "Action catalog",
+   "sublabel": "SQLite: actions table",
+   "pos": [
+    690,
+    560
+   ],
+   "size": [
+    196,
+    74
+   ],
+   "explanation": "src/server/catalog. Each action holds its contract, visibility, access, risk, dependencies, evidence and replay status. Search is lexical and BM25-style, with no embeddings. It is the only bridge between discovery and chat."
+  },
+  {
+   "id": "vault",
+   "type": "security",
+   "label": "Vault",
+   "sublabel": "AES-256-GCM in SQLite",
+   "pos": [
+    690,
+    690
+   ],
+   "size": [
+    196,
+    74
+   ],
+   "explanation": "src/server/vault/vault.ts. Holds the LLM key, the Brevo API key and the Brevo session. The master key is a local file with 0600 permissions. Values never reach the browser or the model context."
+  },
+  {
+   "id": "signin",
+   "type": "backend",
+   "label": "Brevo sign-in",
+   "sublabel": "ordinary Chrome window",
+   "pos": [
+    690,
+    820
+   ],
+   "size": [
+    196,
+    74
+   ],
+   "explanation": "discovery/sign-in.ts and session.ts. The person signs in with a Chrome window nothing controls. Playwright then reopens that temporary profile, confirms the sign-in, saves the session and deletes the profile."
+  },
+  {
+   "id": "runtime",
+   "type": "backend",
+   "label": "CopilotKit Runtime",
+   "sublabel": "BuiltInAgent, AG-UI events",
+   "pos": [
+    1000,
+    170
+   ],
+   "size": [
+    196,
+    74
+   ],
+   "explanation": "src/app/api/copilotkit. Each message starts one run. The browser sends the whole thread, the BuiltInAgent converts it to AI SDK messages and calls runAgent, then streams text, reasoning and tool calls back as AG-UI events."
+  },
+  {
+   "id": "agent",
+   "type": "backend",
+   "label": "Agent loop",
+   "sublabel": "streamText, up to 16 steps",
+   "pos": [
+    1000,
+    300
+   ],
+   "size": [
+    196,
+    74
+   ],
+   "explanation": "src/server/agent/run.ts. One step is one model call. If the model asks for a tool, the tool runs, its result is appended and the model is called again. The run ends when the model answers without a tool call, or after 16 steps. The fixed system prompt and tools are cached on Anthropic."
+  },
+  {
+   "id": "tools",
+   "type": "backend",
+   "label": "3 tools",
+   "sublabel": "search, read, execute",
+   "pos": [
+    1000,
+    430
+   ],
+   "size": [
+    196,
+    74
+   ],
+   "explanation": "src/server/agent/tools.ts. search_catalog returns up to 8 summaries, get_action returns one full contract, and execute_action checks required fields before anything runs. All three run on the server."
+  },
+  {
+   "id": "gate",
+   "type": "security",
+   "label": "Risk gate",
+   "sublabel": "decided in code",
+   "pos": [
+    1000,
+    560
+   ],
+   "size": [
+    196,
+    74
+   ],
+   "explanation": "catalog/risk.ts and agent/confirmations.ts. Reads and plain writes pass. Destructive, sending, billing and access actions, and writes that schedule a send, pause the tool for up to 10 minutes. The model only sees the outcome."
+  },
+  {
+   "id": "executor",
+   "type": "backend",
+   "label": "HTTP executor",
+   "sublabel": "direct fetch, no browser",
+   "pos": [
+    1000,
+    690
+   ],
+   "size": [
+    196,
+    74
+   ],
+   "explanation": "src/server/agent/executor.ts. Builds the URL, adds the credential last, and only calls HTTPS product hosts. It does not follow redirects, times out after 30 seconds, and removes secrets from the result before the model sees it."
+  },
+  {
+   "id": "replay",
+   "type": "backend",
+   "label": "Replay",
+   "sublabel": "fresh agent per action",
+   "pos": [
+    1310,
+    300
+   ],
+   "size": [
+    196,
+    74
+   ],
+   "explanation": "src/server/replay/replay.ts, run with pnpm replay. An agent with no memory tries each action, then code makes a separate read. Only a confirmed effect is marked passed. Sending, billing and access actions are left out."
+  },
+  {
+   "id": "approval",
+   "type": "frontend",
+   "label": "Approval card",
+   "sublabel": "the person decides",
+   "pos": [
+    1310,
+    560
+   ],
+   "size": [
+    196,
+    74
+   ],
+   "explanation": "src/components/chat/Approval.tsx. While a run is active, it checks for pending confirmations every 500 ms, shows what will be sent and stores the decision. The model is not involved."
+  },
+  {
+   "id": "brevo",
+   "type": "external",
+   "label": "Brevo APIs",
+   "sublabel": "public and private",
+   "pos": [
+    1310,
+    690
+   ],
+   "size": [
+    196,
+    74
+   ],
+   "explanation": "Public actions call api.brevo.com with the API key. Private actions use the cookies and headers of the signed-in session."
+  },
+  {
+   "id": "history",
+   "type": "database",
+   "label": "Run records",
+   "sublabel": "SQLite: executions, traces",
+   "pos": [
+    1310,
+    820
+   ],
+   "size": [
+    196,
+    74
+   ],
+   "explanation": "executions stores each call and its redacted result. traces stores token use and steps per run. Replay reads executions to learn what the agent really did."
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "Discovery: finds actions",
+   "wraps": [
+    "engine",
+    "explorer",
+    "guard",
+    "normalizer",
+    "importer"
+   ]
+  },
+  {
+   "kind": "region",
+   "label": "Chat: runs actions",
+   "wraps": [
+    "runtime",
+    "agent",
+    "tools",
+    "gate",
+    "executor"
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "person-ui",
+   "from": "person",
+   "to": "ui",
+   "label": "uses",
+   "variant": "emphasis"
+  },
+  {
+   "id": "ui-proxy",
+   "from": "ui",
+   "to": "proxy",
+   "label": "local HTTP",
+   "variant": "emphasis"
+  },
+  {
+   "id": "proxy-thread",
+   "from": "proxy",
+   "to": "thread",
+   "label": "save + load"
+  },
+  {
+   "id": "proxy-engine",
+   "from": "proxy",
+   "to": "engine",
+   "label": "start run",
+   "fromSide": "bottom",
+   "toSide": "right"
+  },
+  {
+   "id": "proxy-runtime",
+   "from": "proxy",
+   "to": "runtime",
+   "label": "full thread",
+   "variant": "emphasis",
+   "fromSide": "bottom",
+   "toSide": "left"
+  },
+  {
+   "id": "engine-explorer",
+   "from": "engine",
+   "to": "explorer",
+   "label": "if signed in"
+  },
+  {
+   "id": "engine-importer",
+   "from": "engine",
+   "to": "importer",
+   "label": "always",
+   "fromSide": "left",
+   "toSide": "left"
+  },
+  {
+   "id": "explorer-guard",
+   "from": "explorer",
+   "to": "guard",
+   "label": "page actions"
+  },
+  {
+   "id": "explorer-llm",
+   "from": "explorer",
+   "to": "llm",
+   "label": "snapshot"
+  },
+  {
+   "id": "guard-brevoapp",
+   "from": "guard",
+   "to": "brevoapp",
+   "label": "allowed",
+   "variant": "security"
+  },
+  {
+   "id": "guard-normalizer",
+   "from": "guard",
+   "to": "normalizer",
+   "label": "recorded traffic"
+  },
+  {
+   "id": "normalizer-llm",
+   "from": "normalizer",
+   "to": "llm",
+   "label": "naming",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "normalizer-catalog",
+   "from": "normalizer",
+   "to": "catalog",
+   "label": "private"
+  },
+  {
+   "id": "importer-catalog",
+   "from": "importer",
+   "to": "catalog",
+   "label": "public",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "seed-catalog",
+   "from": "seed",
+   "to": "catalog",
+   "label": "first load",
+   "variant": "dashed"
+  },
+  {
+   "id": "signin-vault",
+   "from": "signin",
+   "to": "vault",
+   "label": "saves session",
+   "variant": "security"
+  },
+  {
+   "id": "person-signin",
+   "from": "person",
+   "to": "signin",
+   "label": "signs in",
+   "fromSide": "left",
+   "toSide": "left"
+  },
+  {
+   "id": "runtime-agent",
+   "from": "runtime",
+   "to": "agent",
+   "label": "runAgent()",
+   "variant": "emphasis"
+  },
+  {
+   "id": "agent-llm",
+   "from": "agent",
+   "to": "llm",
+   "label": "each step"
+  },
+  {
+   "id": "agent-tools",
+   "from": "agent",
+   "to": "tools",
+   "label": "tool call",
+   "variant": "emphasis"
+  },
+  {
+   "id": "tools-catalog",
+   "from": "tools",
+   "to": "catalog",
+   "label": "find + read",
+   "fromSide": "left",
+   "toSide": "right"
+  },
+  {
+   "id": "tools-gate",
+   "from": "tools",
+   "to": "gate",
+   "label": "execute_action",
+   "variant": "emphasis"
+  },
+  {
+   "id": "gate-approval",
+   "from": "gate",
+   "to": "approval",
+   "label": "if risky",
+   "variant": "security"
+  },
+  {
+   "id": "gate-executor",
+   "from": "gate",
+   "to": "executor",
+   "label": "cleared",
+   "variant": "emphasis"
+  },
+  {
+   "id": "executor-vault",
+   "from": "executor",
+   "to": "vault",
+   "label": "credential",
+   "variant": "security"
+  },
+  {
+   "id": "executor-brevo",
+   "from": "executor",
+   "to": "brevo",
+   "label": "HTTPS",
+   "variant": "emphasis"
+  },
+  {
+   "id": "executor-history",
+   "from": "executor",
+   "to": "history",
+   "label": "records",
+   "fromSide": "bottom",
+   "toSide": "left"
+  },
+  {
+   "id": "replay-agent",
+   "from": "replay",
+   "to": "agent",
+   "label": "one task"
+  },
+  {
+   "id": "replay-catalog",
+   "from": "replay",
+   "to": "catalog",
+   "label": "replay status",
+   "variant": "dashed",
+   "fromSide": "bottom",
+   "toSide": "right"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "emerald",
+   "title": "Two halves, one catalog",
+   "items": [
+    "Discovery writes actions; chat reads them",
+    "A new chat knows nothing about discovery"
+   ]
+  },
+  {
+   "dot": "rose",
+   "title": "Who reads the vault",
+   "items": [
+    "Executor: API key or session",
+    "Agent loop: LLM key",
+    "Discovery: session and LLM key"
+   ]
+  },
+  {
+   "dot": "amber",
+   "title": "What is specific to Brevo",
+   "items": [
+    "src/server/products/brevo.ts: hosts, URLs and key format",
+    "Other products get safe defaults, with no OpenAPI or API key"
+   ]
+  }
+ ]
+}
