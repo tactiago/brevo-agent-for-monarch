@@ -1,0 +1,95 @@
+/** The built app in a real browser, with a local stand-in for the model. */
+import { chromium, type Browser, type Page } from "playwright";
+import { afterAll, beforeAll, expect, it } from "vitest";
+import { startApp } from "./app.ts";
+import { startFakeAnthropic } from "./fake-anthropic.ts";
+
+const KEY = "sk-ant-e2e-secret-value";
+const DELETE = "contacts.delete_list";
+let fake: Awaited<ReturnType<typeof startFakeAnthropic>>;
+let app: Awaited<ReturnType<typeof startApp>>;
+let browser: Browser;
+let page: Page;
+
+beforeAll(async () => {
+  fake = await startFakeAnthropic(({ lastUser, toolResults }) => {
+    if (lastUser.includes("reject")) return { status: 401 };
+    if (lastUser.includes("wait")) return { delayMs: 20_000, text: "Too late." };
+    return [
+      { tool: { name: "search_catalog", input: { query: "delete list" } } },
+      { tool: { name: "get_action", input: { actionId: DELETE } } },
+      { tool: { name: "execute_action", input: { actionId: DELETE, path: { listId: 7 } } } },
+      { text: "The list was **not** deleted." },
+    ][toolResults] ?? { text: "Done." };
+  });
+  app = await startApp(fake.url);
+  browser = await chromium.launch({ channel: "chrome" });
+  page = await browser.newPage();
+  page.setDefaultTimeout(10_000);
+}, 60_000);
+afterAll(async () => { await browser?.close(); app?.close(); fake?.close(); });
+
+const ask = async (text: string) => {
+  await page.goto(app.url);
+  await page.getByRole("textbox").fill(text);
+  await page.keyboard.press("Enter");
+};
+
+it("starts in the vault, explains a bad key and saves a good one without exposing it", async () => {
+  await page.goto(app.url);
+  await page.waitForURL("**/connect");
+  await page.getByLabel("LLM API key").fill("sk-ant-wrong");
+  await page.keyboard.press("Enter");
+  await page.getByText("Anthropic rejected this key").waitFor();
+  await page.getByLabel("LLM API key").fill(KEY);
+  await page.keyboard.press("Enter");
+  await page.getByText("Anthropic key saved").waitFor();
+  expect(await (await fetch(`${app.url}/api/state`)).text()).not.toContain(KEY);
+  expect(await page.content()).not.toContain(KEY);
+}, 30_000);
+
+it("shows each step, waits for approval and sends nothing when declined", async () => {
+  await ask("Delete list 7");
+  const approval = page.getByRole("alertdialog");
+  await approval.waitFor();
+  expect(await approval.innerText()).toContain("listId");
+  await page.getByRole("button", { name: "Don’t run" }).click();
+  await page.getByText("You did not approve this, so nothing was sent.").waitFor();
+  await page.getByText("The list was not deleted.").waitFor();
+  await page.waitForTimeout(500);
+  await page.reload();
+  await page.getByText("The list was not deleted.").waitFor();
+  expect(await page.getByText("Searched the catalog for").count()).toBe(1);
+}, 40_000);
+
+it("caches the static prompt and never gives the model a key", () => {
+  expect(fake.requests.length).toBeGreaterThan(3);
+  for (const raw of fake.requests) {
+    expect(raw).not.toContain(KEY);
+    expect((JSON.parse(raw) as { system: { cache_control?: unknown }[] }).system.at(-1)?.cache_control).toEqual({ type: "ephemeral" });
+  }
+});
+
+it("continues a conversation that has tool calls in it", async () => {
+  await page.getByRole("textbox").fill("Thanks, and the wait?");
+  await page.keyboard.press("Enter");
+  await page.getByText("Planning next steps").waitFor();
+  await page.getByRole("button", { name: /stop/i }).click();
+  await page.getByText("Planning next steps").waitFor({ state: "detached" });
+}, 30_000);
+
+it("says what to do when the provider rejects the key mid-chat", async () => {
+  await ask("reject this");
+  await page.getByText("The language model rejected your key").waitFor();
+  expect(await page.getByRole("button", { name: "Try again" }).isVisible()).toBe(true);
+}, 30_000);
+
+it("searches the catalog and opens an action by keyboard", async () => {
+  await page.goto(`${app.url}/catalog`);
+  await page.getByLabel("Search actions").fill("delete a list");
+  const link = page.getByRole("link", { name: /^Delete a list/ }).first();
+  await link.focus();
+  await page.keyboard.press("Enter");
+  await page.waitForURL("**action=*");
+  await page.getByRole("heading", { level: 1, name: "Delete a list" }).waitFor();
+}, 30_000);

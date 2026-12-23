@@ -97,7 +97,7 @@ export function createTools(context: {
           }
         }
         const missing = missingFields(action, input);
-        if (missing.length) return { ok: false, error: "Missing required fields.", missing };
+        if (missing.length) return { ok: false, error: "Missing required fields:", missing };
         const reason = confirmationReason(action, input);
         if (reason) {
           const approved = await context.approve({

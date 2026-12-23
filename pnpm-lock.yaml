@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@ag-ui/core':
+        specifier: 1.0.5
+        version: 1.0.5(zod@3.25.76)
       '@ai-sdk/anthropic':
         specifier: ^3.0.150
         version: 3.0.150(zod@3.25.76)
