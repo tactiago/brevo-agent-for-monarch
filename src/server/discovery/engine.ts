@@ -7,7 +7,7 @@ import { createModel } from "../llm/providers.ts";
 import type { ProductProfile } from "../products/types.ts";
 import { readSecret } from "../vault/vault.ts";
 import type { Exchange } from "./capture/recorder.ts";
-import { explore, type Limits } from "./explorer/explore.ts";
+import { DEFAULT_LIMITS, explore, type Limits } from "./explorer/explore.ts";
 import { buildDrafts } from "./normalize/build-actions.ts";
 import { describeDrafts } from "./normalize/describe.ts";
 import { importOpenApi, linkDependencies } from "./public/import-openapi.ts";
@@ -113,13 +113,20 @@ async function work(
     publicActions: listActions(product.id).filter((a) => a.visibility === "public"),
     evidenceRef: `run:${run.id}`,
   });
+  const limits = { ...DEFAULT_LIMITS, ...options.limits };
   const found = await describeDrafts(drafts, {
     model,
     similarPublic: (text) => searchActions(text, { product: product.id, visibility: "public", limit: 5 }),
     onUsage: (tokens) => { run.stats.tokens += tokens; },
     abortSignal: run.discard.signal,
+    maxTokens: limits.maxTokens,
+    tokensUsed: () => run.stats.tokens,
   });
   run.discard.signal.throwIfAborted();
+  if (run.stats.tokens >= limits.maxTokens && !/token budget/.test(stopReason)) {
+    stopReason = "Reached the token budget.";
+    run.event("note", stopReason);
+  }
   const merged = mergeWithKnown(found);
   upsertActions(merged);
   run.stats.privateActions = merged.length;
