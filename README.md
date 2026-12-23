@@ -91,7 +91,7 @@ An action is marked **verified** only when a fresh agent ran it and a second cal
 
 The last five use the keys saved in Vault. `replay` creates test items in your account and lists them at the end. With `--clean` it also tests delete actions, only on items it created itself, and removes what is left.
 
-Every agent run is traced in `.data/app.db` (table `traces`) with steps, tokens and cache use. To send traces to LangSmith too, see `.env.example`.
+Every agent run is traced in `.data/app.db` (table `traces`) with steps, tokens and cache use. Open **Usage** in the sidebar to see totals by model, a bar chart of those totals, and the trace table. Discovery tokens are listed apart, from the discovery runs. LangSmith stays off unless you set the variables in `.env.example`.
 
 ## Decisions and assumptions
 
