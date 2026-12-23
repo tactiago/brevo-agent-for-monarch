@@ -60,6 +60,7 @@ Words: simple, beautiful. Never like: a generic AI site (gradients, glows, spark
 - 2026-12-23 — "Start over" at the end of Vault erases everything, including actions found on this computer, with no option to keep them — Tiago's choice. It asks once, in place, with "Keep everything" focused.
 - 2026-12-23 — Usage page in the sidebar, tokens only, discovery counted apart from chat traces — Tiago asked for local token use without LangSmith.
 - 2026-12-23 — By model on Usage adds horizontal bars of total chat tokens; the table stays for the split — Tiago asked for a chart there. Discovery stays out because it has no model split.
+- 2026-12-23 — Charts and other visuals are drawn in the conversation with CopilotKit Open Generative UI — Tiago asked for the same in-chat chart as OpenIntelligentUI. The OpenIntelligentUI fork stays out.
 
 ## Open questions
 

@@ -22,9 +22,12 @@ const runtime = new CopilotRuntime({
           threadId: input.threadId,
           approve: askPerson,
           abortSignal,
+          frontendTools: input.tools,
+          context: input.context,
         }),
     }),
   }),
+  openGenerativeUI: true,
 });
 
 const handler = createCopilotRuntimeHandler({ runtime, basePath: "/api/copilotkit" });

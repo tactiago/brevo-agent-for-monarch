@@ -204,6 +204,58 @@ describe("agent tools", () => {
     await run(find("POST", "/emailCampaigns").id, { name: "x", sender: { id: 1 }, scheduledAt: "2027-01-01" });
     expect(asked).toBe(1);
   });
+
+  it("finds a private action when search asks for both visibilities", async () => {
+    upsertActions([{
+      ...structuredClone(find("GET", "/account")),
+      id: "tracking_settings.get_utm_settings_private",
+      title: "Get UTM tracking settings",
+      description: "Retrieves whether UTM tracking is enabled and each UTM parameter value.",
+      category: "Tracking settings",
+      visibility: "private",
+      access: "session",
+    }]);
+    const tools = createTools({ product: brevo, threadId: "t-search", approve: async () => false });
+    const result = await tools.search_catalog.execute!(
+      { query: "UTM tracking settings", visibility: "both" },
+      options,
+    ) as { actions: { id: string }[] };
+    expect(result.actions.map((action) => action.id)).toContain("tracking_settings.get_utm_settings_private");
+  });
+
+  it("keeps a private-only action out of a public search", async () => {
+    upsertActions([{
+      ...structuredClone(find("GET", "/account")),
+      id: "tracking_settings.get_utm_settings_private",
+      title: "Get UTM tracking settings",
+      description: "Retrieves whether UTM tracking is enabled and each UTM parameter value.",
+      category: "Tracking settings",
+      visibility: "private",
+      access: "session",
+    }]);
+    const tools = createTools({ product: brevo, threadId: "t-search-public", approve: async () => false });
+    const result = await tools.search_catalog.execute!(
+      { query: "UTM tracking settings", visibility: "public" },
+      options,
+    ) as { actions: { id: string }[] };
+    expect(result.actions.map((action) => action.id)).not.toContain("tracking_settings.get_utm_settings_private");
+  });
+
+  it("includes a public-and-private action in a private search", async () => {
+    upsertActions([{
+      ...structuredClone(find("GET", "/account")),
+      id: "account.get_account_shared",
+      title: "Get shared account details",
+      description: "Retrieves shared account details available with a key or a signed-in session.",
+      visibility: "both",
+    }]);
+    const tools = createTools({ product: brevo, threadId: "t-search-private", approve: async () => false });
+    const result = await tools.search_catalog.execute!(
+      { query: "shared account details", visibility: "private" },
+      options,
+    ) as { actions: { id: string }[] };
+    expect(result.actions.map((action) => action.id)).toContain("account.get_account_shared");
+  });
 });
 
 it("rejects an invalid action and keeps the catalog intact", () => {

@@ -53,16 +53,19 @@ export function createTools(context: {
   return {
     search_catalog: tool({
       description:
-        "Search the action catalog. Use short English keywords for the thing and the verb, e.g. 'create segment'. Returns action IDs with a summary.",
+        "Search the action catalog. Use short English keywords for the thing and the verb, e.g. 'create segment'. Leave visibility empty to search public and private actions. Use public or private only when the person asked for that kind. 'both' means the same as leaving it empty. Returns action IDs with a summary.",
       inputSchema: z.object({
         query: z.string().min(1),
         visibility: z.enum(["public", "private", "both"]).optional(),
       }),
       execute: async ({ query, visibility }) => {
-        const actions = searchActions(query, { product: context.product.id, visibility, limit: 8 }).map(summary);
+        // Models pass "both" to mean the whole catalog. The label "both" is only
+        // for actions that exist in the public API and in the signed-in app.
+        const scope = visibility === "both" ? undefined : visibility;
+        const actions = searchActions(query, { product: context.product.id, visibility: scope, limit: 8 }).map(summary);
         return actions.length
           ? { actions }
-          : { actions, hint: "Nothing matched. Try a synonym or a broader word." };
+          : { actions, hint: "Nothing matched. Try a synonym, a broader word, or search again without visibility." };
       },
     }),
     get_action: tool({

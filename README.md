@@ -57,7 +57,7 @@ flowchart LR
 
 **The network guard** decides what leaves the browser during discovery. It blocks every change except creating test items, named `agent-test-…`, and editing items the run itself created. It matches both the ID and the kind of item, because list 7 and contact 7 can both exist. Sending, deleting, buying and changing access are blocked, whatever the model tries. A blocked request is still cataloged, without a response.
 
-**The chat agent** starts with no memory of discovery and has three tools: `search_catalog`, `get_action` and `execute_action`. It calls Brevo over HTTP, with no browser. Sending, deleting, billing and access changes wait for your approval on screen, and the model has no way to approve them.
+**The chat agent** starts with no memory of discovery and has three tools: `search_catalog`, `get_action` and `execute_action`. It calls Brevo over HTTP, with no browser. When a chart or another visual helps, it draws that view in the conversation. Sending, deleting, billing and access changes wait for your approval on screen, and the model has no way to approve them.
 
 ## The catalog
 
@@ -97,7 +97,7 @@ Every agent run is traced in `.data/app.db` (table `traces`) with steps, tokens 
 
 - **One TypeScript app.** Next.js, SQLite built into Node and CopilotKit for the chat. No Docker or second service to set up.
 - **Search instead of loading the whole catalog.** Hundreds of schemas would not fit well in a prompt. Three fixed tools also keep the start of the prompt stable, so Anthropic's cache can reuse it.
-- **Word search, no embeddings.** It needs no third key and is enough for a few hundred short titles.
+- **Word search, no embeddings.** It needs no third key and is enough for a few hundred short titles. "List" and "Get" count as the same verb, and the category is scored with the title, so a public "Get all the lists" still ranks for "contact lists".
 - **Other products.** What is specific to Brevo lives in `src/server/products/brevo.ts`. For another URL the app detects sign-in methods and explores with a generic profile. Only Brevo has been tested.
 - **Private endpoints are not a contract.** Brevo can change them at any time. Running discovery again updates them.
 
