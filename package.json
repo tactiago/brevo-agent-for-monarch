@@ -16,6 +16,8 @@
     "catalog:public": "tsx scripts/verify-public-import.ts",
     "discover": "tsx scripts/discover.ts",
     "replay": "tsx scripts/replay.ts",
+    "evals": "tsx evals/run.ts",
+    "coverage": "tsx scripts/coverage.ts",
     "catalog:export": "tsx scripts/export-catalog.ts",
     "test:e2e": "pnpm build && vitest run tests/e2e"
   },
@@ -27,6 +29,7 @@
     "@copilotkit/react-core": "1.93.1",
     "@copilotkit/runtime": "1.93.1",
     "ai": "^6.0.352",
+    "langsmith": "^0.16.2",
     "lucide-react": "^1.94.0",
     "next": "^16.5.3",
     "playwright": "^1.66.1",

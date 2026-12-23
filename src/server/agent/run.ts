@@ -1,4 +1,6 @@
-import { stepCountIs, streamText, type LanguageModel, type ModelMessage } from "ai";
+import * as ai from "ai";
+import { wrapAISDK } from "langsmith/experimental/vercel";
+import { stepCountIs, type LanguageModel, type ModelMessage } from "ai";
 import { randomUUID } from "node:crypto";
 import { db, getSetting, now } from "../db.ts";
 import { createModel, type Provider } from "../llm/providers.ts";
@@ -8,6 +10,12 @@ import type { CatalogAction } from "../catalog/schema.ts";
 import type { Approver } from "./confirmations.ts";
 import type { ActionInput } from "./executor.ts";
 import { createTools } from "./tools.ts";
+
+/**
+ * Off unless the person sets LANGSMITH_TRACING=true and LANGSMITH_API_KEY.
+ * It sends conversations and account data to LangSmith, never vault values.
+ */
+const streamText = process.env.LANGSMITH_TRACING === "true" ? wrapAISDK(ai).streamText : ai.streamText;
 
 export class SetupError extends Error {}
 

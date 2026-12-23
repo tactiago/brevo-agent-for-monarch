@@ -30,6 +30,8 @@ export function classifyRisk(input: {
   const text = words(`${input.path} ${input.title}`);
   if (input.method === "DELETE" || DESTRUCTIVE.test(text)) return "destructive";
   if (SENDS.test(text) || /\bstatus\b/i.test(words(input.path))) return "sends";
+  // A new sender gets a verification email right away.
+  if (input.method === "POST" && /\/senders\/?$/i.test(input.path)) return "sends";
   if (/^\/(smtp\/email|transactionalSMS|whatsapp)\b/i.test(input.path))
     return "sends";
   if (BILLING.test(text)) return "billing";

@@ -82,6 +82,8 @@ if (process.argv.includes("--list-risk"))
     console.log(a.risk.padEnd(12), a.request.method.padEnd(6), a.request.path, "|", a.title);
 
 if (problems.length) process.exit(1);
+if (!process.argv.includes("--write")) process.exit(0);
+// Resets the replay marks: run `pnpm catalog:export` to write those.
 mkdirSync("catalog/brevo", { recursive: true });
 writeFileSync(
   "catalog/brevo/public.json",

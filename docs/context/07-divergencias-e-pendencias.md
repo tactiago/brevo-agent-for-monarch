@@ -53,7 +53,7 @@ Se uma escolha depender de algo pouco claro, a orientação das fontes é pergun
 
 ## Estado do repositório remoto
 
-Nesta fase foi criado apenas o repositório Git local `brevo-agent-for-monarch`, na branch `main`, sem commits e sem remote.
+O repositório `brevo-agent-for-monarch` existe só nesta máquina, na branch `main`, com commits e sem remote.
 
 A entrega futura exige um link de repositório acessível ao time de revisão. A publicação e o compartilhamento desse acesso ainda não foram feitos.
 
