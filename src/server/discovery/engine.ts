@@ -13,7 +13,7 @@ import { describeDrafts } from "./normalize/describe.ts";
 import { importOpenApi, linkDependencies } from "./public/import-openapi.ts";
 import { closeOrphanRuns, DiscoveryRun } from "./runs.ts";
 import { isSpendLimit, SPEND_LIMIT_MESSAGE } from "../../lib/llm-errors.ts";
-import { launchBrowser, openSignedIn } from "./session.ts";
+import { launchBrowser, openSignedIn, saveSession } from "./session.ts";
 
 const active = globalThis as unknown as { __discovery?: DiscoveryRun | null };
 
@@ -89,6 +89,8 @@ async function work(
   try {
     const context = await openSignedIn(browser, session);
     ({ exchanges, stopReason } = await explore({ context, product, model, run, limits: options.limits }));
+    // Products renew cookies as people browse, so the older copy could stop working.
+    if (!/session expired/.test(stopReason) && readSecret("product_session") === raw) await saveSession(context, product, session.headers, session.browser);
   } finally {
     await browser.close().catch(() => undefined);
   }

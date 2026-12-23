@@ -3,7 +3,7 @@ import type { CatalogAction } from "../catalog/schema.ts";
 import { db, now } from "../db.ts";
 import { redactSecretsOnly } from "../discovery/capture/redact.ts";
 import type { ProductProfile } from "../products/types.ts";
-import { readSecret } from "../vault/vault.ts";
+import { deleteSecret, readSecret } from "../vault/vault.ts";
 
 export type ActionInput = {
   path?: Record<string, unknown>;
@@ -50,9 +50,11 @@ export function missingFields(action: CatalogAction, input: ActionInput): string
       missing.push(part);
       continue;
     }
-    if (value === undefined && !root.required?.includes(part)) continue;
+    // An optional body may be left out. A query with required fields may not.
+    if (value === undefined && !root.required?.includes(part) && part !== "query") continue;
     for (const field of schema.required ?? []) {
-      if (value?.[field] === undefined || value[field] === "") missing.push(`${part}.${field}`);
+      // Empty text can be a real value: Brevo reads folder_id="" as every folder.
+      if (value?.[field] === undefined || (part === "path" && value[field] === "")) missing.push(`${part}.${field}`);
     }
   }
   return missing;
@@ -136,6 +138,7 @@ function authHeaders(
   const session = JSON.parse(raw) as ProductSession;
   const app = new URL(product.appUrl);
   return {
+    ...session.browser,
     cookie: cookieHeader(session, url),
     origin: app.origin,
     referer: app.href,
@@ -169,6 +172,13 @@ function encodeBody(action: CatalogAction, body: unknown): { body?: BodyInit; ty
   return { body: JSON.stringify(body), type };
 }
 
+/** The product points to its sign-in page: the session is over, not just this call. */
+function sessionEnded(product: ProductProfile, response: Response, text: string): boolean {
+  const login = new URL(product.loginUrl).hostname;
+  if (response.ok || login === new URL(product.appUrl).hostname) return false;
+  return `${response.headers.get("location") ?? ""} ${[401, 403].includes(response.status) ? text : ""}`.includes(`//${login}`);
+}
+
 const MAX_RESULT_CHARS = 24_000;
 
 function shrink(value: unknown): unknown {
@@ -200,6 +210,7 @@ export async function executeAction(
     ...authHeaders(action, context.product, url),
   };
 
+  const session = action.access === "session" ? readSecret("product_session") : null;
   const executionId = randomUUID();
   const started = Date.now();
   let status: number | null = null;
@@ -221,7 +232,11 @@ export async function executeAction(
     } catch {
       data = { nonJson: true, preview: text.slice(0, 300) };
     }
-    if (status >= 300 && status < 400) error = "The product redirected this call, which usually means the session expired.";
+    if (session && sessionEnded(context.product, response, text)) {
+      error = `Your ${context.product.name} sign-in has ended. Sign in again in Vault to run private actions.`;
+      // Someone may have signed in again while this call was running.
+      if (readSecret("product_session") === session) deleteSecret("product_session");
+    } else if (status >= 300 && status < 400) error = "The product redirected this call, which usually means the session expired.";
     else if (status === 401) error = "Not authorized. The saved key or session may be invalid or expired.";
     else if (status >= 400) error = `${context.product.name} answered ${status}.`;
     else if ((data as { nonJson?: boolean } | null)?.nonJson && action.access === "session") {
