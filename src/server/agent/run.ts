@@ -2,7 +2,7 @@ import * as ai from "ai";
 import { wrapAISDK } from "langsmith/experimental/vercel";
 import { stepCountIs, type LanguageModel, type ModelMessage } from "ai";
 import { randomUUID } from "node:crypto";
-import { db, getSetting, now } from "../db.ts";
+import { dataVersion, db, getSetting, now } from "../db.ts";
 import { createModel, type Provider } from "../llm/providers.ts";
 import type { ProductProfile } from "../products/types.ts";
 import { readSecret, secretStatus } from "../vault/vault.ts";
@@ -16,6 +16,15 @@ import { createTools } from "./tools.ts";
  * It sends conversations and account data to LangSmith, never vault values.
  */
 const streamText = process.env.LANGSMITH_TRACING === "true" ? wrapAISDK(ai).streamText : ai.streamText;
+
+const running = globalThis as unknown as { __agentStop?: AbortController };
+const stopSignal = () => (running.__agentStop ??= new AbortController()).signal;
+
+/** Ends every reply in progress. */
+export function stopAgents(): void {
+  running.__agentStop?.abort();
+  running.__agentStop = undefined;
+}
 
 export class SetupError extends Error {}
 
@@ -62,6 +71,8 @@ export function runAgent(options: {
   const configured = options.model ? null : currentModel();
   const model = configured?.model ?? "custom";
   const started = Date.now();
+  const version = dataVersion();
+  const abortSignal = AbortSignal.any([stopSignal(), ...(options.abortSignal ? [options.abortSignal] : [])]);
   const cache = { anthropic: { cacheControl: { type: "ephemeral" as const } } };
   return streamText({
     model: options.model ?? createModel(configured!.provider, model, configured!.apiKey),
@@ -70,7 +81,7 @@ export function runAgent(options: {
     messages: options.messages,
     tools: createTools(options),
     stopWhen: stepCountIs(options.maxSteps ?? 16),
-    abortSignal: options.abortSignal,
+    abortSignal,
     // A second, moving breakpoint reuses earlier steps of the same tool loop.
     prepareStep: ({ messages }) => ({
       messages: messages.map((message, index) =>
@@ -78,6 +89,7 @@ export function runAgent(options: {
       ),
     }),
     onFinish: ({ totalUsage, steps, finishReason }) => {
+      if (version !== dataVersion()) return;
       db()
         .prepare(
           "INSERT INTO traces(id, name, model, usage, duration_ms, detail, at) VALUES (?, 'agent.run', ?, ?, ?, ?, ?)",

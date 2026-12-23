@@ -4,6 +4,7 @@ import { ArrowRight, ExternalLink } from "lucide-react";
 import { useState } from "react";
 import { useAppState } from "@/lib/api.ts";
 import { ApiKeyField, FoundMethods, KeyLimits, LlmKeyField, ModelPicker, ProductField, SignIn, useStartDiscovery, type Found } from "./fields.tsx";
+import { StartOver } from "./StartOver.tsx";
 
 export function Connect() {
   const { data: state, error, mutate } = useAppState(2000);
@@ -74,6 +75,7 @@ export function Connect() {
         </p>
         {startError && <p className="error" role="alert">{startError}</p>}
       </footer>
+      <StartOver state={state} />
     </div>
   );
 }

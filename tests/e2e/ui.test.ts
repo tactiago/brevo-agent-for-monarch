@@ -25,7 +25,7 @@ beforeAll(async () => {
   });
   app = await startApp(fake.url);
   browser = await chromium.launch({ channel: "chrome" });
-  page = await browser.newPage();
+  page = await (await browser.newContext()).newPage();
   page.setDefaultTimeout(10_000);
 }, 60_000);
 afterAll(async () => { await browser?.close(); app?.close(); fake?.close(); });
@@ -117,4 +117,29 @@ it("searches the catalog and opens an action by keyboard", async () => {
   await page.keyboard.press("Enter");
   await page.waitForURL("**action=*");
   await page.getByRole("heading", { level: 1, name: "Delete a list" }).waitFor();
+}, 30_000);
+
+it("starts over from Vault, in every open tab, only after a clear yes", async () => {
+  // Setup needs a key Brevo accepts, so this one goes straight into the vault.
+  process.env.BREVO_AGENT_DATA_DIR = app.dataDir;
+  const { saveSecret } = await import("../../src/server/vault/vault.ts");
+  saveSecret("product_api_key", "xkeysib-e2e");
+  (await import("../../src/server/db.ts")).closeDb();
+  const other = await page.context().newPage();
+  await other.goto(`${app.url}/catalog`);
+  await page.goto(`${app.url}/connect`);
+  const start = page.getByRole("button", { name: "Start over" });
+  await start.click();
+  await page.getByRole("alertdialog").waitFor();
+  await page.keyboard.press("Escape");
+  await page.getByRole("alertdialog").waitFor({ state: "detached" });
+  expect(await (await fetch(`${app.url}/api/state`)).text()).toContain('"provider":"anthropic"');
+  await page.waitForFunction(() => document.activeElement?.textContent === "Start over");
+  await page.keyboard.press("Enter");
+  await page.getByRole("button", { name: "Erase everything" }).click();
+  await page.waitForURL("**/start?step=model");
+  await page.getByLabel("LLM API key").waitFor();
+  await other.waitForURL("**/start?step=model");
+  await other.close();
+  expect(await (await fetch(`${app.url}/api/threads`)).json()).toEqual({ threads: [] });
 }, 30_000);

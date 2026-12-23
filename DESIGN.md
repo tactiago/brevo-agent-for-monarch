@@ -56,6 +56,7 @@ Words: simple, beautiful. Never like: a generic AI site (gradients, glows, spark
 - 2026-12-22 — A complete key is checked and saved as soon as it is pasted — Tiago's choice. The button stays for formats the app does not recognize.
 - 2026-12-22 — Sign-in opens an ordinary Chrome window and the person confirms with "I'm signed in" — Google refuses sign-in in a controlled browser, so the app only looks after the person finishes.
 - 2026-12-23 — First run is one step per screen with a thin progress bar and no sidebar — Tiago's choice. Both keys are required, only the sign-in can be skipped. Vault keeps every field on one page for later changes.
+- 2026-12-23 — "Start over" at the end of Vault erases everything, including actions found on this computer, with no option to keep them — Tiago's choice. It asks once, in place, with "Keep everything" focused.
 
 ## Open questions
 
