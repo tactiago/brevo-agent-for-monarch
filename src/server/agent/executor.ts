@@ -32,6 +32,8 @@ export type ProductSession = {
   origins: { origin: string; localStorage: { name: string; value: string }[] }[];
   /** Auth headers the product's own app sent, by host. */
   headers: Record<string, Record<string, string>>;
+  /** How the browser that signed in introduces itself. Brevo ends a session that changes browser. */
+  browser?: Record<string, string>;
 };
 
 export class InputError extends Error {}
