@@ -2,7 +2,7 @@
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 
-export type Turn = { text?: string; tool?: { name: string; input: unknown }; delayMs?: number; status?: number };
+export type Turn = { text?: string; tool?: { name: string; input: unknown }; delayMs?: number; status?: number; error?: string };
 /** Gets the conversation so far and decides what the model does next. */
 export type Script = (request: { lastUser: string; toolResults: number }) => Turn;
 
@@ -32,7 +32,7 @@ export async function startFakeAnthropic(script: Script) {
     await sleep(turn.delayMs ?? 0);
     if (turn.status) {
       res.writeHead(turn.status, { "content-type": "application/json" });
-      res.end(JSON.stringify({ type: "error", error: { type: "authentication_error", message: "invalid x-api-key" } }));
+      res.end(JSON.stringify({ type: "error", error: { type: "authentication_error", message: turn.error ?? "invalid x-api-key" } }));
       return;
     }
     res.writeHead(200, { "content-type": "text/event-stream" });

@@ -13,6 +13,16 @@ export type Verdict = {
 const READ_VERB = /(^|[/_-])(search|list|query|filter|count|preview|validate|check|find|lookup|autocomplete|stats|statistics|fetch|get)([/_-]|$)/i;
 const SIGN_OUT = /log-?_?out|sign-?_?out/i;
 
+const VERB_SEGMENT = /^(v\d+|create|save|new|add|update|edit|upsert|duplicate|clone|copy|draft)$/i;
+
+/** Last part of a path that names a thing: /v2/segments/create -> segments */
+export const collectionOf = (path: string) =>
+  templatePath(path).template.split("/").findLast((s) => s && !s.startsWith("{") && !VERB_SEGMENT.test(s)) ?? "";
+
+/** "landing-pages", "landingPageId" and "landing_page_ids" are one kind. */
+export const kindOf = (name: string) =>
+  name.replace(/[^A-Za-z0-9]/g, "").replace(/\d+$/, "").replace(/(ids?|uuid|guid)$/i, "").toLowerCase().replace(/ies$/, "y").replace(/([^s])s$/, "$1");
+
 function parse(body: string | null): unknown {
   if (!body) return null;
   try {
@@ -34,7 +44,8 @@ function graphqlKind(body: unknown): "query" | "mutation" | null {
  * but nothing here depends on it following them.
  */
 export class DiscoveryGuard {
-  private readonly owned = new Set<string>();
+  /** ID to the kinds of item it names: list 7 and contact 7 can both exist. */
+  private readonly owned = new Map<string, Set<string>>();
   readonly marker: string;
   private readonly product: ProductProfile;
 
@@ -75,10 +86,10 @@ export class DiscoveryGuard {
    * run's marker and must not address any existing record in its path.
    */
   private touchesOnlyTestItems(url: URL, payload: unknown): boolean {
-    const ids = Object.values(templatePath(url.pathname).params);
-    if (ids.length) return ids.every((id) => this.owns(id));
+    const ids = Object.entries(templatePath(url.pathname).params);
+    if (ids.length) return ids.every(([name, id]) => this.owns(id, name));
     const own = (payload as { id?: unknown } | null)?.id;
-    if (own !== undefined && own !== null && own !== "" && own !== 0) return this.owned.has(String(own));
+    if (own !== undefined && own !== null && own !== "" && own !== 0) return this.owns(String(own), collectionOf(url.pathname));
     return JSON.stringify(payload ?? "").includes(this.marker);
   }
 
@@ -95,7 +106,10 @@ export class DiscoveryGuard {
         const itself = /^(_?id|uuid|guid)$/i.test(key);
         const creates = isIdKey(key) && !/(user|account|org|organi[sz]ation|owner|company|client|tenant|parent|folder|created|updated)/i.test(key);
         if ((itself || creates) && (typeof inner === "string" || typeof inner === "number") && !sent.has(String(inner))) {
-          this.owned.add(String(inner));
+          const kinds = this.owned.get(String(inner)) ?? new Set<string>();
+          kinds.add(kindOf(collectionOf(new URL(request.url).pathname)));
+          if (!itself) kinds.add(kindOf(key));
+          this.owned.set(String(inner), kinds);
         } else if (!Array.isArray(inner) && !/(user|account|org|owner|company|client|tenant|creator)/i.test(key)) {
           visit(inner, depth + 1);
         }
@@ -105,7 +119,7 @@ export class DiscoveryGuard {
   }
 
   /** Created by this run, or named after it, like a test contact's email. */
-  owns(id: string): boolean {
-    return this.owned.has(id) || id.includes(this.marker);
+  owns(id: string, kind: string): boolean {
+    return id.includes(this.marker) || !!this.owned.get(id)?.has(kindOf(kind));
   }
 }

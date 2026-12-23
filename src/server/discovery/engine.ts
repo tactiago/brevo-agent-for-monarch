@@ -12,6 +12,7 @@ import { buildDrafts } from "./normalize/build-actions.ts";
 import { describeDrafts } from "./normalize/describe.ts";
 import { importOpenApi, linkDependencies } from "./public/import-openapi.ts";
 import { closeOrphanRuns, DiscoveryRun } from "./runs.ts";
+import { isSpendLimit, SPEND_LIMIT_MESSAGE } from "../../lib/llm-errors.ts";
 import { launchBrowser, openSignedIn } from "./session.ts";
 
 const active = globalThis as unknown as { __discovery?: DiscoveryRun | null };
@@ -48,8 +49,9 @@ export function startDiscovery(
   return run;
 }
 
-function friendly(error: Error & { statusCode?: number }): string {
-  if (error.statusCode === 401 || error.statusCode === 403) return "The LLM provider rejected the key. Replace it in Vault.";
+function friendly(error: Error & { statusCode?: number; responseBody?: string }): string {
+  if (error.statusCode && isSpendLimit(`${error.message} ${error.responseBody ?? ""}`)) return SPEND_LIMIT_MESSAGE;
+  if (error.statusCode === 401 || error.statusCode === 403) return "The LLM provider rejected the key. It may have expired. Replace it in Vault.";
   if (error.statusCode === 402 || /credit|quota/i.test(error.message)) return "The LLM account is out of credit.";
   if (error.statusCode === 429) return "The LLM provider is rate limiting this key. Try again in a few minutes.";
   return error.message.split("\n")[0]!.slice(0, 300);

@@ -49,7 +49,17 @@ describe("discovery guard", () => {
     const g = guard();
     g.learn(req("POST", "/api/segments", { name: M }), 400, { id: 501 });
     g.learn(req("POST", "/api/segments", { name: "VIP" }), 201, { id: 502 });
-    expect(g.owns("501") || g.owns("502")).toBe(false);
+    expect(g.owns("501", "segments") || g.owns("502", "segments")).toBe(false);
+  });
+
+  it("does not confuse two kinds of item that share a number", () => {
+    const g = guard();
+    g.learn(req("POST", "/api/contacts/lists", { name: M }), 201, { id: 7 });
+    expect(g.check(req("PUT", "/api/contacts/lists/7", { name: "x" })).allow).toBe(true);
+    expect(g.check(req("PUT", "/api/contacts/7", { name: M })).allow).toBe(false);
+    expect(g.check(req("POST", "/api/folders/save", { id: 7, name: M })).allow).toBe(false);
+    g.learn(req("POST", "/api/landing-pages/create", { name: M }), 201, { landingPageId: 8 });
+    expect(g.check(req("PUT", "/api/landing-pages/8", {})).allow).toBe(true);
   });
 });
 

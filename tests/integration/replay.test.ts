@@ -20,7 +20,7 @@ const product: typeof fetch = async (url, init) => {
   const { pathname } = new URL(String(url));
   const method = init?.method ?? "GET";
   hits.push(`${method} ${pathname}`);
-  const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status });
+  const json = (status: number, body: unknown) => new Response(status === 204 ? null : JSON.stringify(body), { status });
   if (method === "POST" && pathname === "/v3/contacts/lists") {
     const id = 100 + lists.length;
     if (!ignoreWrites) lists.push({ id, name: JSON.parse(String(init!.body)).name });
@@ -28,6 +28,11 @@ const product: typeof fetch = async (url, init) => {
   }
   if (method === "POST" && pathname === "/v3/contacts/folders") return json(201, { id: 77 });
   if (method === "PUT") return json(204, null);
+  if (method === "DELETE") {
+    const index = lists.findIndex((l) => pathname === `/v3/contacts/lists/${l.id}`);
+    if (index >= 0) lists.splice(index, 1);
+    return json(204, null);
+  }
   if (pathname === "/v3/contacts/lists") return json(200, { lists, count: lists.length });
   const one = lists.find((l) => pathname === `/v3/contacts/lists/${l.id}`);
   return one ? json(200, one) : json(404, { code: "document_not_found", message: "List ID does not exist" });
@@ -77,6 +82,34 @@ it("never touches items it did not create, and never deletes", async () => {
   ];
   expect((await session().replay(getAction("contacts.update_list")!)).status).toBe("untested");
   expect(hits.filter((h) => !h.startsWith("GET"))).toHaveLength(before);
+});
+
+it("deletes only its own test items, and proves the item is gone", async () => {
+  const s = new ReplaySession(brevo, { clean: true, fetch: product, model: createAnthropic({ apiKey: "x", baseURL: fake.url })("claude-sonnet-test") });
+  plan = (name) => [{ actionId: "contacts.create_folder", body: { name } }];
+  await s.replay(getAction("contacts.create_folder")!);
+  plan = (name) => [{ actionId: "contacts.create_list", body: { name, folderId: 77 } }];
+  await s.replay(getAction("contacts.create_list")!);
+  const own = Number(s.testItems.at(-1)!.id);
+
+  // A real list, then a contact that happens to share the test list's number.
+  const deletes = () => hits.filter((h) => h.startsWith("DELETE"));
+  plan = () => [{ actionId: "contacts.delete_list", path: { listId: 5 } }, { actionId: "contacts.delete_contact", path: { identifier: own } }];
+  expect((await s.replay(getAction("contacts.delete_list")!)).status).toBe("untested");
+  expect(deletes()).toEqual([]);
+
+  plan = () => [{ actionId: "contacts.delete_list", path: { listId: own } }];
+  expect(await s.replay(getAction("contacts.delete_list")!)).toMatchObject({ status: "passed", check: { status: 404, confirmed: true } });
+  expect(await s.cleanUp()).toEqual([]);
+  expect(deletes()).toEqual([`DELETE /v3/contacts/lists/${own}`, "DELETE /v3/contacts/folders/77"]);
+  expect(lists.some((l) => l.id === 5)).toBe(true);
+});
+
+it("refuses to put a real person in a test list", async () => {
+  const before = hits.length;
+  plan = () => [{ actionId: "contacts.add_contact_to_list", path: { listId: 5 }, body: { emails: ["maria@corp.com"] } }];
+  expect((await session().replay(getAction("contacts.add_contact_to_list")!)).status).toBe("untested");
+  expect(hits.length).toBe(before);
 });
 
 it("checks a read with a second call and reports a product error as failed", async () => {

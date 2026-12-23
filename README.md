@@ -15,7 +15,7 @@ Open http://127.0.0.1:3000 and follow the page:
 
 1. **Language model.** Paste a key from Anthropic (`sk-ant-`), OpenAI (`sk-`) or Google (`AIza` or `AQ.`). The app recognizes the provider, checks the key and lists its models.
 2. **Product.** `brevo.com` is filled in. "Find sign-in options" opens the sign-in page and lists the ways to sign in.
-3. **Brevo API key.** Create one in Brevo under SMTP & API, API keys. It starts with `xkeysib-`. An SMTP key will not work.
+3. **Brevo API key.** In Brevo, open Settings, SMTP & API, API Keys & MCP. The key starts with `xkeysib-`. Choose Full access, because a restricted key makes some actions fail. An SMTP or MCP key will not work.
 4. **Brevo sign-in.** A Chrome window opens on Brevo's own page. Email and password works best, because Google may block sign-in in this window.
 5. **Start discovery.** A chat opens and shows progress live. You can skip this: the repository already includes a catalog.
 
@@ -24,6 +24,19 @@ Then start a new chat and try:
 > Create a contact for Eduardo (eduardo@example.com) and add him to the Newsletter list.
 
 Keys and the session are encrypted in `.data/`, which Git ignores. They are only used by the local server. The model never receives them. To remove everything, stop the app and delete `.data/`.
+
+### Limit your keys
+
+The file that unlocks the vault is in the same folder, so anyone who copies all of `.data/` can open it. Using the system keychain would close that gap, but it can add permission prompts and does not work on every machine. For a local review we chose the simpler setup, and recommend keys that are limited by themselves:
+
+| Key | Spend limit | Expiry |
+| --- | --- | --- |
+| [Anthropic](https://platform.claude.com/docs/en/manage-claude/api-keys) | Monthly, on a workspace created for this app | From 3 hours, chosen when you create the key |
+| [OpenAI](https://developers.openai.com/api/docs/guides/spend-limits) | Monthly hard limit on the key | Date chosen when you create the key |
+| [Google](https://aistudio.google.com/docs/billing) | Monthly cap on the project | None, so delete the key afterwards |
+| [Brevo](https://app.brevo.com/settings/keys/api) | Does not apply | From 7 days |
+
+Providers can take some minutes to enforce a limit, so spending may pass it slightly. Full discovery stops at 1.5 million tokens or 45 minutes. When you finish, delete the keys and choose "Forget" next to the Brevo sign-in.
 
 ## How it works
 
@@ -40,7 +53,7 @@ flowchart LR
 
 **Private actions** come from free exploration. A model walks through the signed-in app in a browser and tries what it finds, using test items. Code records the requests behind each click, removes secrets and infers the input and output shapes. The model only names and describes them. It can raise an action's risk level but never lower it.
 
-**The network guard** decides what leaves the browser during discovery. It blocks every change except creating test items, named `agent-test-…`, and editing items the run itself created. Sending, deleting, buying and changing access are blocked, whatever the model tries. A blocked request is still cataloged, without a response.
+**The network guard** decides what leaves the browser during discovery. It blocks every change except creating test items, named `agent-test-…`, and editing items the run itself created. It matches both the ID and the kind of item, because list 7 and contact 7 can both exist. Sending, deleting, buying and changing access are blocked, whatever the model tries. A blocked request is still cataloged, without a response.
 
 **The chat agent** starts with no memory of discovery and has three tools: `search_catalog`, `get_action` and `execute_action`. It calls Brevo over HTTP, with no browser. Sending, deleting, billing and access changes wait for your approval on screen, and the model has no way to approve them.
 
@@ -74,7 +87,7 @@ An action is marked **verified** only when a fresh agent ran it and a second cal
 | `pnpm coverage` | Compares the catalog with Brevo's help center |
 | `pnpm catalog:export` | Writes the local catalog to `catalog/brevo/`, and refuses if it finds a saved secret |
 
-The last five use the keys saved in Vault. `replay` creates test items in your account and lists them at the end.
+The last five use the keys saved in Vault. `replay` creates test items in your account and lists them at the end. With `--clean` it also tests delete actions, only on items it created itself, and removes what is left.
 
 Every agent run is traced in `.data/app.db` (table `traces`) with steps, tokens and cache use. To send traces to LangSmith too, see `.env.example`.
 

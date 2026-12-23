@@ -3,10 +3,10 @@ import { randomUUID } from "node:crypto";
 import { buildUrl, executeAction, type ActionInput } from "../agent/executor.ts";
 import { runAgent } from "../agent/run.ts";
 import type { CatalogAction } from "../catalog/schema.ts";
-import { listActions, upsertActions } from "../catalog/store.ts";
+import { getAction, listActions, upsertActions } from "../catalog/store.ts";
 import { db, now } from "../db.ts";
 import { redactJson } from "../discovery/capture/redact.ts";
-import { DiscoveryGuard } from "../discovery/explorer/guard.ts";
+import { collectionOf, DiscoveryGuard, kindOf } from "../discovery/explorer/guard.ts";
 import { isIdKey, safeExample } from "../discovery/normalize/shape.ts";
 import type { ProductProfile } from "../products/types.ts";
 
@@ -33,22 +33,36 @@ const HARMLESS_REFERENCE = /sender|template|attribute|pipeline|stage|categor|own
 const strings = (value: unknown): string[] =>
   typeof value === "string" ? [value] : value && typeof value === "object" ? Object.values(value).flatMap(strings) : [];
 
-function references(value: unknown, key = ""): string[] {
-  if (Array.isArray(value)) return value.flatMap((item) => references(item, key));
-  if (value && typeof value === "object") return Object.entries(value).flatMap(([k, v]) => references(v, k));
-  return isIdKey(key) && !HARMLESS_REFERENCE.test(key) && value !== null && value !== undefined && value !== "" && value !== 0 ? [String(value)] : [];
+/** Existing records a body points at: IDs, and the emails of people. */
+function references(value: unknown, key = "", parent = ""): { id: string; kind: string }[] {
+  if (Array.isArray(value)) return value.flatMap((item) => references(item, key, parent));
+  if (value && typeof value === "object") return Object.entries(value).flatMap(([k, v]) => references(v, k, key));
+  if (value === null || value === undefined || value === "" || value === 0 || HARMLESS_REFERENCE.test(`${parent} ${key}`)) return [];
+  if (typeof value === "string" && /^[^\s@]+@[^\s@]+$/.test(value)) return [{ id: value, kind: "email" }];
+  return isIdKey(key) ? [{ id: String(value), kind: kindOf(key) || kindOf(parent) }] : [];
 }
+
+/** Each {placeholder} with its value and the collection it belongs to. */
+const pathItems = (action: CatalogAction, input: ActionInput) =>
+  [...action.request.path.matchAll(/([^/{}]+)\/\{([^}]+)\}/g)].map(([, collection, name]) => ({ id: String(input.path?.[name!] ?? ""), kind: collection! }));
+
+export type ReplayOptions = {
+  model?: LanguageModel;
+  fetch?: typeof fetch;
+  /** Also run delete actions, only on items this session created. */
+  clean?: boolean;
+};
 
 /** Runs actions one by one, each with an agent that has never seen the app. */
 export class ReplaySession {
   readonly marker = `agent-test-${randomUUID().slice(0, 6)}`;
   private readonly guard: DiscoveryGuard;
-  private readonly created: { action: string; id: string }[] = [];
+  private readonly created: { action: string; id: string; kind: string; path: Record<string, unknown> }[] = [];
   private count = 0;
   private readonly product: ProductProfile;
-  private readonly options: { model?: LanguageModel; fetch?: typeof fetch };
+  private readonly options: ReplayOptions;
 
-  constructor(product: ProductProfile, options: { model?: LanguageModel; fetch?: typeof fetch } = {}) {
+  constructor(product: ProductProfile, options: ReplayOptions = {}) {
     this.product = product;
     this.options = options;
     this.guard = new DiscoveryGuard(product, this.marker);
@@ -61,14 +75,19 @@ export class ReplaySession {
   /** Only reads, and writes that touch nothing but this session's test items. */
   private refuse = (action: CatalogAction, input: ActionInput): string | null => {
     if (action.risk === "read" && action.request.method === "GET") return null;
+    if (isDelete(action) && this.options.clean) {
+      if (input.body !== undefined || Object.keys(input.query ?? {}).length) return "Delete one test item by its ID, with nothing else.";
+      const other = pathItems(action, input).find((item) => !this.guard.owns(item.id, item.kind));
+      return other ? `${other.id} was not created in this test.` : null;
+    }
     if (action.risk !== "write" && action.risk !== "read") return `${action.risk} actions are not part of this test.`;
     const verdict = this.guard.check({
       method: action.request.method, url: buildUrl(action, input).href, body: JSON.stringify(input.body ?? null),
     });
     if (!verdict.allow) return `${verdict.reason}. Use only names that start with ${this.marker} and items created in this test.`;
     if (verdict.reason === "read-style POST") return null;
-    const foreign = [...Object.values(input.path ?? {}).map(String), ...references(input.body)].find((id) => !this.guard.owns(id));
-    return foreign ? `${foreign} was not created in this test. Create a test item first and use its ID.` : null;
+    const foreign = [...pathItems(action, input), ...references(input.body)].find((item) => !this.guard.owns(item.id, item.kind));
+    return foreign ? `${foreign.id} was not created in this test. Create a test item first and use its ID.` : null;
   };
 
   async replay(action: CatalogAction): Promise<ReplayRecord> {
@@ -78,10 +97,14 @@ export class ReplaySession {
     const base = { actionId: action.id, at: now(), task };
     let tokens = 0;
     let problem = "";
+    const existed = isDelete(action) ? await this.existing(action) : new Set<string>();
     try {
       const run = runAgent({
         product: this.product, threadId, maxSteps: 14, model: this.options.model, fetch: this.options.fetch,
-        messages: [{ role: "user", content: task }], approve: async () => false, guard: this.refuse,
+        messages: [{ role: "user", content: task }],
+        // Only a delete gets a yes, and only after `refuse` checked the item.
+        approve: async ({ actionId }) => actionId === action.id && isDelete(action) && !!this.options.clean,
+        guard: this.refuse,
         abortSignal: AbortSignal.timeout(180_000),
       });
       await run.consumeStream({ onError: (error) => { problem = (error as Error).message ?? String(error); } });
@@ -104,10 +127,11 @@ export class ReplaySession {
     if (!target) return this.save(action, { ...record, note: "The agent did not run it. The account may lack the data it needs." });
     if (!target.ok) return this.save(action, { ...record, status: "failed", note: `${this.product.name} answered ${target.status ?? "nothing"}${reasonOf(target.response)}.` });
 
-    record.check = await this.confirm(action, target, name);
+    record.check = isDelete(action) ? await this.gone(action, target, existed) : await this.confirm(action, target, name);
     return this.save(action, record.check?.confirmed
       ? { ...record, status: "passed", note: action.risk === "read"
           ? "A fresh agent ran it, and a second call outside the agent returned the same fields."
+          : isDelete(action) ? "A fresh agent deleted a test item. A separate read found it before and got a 404 after."
           : "A fresh agent ran it, and a separate read outside the agent found the change." }
       : { ...record, note: "It ran without errors, but no separate read could confirm the effect." });
   }
@@ -118,6 +142,7 @@ export class ReplaySession {
       `Please do this in ${this.product.name}: ${action.title}. Use the catalog action "${action.id}".`,
       action.risk === "read"
         ? "It only reads. If it needs an ID, get one from the account first."
+        : isDelete(action) ? "This is a test. Delete exactly one item from the list below, and nothing else. If none fits, create a test item first. Its name must start with " + name + "."
         : `This is a test, so work only with test items. Give anything you create or rename the name ${name} (emails: ${name}@example.com). If it needs an existing item, use one from the list below or create one first.`,
       items ? `Test items that already exist:\n${items}` : "",
       "Run that action successfully once, then stop.",
@@ -126,11 +151,66 @@ export class ReplaySession {
 
   private learn({ action: id, input, status, response }: Execution): void {
     const action = listActions(this.product.id).find((a) => a.id === id);
-    if (!action || action.request.method !== "POST" || !status) return;
+    if (!action || !status) return;
+    if (action.request.method === "DELETE" && status < 300) return this.forget(action, input);
+    if (action.request.method !== "POST") return;
     const request = { method: "POST", url: buildUrl(action, input).href, body: JSON.stringify(input.body ?? null) };
     this.guard.learn(request, status, response);
     const own = createdId(response);
-    if (own && this.guard.owns(own) && !this.created.some((c) => c.id === own)) this.created.push({ action: id, id: own });
+    const kind = kindOf(collectionOf(action.request.path));
+    if (own && this.guard.owns(own, kind) && !this.created.some((c) => c.id === own && c.kind === kind)) this.created.push({ action: id, id: own, kind, path: input.path ?? {} });
+  }
+
+  private forget(action: CatalogAction, input: ActionInput): void {
+    const item = pathItems(action, input).at(-1);
+    const index = this.created.findIndex((c) => c.id === item?.id && c.kind === kindOf(item.kind));
+    if (index >= 0) this.created.splice(index, 1);
+  }
+
+  /** The read of one item that shares its address with this delete. */
+  private readOf(action: CatalogAction) {
+    return listActions(this.product.id).find((a) => a.request.method === "GET" && a.request.baseUrl === action.request.baseUrl && a.request.path.replace(/\{[^}]+\}/g, "{}") === action.request.path.replace(/\{[^}]+\}/g, "{}"));
+  }
+
+  private inputFor(action: CatalogAction, item: { id: string; path: Record<string, unknown> }): ActionInput {
+    const names = [...action.request.path.matchAll(/\{([^}]+)\}/g)].map((m) => m[1]!);
+    return { path: { ...Object.fromEntries(names.slice(0, -1).map((name) => [name, item.path[name]])), [names.at(-1)!]: item.id } };
+  }
+
+  private async existing(action: CatalogAction): Promise<Set<string>> {
+    const found = new Set<string>();
+    const read = this.readOf(action);
+    const kind = kindOf(action.request.path.split("/").at(-2) ?? "");
+    for (const item of this.created.filter((c) => c.kind === kind)) {
+      if (read && (await this.read(read, this.inputFor(read, item))).ok) found.add(item.id);
+    }
+    return found;
+  }
+
+  private read(action: CatalogAction, input: ActionInput) {
+    return executeAction(action, input, { product: this.product, fetch: this.options.fetch });
+  }
+
+  private async gone(action: CatalogAction, target: Execution, existed: Set<string>): Promise<ReplayRecord["check"]> {
+    const id = pathItems(action, target.input).at(-1)?.id ?? "";
+    const read = this.readOf(action);
+    if (!read || !existed.has(id)) return null;
+    const names = [...read.request.path.matchAll(/\{([^}]+)\}/g)].map((m) => m[1]!);
+    const values = pathItems(action, target.input).map((item) => item.id);
+    const { status } = await this.read(read, { path: Object.fromEntries(names.map((name, i) => [name, values[i]])) });
+    return { action: read.id, status, confirmed: status === 404 };
+  }
+
+  /** Removes what the session created, newest first. Returns what stayed. */
+  async cleanUp() {
+    for (const item of [...this.created].reverse()) {
+      const action = listActions(this.product.id).find((a) => isDelete(a) && kindOf(a.request.path.split("/").at(-2) ?? "") === item.kind && a.request.path.startsWith(`${getAction(item.action)?.request.path}/{`));
+      if (!action || !this.options.clean) continue;
+      const input = this.inputFor(action, item);
+      if (this.refuse(action, input) || !(await this.read(action, input)).ok) continue;
+      this.forget(action, input);
+    }
+    return this.testItems;
   }
 
   /** Reads the effect back in code, so the agent never grades itself. */
@@ -169,6 +249,9 @@ export class ReplaySession {
     return record;
   }
 }
+
+/** Deletes one addressed item. Anything broader is never run here. */
+const isDelete = (a: CatalogAction) => a.risk === "destructive" && a.request.method === "DELETE" && /[^/{}]+\/\{[^}]+\}$/.test(a.request.path);
 
 function history(threadId: string): Execution[] {
   return db()
@@ -213,13 +296,15 @@ function readInput(read: CatalogAction, target: Execution): ActionInput | null {
 }
 
 /** Creates first, then what needs an ID, so later actions have test items. */
-export function replayOrder(actions: CatalogAction[]): CatalogAction[] {
+export function replayOrder(actions: CatalogAction[], clean = false): CatalogAction[] {
   const rank = (a: CatalogAction) => {
     const needsId = a.request.path.includes("{");
+    // Folders go last: deleting one also deletes the lists inside it.
+    if (isDelete(a)) return /folder/.test(a.request.path) ? 5 : 4;
     if (a.risk === "read") return needsId ? 3 : 0;
     return needsId ? 2 : 1;
   };
   return actions
-    .filter((a) => (a.risk === "read" || a.risk === "write") && !a.deprecated)
+    .filter((a) => (a.risk === "read" || a.risk === "write" || (clean && isDelete(a))) && !a.deprecated)
     .sort((a, b) => rank(a) - rank(b));
 }

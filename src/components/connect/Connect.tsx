@@ -54,6 +54,7 @@ export function Connect() {
         <section aria-labelledby="llm">
           <h2 id="llm">Language model</h2>
           <p className="muted">Runs the chat and the discovery. Use a key from Anthropic, OpenAI or Google.</p>
+          <KeyLimits />
           <SecretField
             id="llm"
             label="LLM API key"
@@ -85,7 +86,7 @@ export function Connect() {
           <section aria-labelledby="key">
             <h2 id="key">{state.product.name} API key</h2>
             <p className="muted">
-              Lets the agent run public actions. Create a key under API keys, not SMTP.{" "}
+              Lets the agent run public actions. Create a key under API keys, not SMTP, and choose the shortest expiry, 7 days.{" "}
               <a href={state.product.apiKey.helpUrl} target="_blank" rel="noreferrer">Open {state.product.name} API keys<ExternalLink aria-hidden /></a>
             </p>
             <SecretField id="api-key" label={state.product.apiKey.label} saved={vault.apiKey.saved} savedText={vault.apiKey.meta.account ? `Key saved for ${vault.apiKey.meta.account}` : "Key saved"} onDone={() => mutate()} />
@@ -116,6 +117,21 @@ export function Connect() {
         {startError && <p className="error" role="alert">{startError}</p>}
       </footer>
     </div>
+  );
+}
+
+/** The key stays on this computer, so its own limits are the second lock. */
+function KeyLimits() {
+  return (
+    <details className="limits">
+      <summary>Protect it with a spend limit and an expiry date</summary>
+      <p className="muted">Create a key only for this app and delete it when you finish. If it ever leaks, the limits cap the damage.</p>
+      <ul>
+        <li><a href="https://platform.claude.com/docs/en/manage-claude/api-keys" target="_blank" rel="noreferrer">Anthropic<ExternalLink aria-hidden /></a> Expiry from 3 hours, on the key. Spend limit on a workspace you create for it.</li>
+        <li><a href="https://developers.openai.com/api/docs/guides/spend-limits" target="_blank" rel="noreferrer">OpenAI<ExternalLink aria-hidden /></a> Expiry date and monthly hard limit, both on the key.</li>
+        <li><a href="https://aistudio.google.com/docs/billing" target="_blank" rel="noreferrer">Google<ExternalLink aria-hidden /></a> Monthly spend cap on the project. Keys don’t expire, so delete it afterwards.</li>
+      </ul>
+    </details>
   );
 }
 

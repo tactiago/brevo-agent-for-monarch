@@ -52,6 +52,7 @@ Words: simple, beautiful. Never like: a generic AI site (gradients, glows, spark
 - 2026-12-21 — Foundations approved (`src/app/tokens.css`, `src/app/interaction.css`, board in `design/foundations.html`): quiet greys, solid green only on the main action.
 - 2026-12-21 — Five screens built (`src/components/`, layout in `src/app/app.css`) — approved by Tiago as screens and states. The red solid button appears only when approving a deletion.
 - 2026-12-21 — Catalog filter counts follow the search text — a total next to filtered results was misleading.
+- 2026-12-22 — Vault keeps its key in a local file, no system keychain — Tiago's choice, for a simpler review. The connect screen and README recommend spend limits and expiry dates instead.
 
 ## Open questions
 

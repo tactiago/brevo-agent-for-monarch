@@ -46,7 +46,8 @@ beforeAll(async () => {
         if (req.headers["x-csrf"] !== "csrf-token-987654") return json(403, { error: "csrf" });
         const item = { id: 500 + segments.length, name: JSON.parse(body).name };
         segments.push(item);
-        return json(201, item);
+        // Slow on purpose: the capture must wait for what a click started.
+        return void setTimeout(() => json(201, item), 700);
       }
       if (req.method === "DELETE") return json(200, {});
       res.writeHead(200, { "content-type": "text/html" });

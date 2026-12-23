@@ -18,6 +18,9 @@ export type Exchange = {
 };
 
 const MAX_BODY = 2_000_000;
+/** Calls open for longer than this are polling, and nobody waits for them. */
+const POLLING_MS = 5000;
+const isCall = (request: Request) => ["xhr", "fetch"].includes(request.resourceType());
 
 export class Recorder {
   readonly exchanges: Exchange[] = [];
@@ -25,6 +28,9 @@ export class Recorder {
   trigger: string | null = null;
   onBlocked: (message: string) => void = () => undefined;
   private pending = new Set<Promise<void>>();
+  /** Calls in progress, with what the explorer was doing when each began. */
+  private readonly open = new Map<Request, { since: number; screen: string; trigger: string | null }>();
+  private lastChange = 0;
   private readonly guard: DiscoveryGuard;
 
   constructor(guard: DiscoveryGuard) {
@@ -33,6 +39,12 @@ export class Recorder {
 
   async attach(context: BrowserContext): Promise<void> {
     await context.route("**/*", (route) => this.intercept(route));
+    context.on("request", (request) => {
+      if (!isCall(request)) return;
+      this.lastChange = Date.now();
+      this.open.set(request, { since: Date.now(), screen: this.screen, trigger: this.trigger });
+    });
+    context.on("requestfailed", (request) => this.close(request));
     context.on("requestfinished", (request) => {
       const job = this.record(request).catch(() => undefined);
       this.pending.add(job);
@@ -40,8 +52,22 @@ export class Recorder {
     });
   }
 
-  async settle(): Promise<void> {
+  /**
+   * Waits until the page has made no calls for `quietMs`, then for the capture.
+   * Playwright's "networkidle" can't do this: once a page was idle, it returns
+   * at once, and calls started by a click would be missed.
+   */
+  async settle(quietMs = 300): Promise<void> {
+    const from = Date.now();
+    const busy = () => [...this.open.values()].some(({ since }) => Date.now() - since < POLLING_MS);
+    while (Date.now() - from < POLLING_MS && (busy() || Date.now() - Math.max(from, this.lastChange) < quietMs)) {
+      await new Promise((done) => setTimeout(done, 50));
+    }
     await Promise.all([...this.pending]);
+  }
+
+  private close(request: Request): void {
+    if (this.open.delete(request)) this.lastChange = Date.now();
   }
 
   private async intercept(route: Route): Promise<void> {
@@ -70,9 +96,9 @@ export class Recorder {
   }
 
   private async record(request: Request): Promise<void> {
-    if (!["xhr", "fetch"].includes(request.resourceType())) return;
-    // Read before awaiting: by the time the body arrives the screen may differ.
-    const { screen, trigger } = this;
+    if (!isCall(request)) return;
+    const { screen, trigger } = this.open.get(request) ?? this;
+    this.close(request);
     const target = { method: request.method(), url: request.url(), body: request.postData() };
     if (!this.guard.check(target).record) return;
     if (/"?(password|otp|passwd)"?\s*[:=]/i.test(target.body ?? "")) return;
