@@ -15,6 +15,8 @@ export type RunStatus = "running" | "completed" | "stopped" | "failed";
 export class DiscoveryRun {
   readonly id = randomUUID();
   readonly controller = new AbortController();
+  /** Unlike a stop, throws away what was found instead of saving it. */
+  readonly discard = new AbortController();
   readonly stats: RunStats = { publicActions: 0, privateActions: 0, screens: 0, blocked: 0, tokens: 0 };
 
   constructor(product: string) {

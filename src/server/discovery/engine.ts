@@ -15,7 +15,7 @@ import { closeOrphanRuns, DiscoveryRun } from "./runs.ts";
 import { isSpendLimit, SPEND_LIMIT_MESSAGE } from "../../lib/llm-errors.ts";
 import { launchBrowser, openSignedIn, saveSession } from "./session.ts";
 
-const active = globalThis as unknown as { __discovery?: DiscoveryRun | null };
+const active = globalThis as unknown as { __discovery?: DiscoveryRun | null; __discoveryEnd?: Promise<void> };
 
 export class BusyError extends Error {}
 
@@ -23,6 +23,13 @@ export function stopDiscovery(id: string): boolean {
   if (active.__discovery?.id !== id) return false;
   active.__discovery.controller.abort();
   return true;
+}
+
+/** Ends the current run without saving what it found, and waits until it is over. */
+export async function discardDiscovery(): Promise<void> {
+  active.__discovery?.discard.abort();
+  active.__discovery?.controller.abort();
+  await active.__discoveryEnd;
 }
 
 /** After a restart nothing is running, whatever the database says. */
@@ -37,7 +44,7 @@ export function startDiscovery(
   closeDeadRuns();
   const run = new DiscoveryRun(product.id);
   active.__discovery = run;
-  void work(run, product, options)
+  active.__discoveryEnd = work(run, product, options)
     .catch((error: Error) => {
       const message = friendly(error);
       run.event("error", message);
@@ -64,13 +71,14 @@ async function work(
 ): Promise<void> {
   if (product.openApiUrl) run.event("phase", "Reading the official API documentation");
   if (product.openApiUrl) try {
-    run.stats.publicActions = await discoverPublic(product);
+    run.stats.publicActions = await discoverPublic(product, run.discard.signal);
     run.event("action", `${run.stats.publicActions} public actions in the catalog`, { found: run.stats.publicActions });
   } catch (error) {
     run.stats.publicActions = listActions(product.id).filter((a) => a.visibility === "public").length;
     run.event("note", `Kept the saved public actions: ${(error as Error).message.slice(0, 160)}`);
   }
 
+  run.discard.signal.throwIfAborted();
   const raw = readSecret("product_session");
   if (options.scope === "public" || !raw) {
     if (!raw && options.scope !== "public") {
@@ -84,11 +92,13 @@ async function work(
   run.event("phase", `Exploring ${product.name} while signed in`);
   // Visible by default: Brevo dropped a signed-in session opened in a background browser.
   const browser = await launchBrowser(options.headless ?? false);
+  run.discard.signal.addEventListener("abort", () => void browser.close().catch(() => undefined), { once: true });
   let exchanges: Exchange[] = [];
   let stopReason = "";
   try {
     const context = await openSignedIn(browser, session);
     ({ exchanges, stopReason } = await explore({ context, product, model, run, limits: options.limits }));
+    run.discard.signal.throwIfAborted();
     // Products renew cookies as people browse, so the older copy could stop working.
     if (!/session expired/.test(stopReason) && readSecret("product_session") === raw) await saveSession(context, product, session.headers, session.browser);
   } finally {
@@ -107,7 +117,9 @@ async function work(
     model,
     similarPublic: (text) => searchActions(text, { product: product.id, visibility: "public", limit: 5 }),
     onUsage: (tokens) => { run.stats.tokens += tokens; },
+    abortSignal: run.discard.signal,
   });
+  run.discard.signal.throwIfAborted();
   const merged = mergeWithKnown(found);
   upsertActions(merged);
   run.stats.privateActions = merged.length;
@@ -150,9 +162,9 @@ export function mergeWithKnown(found: ReturnType<typeof listActions>): ReturnTyp
   }));
 }
 
-async function discoverPublic(product: ProductProfile): Promise<number> {
+async function discoverPublic(product: ProductProfile, discard: AbortSignal): Promise<number> {
   if (!product.openApiUrl) throw new Error("This product has no known OpenAPI document.");
-  const response = await fetch(product.openApiUrl, { signal: AbortSignal.timeout(60_000) });
+  const response = await fetch(product.openApiUrl, { signal: AbortSignal.any([discard, AbortSignal.timeout(60_000)]) });
   if (!response.ok) throw new Error(`The API document answered ${response.status}.`);
   const imported = importOpenApi(parse(await response.text()), { product: product.id, sourceUrl: product.openApiUrl });
   linkDependencies(imported);

@@ -1,4 +1,4 @@
-import { chmodSync, mkdirSync } from "node:fs";
+import { chmodSync, mkdirSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 
@@ -53,7 +53,7 @@ CREATE TABLE IF NOT EXISTS traces (
 `;
 
 // Survives Next.js hot reloads, which re-evaluate modules.
-const store = globalThis as unknown as { __brevoDb?: DatabaseSync };
+const store = globalThis as unknown as { __brevoDb?: DatabaseSync; __brevoWipes?: number };
 
 export function db(): DatabaseSync {
   if (!store.__brevoDb) {
@@ -70,6 +70,26 @@ export function db(): DatabaseSync {
 export function closeDb(): void {
   store.__brevoDb?.close();
   store.__brevoDb = undefined;
+}
+
+/** Changes when everything is erased, so work that began before does not save its result. */
+export const dataVersion = () => store.__brevoWipes ?? 0;
+
+/** Empties every table, scrubs the file and drops the key that unlocked the vault. */
+export function wipeData(): void {
+  const database = db();
+  const tables = database.prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'").all();
+  database.exec("PRAGMA secure_delete = ON; BEGIN IMMEDIATE");
+  try {
+    for (const { name } of tables) database.exec(`DELETE FROM "${String(name)}"`);
+    database.exec("COMMIT");
+  } catch (error) {
+    database.exec("ROLLBACK");
+    throw error;
+  }
+  store.__brevoWipes = dataVersion() + 1;
+  rmSync(join(dataDir(), "master.key"), { force: true });
+  database.exec("VACUUM; PRAGMA wal_checkpoint(TRUNCATE);");
 }
 
 export const now = () => new Date().toISOString();

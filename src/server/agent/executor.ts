@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { CatalogAction } from "../catalog/schema.ts";
-import { db, now } from "../db.ts";
+import { dataVersion, db, now } from "../db.ts";
 import { redactSecretsOnly } from "../discovery/capture/redact.ts";
 import type { ProductProfile } from "../products/types.ts";
 import { deleteSecret, readSecret } from "../vault/vault.ts";
@@ -213,6 +213,7 @@ export async function executeAction(
   const session = action.access === "session" ? readSecret("product_session") : null;
   const executionId = randomUUID();
   const started = Date.now();
+  const version = dataVersion();
   let status: number | null = null;
   let data: unknown = null;
   let error: string | undefined;
@@ -256,6 +257,7 @@ export async function executeAction(
     data: shrink(redactSecretsOnly(data)),
     ...(error ? { error } : {}),
   };
+  if (version !== dataVersion()) return result;
   db()
     .prepare(
       `INSERT INTO executions(id, thread_id, action_id, request, status, ok, response, duration_ms, at)

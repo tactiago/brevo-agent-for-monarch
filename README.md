@@ -25,7 +25,7 @@ Then start a new chat and try:
 
 > Create a contact for Eduardo (eduardo@example.com) and add him to the Newsletter list.
 
-Keys and the session are encrypted in `.data/`, which Git ignores. They are only used by the local server. The model never receives them. To remove everything, stop the app and delete `.data/`.
+Keys and the session are encrypted in `.data/`, which Git ignores. They are only used by the local server. The model never receives them. To remove everything and see the first setup step again, open Vault and choose "Start over". It does not change your Brevo account or cancel your keys, so delete those in Brevo and at your model provider when you finish.
 
 ### Limit your keys
 

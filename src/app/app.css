@@ -101,6 +101,10 @@ select.field { background-color: var(--color-surface); color: var(--color-text);
 .found small { color: var(--color-text-muted); font-size: inherit; }
 .connect-end { display: grid; justify-items: start; gap: var(--space-3); padding-top: var(--space-6); border-top: 1px solid var(--color-divider); }
 .connect-end p { font-size: var(--text-small); line-height: var(--leading-small); }
+.start-over { margin-top: var(--space-6); padding-top: var(--space-6); border-top: 1px solid var(--color-divider); }
+.start-over > p { text-wrap: pretty; margin: var(--space-1) 0 var(--space-4); font-size: var(--text-small); line-height: 22px; max-width: 64ch; }
+.erase > div:not(.actions) { display: grid; gap: var(--space-3); max-width: 64ch; }
+.erase ul { display: grid; gap: var(--space-1); padding-left: var(--space-5); list-style: disc; }
 
 /* Setup */
 .setup { min-height: 100dvh; padding: var(--space-6) var(--space-5) var(--space-12); }

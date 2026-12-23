@@ -62,3 +62,16 @@ export const useCatalog = () => useSWR<{ actions: ActionSummary[] }>("/catalog",
 /** Documentation often carries markup that only makes sense on its own site. */
 export const plain = (text: string) =>
   text.replace(/<[^>]+>/g, " ").replace(/[*_`#]+/g, "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/\s+/g, " ").trim();
+
+const ERASED = "brevo-agent-erased";
+/** Tells the other open tabs, which would still show erased chats. */
+export function announceErased(): void {
+  const channel = new BroadcastChannel(ERASED);
+  channel.postMessage(null);
+  channel.close();
+}
+export function onErased(work: () => void): () => void {
+  const channel = new BroadcastChannel(ERASED);
+  channel.onmessage = work;
+  return () => channel.close();
+}
