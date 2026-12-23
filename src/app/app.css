@@ -81,6 +81,11 @@ select.field { background-color: var(--color-surface); color: var(--color-text);
 .page-head-split { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-4); }
 .page-head-split > :first-child { flex: 1 1 320px; }
 
+/* Architecture */
+.architecture { display: flex; flex-direction: column; height: 100%; }
+.architecture header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-3) var(--space-6); padding: var(--space-6) var(--space-8) var(--space-4); border-bottom: 1px solid var(--color-divider); }
+.architecture iframe { flex: 1; min-height: 0; width: 100%; border: 0; background: var(--color-bg); }
+
 /* Connect */
 .connect section { padding: var(--space-6) 0; border-top: 1px solid var(--color-divider); }
 .connect section > p { margin: var(--space-1) 0 var(--space-4); font-size: var(--text-small); line-height: 22px; max-width: 64ch; }
@@ -258,6 +263,7 @@ button.step:hover { color: var(--color-text); }
   .sidebar .row { min-height: 44px; } .thread > .row { padding-right: 40px; } .thread-menu { top: 6px; }
   .page, .messages { padding-left: var(--space-5); padding-right: var(--space-5); } .page { padding-top: var(--space-8); } .messages { padding-top: var(--space-6); }
   .dock { padding-left: var(--space-3); padding-right: var(--space-3); } .welcome { padding: var(--space-6) var(--space-5); }
+  .architecture header { padding: var(--space-4) var(--space-5); }
   .inline-form { flex-wrap: wrap; } .inline-form .field { flex-basis: 100%; }
   .field, .composer textarea { font-size: 16px; }
   .group a { display: grid; gap: var(--space-2); } .group-text small { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; } .group .badges { flex-wrap: wrap; }

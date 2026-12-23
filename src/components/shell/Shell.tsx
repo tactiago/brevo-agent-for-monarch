@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen, KeyRound, Menu, MessageSquare, MoreHorizontal, Pencil, Radar, SquarePen, Trash2, X } from "lucide-react";
+import { BookOpen, KeyRound, Menu, MessageSquare, MoreHorizontal, Pencil, Radar, SquarePen, Trash2, Workflow, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -76,6 +76,13 @@ function Sidebar({ open }: { open: boolean }) {
         <span>
           <b>Vault</b>
           <small>Your keys and sign-in</small>
+        </span>
+      </Link>
+      <Link className="sidebar-link" href="/architecture" aria-current={path === "/architecture" ? "page" : undefined}>
+        <Workflow aria-hidden />
+        <span>
+          <b>Architecture</b>
+          <small>How the agent works</small>
         </span>
       </Link>
     </aside>

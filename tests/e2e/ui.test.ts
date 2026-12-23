@@ -119,6 +119,15 @@ it("searches the catalog and opens an action by keyboard", async () => {
   await page.getByRole("heading", { level: 1, name: "Delete a list" }).waitFor();
 }, 30_000);
 
+it("opens the architecture from the sidebar with its diagrams live", async () => {
+  await page.goto(`${app.url}/catalog`);
+  await page.getByRole("link", { name: /^Architecture/ }).click();
+  await page.waitForURL("**/architecture");
+  await page.frameLocator('iframe[title="How one agent turn runs"]').locator('html[data-motion="live"]').waitFor({ state: "attached" });
+  await page.getByRole("button", { name: "System" }).click();
+  await page.frameLocator('iframe[title="System architecture"]').locator('html[data-motion="live"]').waitFor({ state: "attached" });
+}, 30_000);
+
 it("starts over from Vault, in every open tab, only after a clear yes", async () => {
   // Setup needs a key Brevo accepts, so this one goes straight into the vault.
   process.env.BREVO_AGENT_DATA_DIR = app.dataDir;
