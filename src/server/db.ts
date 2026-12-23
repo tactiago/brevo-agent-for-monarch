@@ -43,6 +43,9 @@ CREATE TABLE IF NOT EXISTS executions (
   request TEXT NOT NULL, status INTEGER, ok INTEGER NOT NULL,
   response TEXT, duration_ms INTEGER NOT NULL, at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS replays (
+  action_id TEXT PRIMARY KEY, json TEXT NOT NULL, at TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS traces (
   id TEXT PRIMARY KEY, name TEXT NOT NULL, model TEXT, usage TEXT,
   duration_ms INTEGER, detail TEXT, at TEXT NOT NULL

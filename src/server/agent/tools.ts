@@ -5,7 +5,7 @@ import type { CatalogAction } from "../catalog/schema.ts";
 import { getAction, searchActions } from "../catalog/store.ts";
 import type { ProductProfile } from "../products/types.ts";
 import type { Approver } from "./confirmations.ts";
-import { executeAction, InputError, missingFields } from "./executor.ts";
+import { executeAction, InputError, missingFields, type ActionInput } from "./executor.ts";
 
 const summary = (a: CatalogAction) => ({
   id: a.id,
@@ -42,6 +42,8 @@ export function createTools(context: {
   product: ProductProfile;
   threadId: string;
   approve: Approver;
+  /** Extra rule for unattended runs. A returned text refuses the call. */
+  guard?: (action: CatalogAction, input: ActionInput) => string | null;
   fetch?: typeof fetch;
 }) {
   const find = (id: string) => {
@@ -98,6 +100,8 @@ export function createTools(context: {
         }
         const missing = missingFields(action, input);
         if (missing.length) return { ok: false, error: "Missing required fields:", missing };
+        const refused = context.guard?.(action, input);
+        if (refused) return { ok: false, error: `Refused: ${refused}` };
         const reason = confirmationReason(action, input);
         if (reason) {
           const approved = await context.approve({

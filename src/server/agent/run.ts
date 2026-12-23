@@ -1,10 +1,12 @@
-import { stepCountIs, streamText, type ModelMessage } from "ai";
+import { stepCountIs, streamText, type LanguageModel, type ModelMessage } from "ai";
 import { randomUUID } from "node:crypto";
 import { db, getSetting, now } from "../db.ts";
 import { createModel, type Provider } from "../llm/providers.ts";
 import type { ProductProfile } from "../products/types.ts";
 import { readSecret, secretStatus } from "../vault/vault.ts";
+import type { CatalogAction } from "../catalog/schema.ts";
 import type { Approver } from "./confirmations.ts";
+import type { ActionInput } from "./executor.ts";
 import { createTools } from "./tools.ts";
 
 export class SetupError extends Error {}
@@ -46,12 +48,15 @@ export function runAgent(options: {
   abortSignal?: AbortSignal;
   maxSteps?: number;
   fetch?: typeof fetch;
+  guard?: (action: CatalogAction, input: ActionInput) => string | null;
+  model?: LanguageModel;
 }) {
-  const { provider, model, apiKey } = currentModel();
+  const configured = options.model ? null : currentModel();
+  const model = configured?.model ?? "custom";
   const started = Date.now();
   const cache = { anthropic: { cacheControl: { type: "ephemeral" as const } } };
   return streamText({
-    model: createModel(provider, model, apiKey),
+    model: options.model ?? createModel(configured!.provider, model, configured!.apiKey),
     // Tools render before the system prompt, so this breakpoint covers both.
     system: { role: "system", content: systemPrompt(options.product), providerOptions: cache },
     messages: options.messages,

@@ -13,8 +13,10 @@
     "start": "COPILOTKIT_TELEMETRY_DISABLED=true NEXT_TELEMETRY_DISABLED=1 next start -H 127.0.0.1",
     "typecheck": "tsc --noEmit",
     "test": "vitest run tests/unit tests/integration",
-    "spike:browser": "tsx scripts/spike/browser.ts",
-    "spike:replay": "tsx scripts/spike/replay.ts",
+    "catalog:public": "tsx scripts/verify-public-import.ts",
+    "discover": "tsx scripts/discover.ts",
+    "replay": "tsx scripts/replay.ts",
+    "catalog:export": "tsx scripts/export-catalog.ts",
     "test:e2e": "pnpm build && vitest run tests/e2e"
   },
   "dependencies": {

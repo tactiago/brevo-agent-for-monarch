@@ -76,7 +76,7 @@ export class DiscoveryGuard {
    */
   private touchesOnlyTestItems(url: URL, payload: unknown): boolean {
     const ids = Object.values(templatePath(url.pathname).params);
-    if (ids.length) return ids.every((id) => this.owned.has(id));
+    if (ids.length) return ids.every((id) => this.owns(id));
     const own = (payload as { id?: unknown } | null)?.id;
     if (own !== undefined && own !== null && own !== "" && own !== 0) return this.owned.has(String(own));
     return JSON.stringify(payload ?? "").includes(this.marker);
@@ -104,7 +104,8 @@ export class DiscoveryGuard {
     visit(responseBody, 0);
   }
 
+  /** Created by this run, or named after it, like a test contact's email. */
   owns(id: string): boolean {
-    return this.owned.has(id);
+    return this.owned.has(id) || id.includes(this.marker);
   }
 }
