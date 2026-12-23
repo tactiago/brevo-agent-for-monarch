@@ -4,7 +4,7 @@ import { afterAll, beforeAll, expect, it } from "vitest";
 import { startApp } from "./app.ts";
 import { startFakeAnthropic } from "./fake-anthropic.ts";
 
-const KEY = "sk-ant-e2e-secret-value";
+const KEY = `sk-ant-e2e-secret-value-${"x".repeat(40)}`;
 const DELETE = "contacts.delete_list";
 let fake: Awaited<ReturnType<typeof startFakeAnthropic>>;
 let app: Awaited<ReturnType<typeof startApp>>;
@@ -30,20 +30,29 @@ beforeAll(async () => {
 }, 60_000);
 afterAll(async () => { await browser?.close(); app?.close(); fake?.close(); });
 
+/** Straight to a chat: the setup also asks for a real Brevo key, which tests do not have. */
+const openChat = async () => {
+  const { id } = await (await fetch(`${app.url}/api/threads`, { method: "POST" })).json() as { id: string };
+  await page.goto(`${app.url}/chat/${id}`);
+};
 const ask = async (text: string) => {
-  await page.goto(app.url);
+  await openChat();
   await page.getByRole("textbox").fill(text);
   await page.keyboard.press("Enter");
 };
 
-it("starts in the vault, explains a bad key and saves a good one without exposing it", async () => {
+it("starts with one question at a time, explains a bad key and saves a good one on its own without exposing it", async () => {
   await page.goto(app.url);
-  await page.waitForURL("**/connect");
+  await page.waitForURL("**/start?step=model");
+  await page.getByText("Step 1 of 4").waitFor();
   await page.getByLabel("LLM API key").fill("sk-ant-wrong");
   await page.keyboard.press("Enter");
   await page.getByText("Anthropic rejected this key").waitFor();
   await page.getByLabel("LLM API key").fill(KEY);
-  await page.keyboard.press("Enter");
+  await page.getByText("Step 2 of 4").waitFor();
+  await page.goto(`${app.url}/start?step=ready`);
+  await page.getByText("Step 2 of 4").waitFor();
+  await page.getByRole("button", { name: "Back" }).click();
   await page.getByText("Anthropic key saved").waitFor();
   expect(await (await fetch(`${app.url}/api/state`)).text()).not.toContain(KEY);
   expect(await page.content()).not.toContain(KEY);
@@ -80,7 +89,7 @@ it("continues a conversation that has tool calls in it", async () => {
 }, 30_000);
 
 it("starts the next message empty after sending a ready-made idea", async () => {
-  await page.goto(app.url);
+  await openChat();
   await page.getByRole("button", { name: "Show my contact lists" }).click();
   await page.waitForFunction(() => document.querySelector("textarea")?.value.startsWith("Show my contact lists"));
   await page.keyboard.press("Enter");

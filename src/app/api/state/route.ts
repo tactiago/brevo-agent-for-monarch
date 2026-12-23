@@ -4,7 +4,7 @@ import { closeDeadRuns } from "@/server/discovery/engine.ts";
 import { signInState } from "@/server/discovery/sign-in.ts";
 import { latestRun } from "@/server/discovery/runs.ts";
 import { handle } from "@/server/http/respond.ts";
-import { currentProduct } from "@/server/products/index.ts";
+import { currentProduct, productAddress } from "@/server/products/index.ts";
 import { secretStatus } from "@/server/vault/vault.ts";
 
 export const dynamic = "force-dynamic";
@@ -19,7 +19,8 @@ export const GET = handle(() => {
       id: product.id,
       name: product.name,
       appUrl: product.appUrl,
-      apiKey: product.apiKey && { label: product.apiKey.label, helpUrl: product.apiKey.helpUrl },
+      ...productAddress(),
+      apiKey: product.apiKey && { label: product.apiKey.label, helpUrl: product.apiKey.helpUrl, completePattern: product.apiKey.completePattern.source, help: product.apiKey.help },
     },
     vault: { llm, apiKey: secretStatus("product_api_key"), session: secretStatus("product_session") },
     model: getSetting("model") ?? llm.meta.model ?? null,

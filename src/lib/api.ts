@@ -33,7 +33,7 @@ export type Run = {
 };
 export type RunEvent = { seq: number; kind: RunEventKind; message: string; data: { found?: number } | null; at: string };
 export type AppState = {
-  product: { id: string; name: string; appUrl: string; apiKey: { label: string; helpUrl: string; } | null };
+  product: { id: string; name: string; appUrl: string; address: string; chosen: boolean; apiKey: { label: string; helpUrl: string; completePattern: string; help: string } | null };
   vault: { llm: SecretStatus; apiKey: SecretStatus; session: SecretStatus };
   model: string | null;
   signIn: { status: "idle" | "waiting" | "checking" | "failed" | "done"; error: string | null };

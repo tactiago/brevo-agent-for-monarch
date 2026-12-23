@@ -54,3 +54,7 @@
 .badge-danger { background: var(--color-danger-bg); color: var(--color-danger-text); }
 .badge-info { background: var(--color-info-bg); color: var(--color-info-text); }
 .badge svg { width: 12px; height: 12px; }
+
+/* How far along a short, known number of steps is. Always next to words that say the same. */
+.progress { height: 4px; overflow: hidden; border-radius: var(--radius-full); background: var(--color-fill-1); }
+.progress > i { display: block; height: 100%; border-radius: inherit; background: var(--color-accent-text); transform-origin: left; transition: transform var(--medium) var(--ease); }

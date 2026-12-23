@@ -102,6 +102,26 @@ select.field { background-color: var(--color-surface); color: var(--color-text);
 .connect-end { display: grid; justify-items: start; gap: var(--space-3); padding-top: var(--space-6); border-top: 1px solid var(--color-divider); }
 .connect-end p { font-size: var(--text-small); line-height: var(--leading-small); }
 
+/* Setup */
+.setup { min-height: 100dvh; padding: var(--space-6) var(--space-5) var(--space-12); }
+.setup-head { display: grid; gap: var(--space-3); max-width: 440px; margin: 0 auto; }
+.setup-head > div:first-child { display: flex; justify-content: space-between; font-size: var(--text-small); line-height: var(--leading-small); }
+.setup-head .brand { padding: 0; }
+.setup-body { max-width: 440px; margin: min(12vh, 96px) auto 0; animation: rise var(--medium) var(--ease); }
+.setup-body h1 { outline: none; }
+.setup-body > .muted { margin-top: var(--space-2); text-wrap: pretty; }
+.setup-fields { display: grid; gap: var(--space-3); margin: var(--space-6) 0 var(--space-3); }
+.setup-body > .button { margin-top: var(--space-6); }
+.setup-fields > .button, .setup-fields .inline-form > .button { width: 100%; min-height: 44px; }
+.setup-fields .inline-form { flex-direction: column; gap: var(--space-3); } .setup-fields .inline-form .field { flex: none; }
+.setup-fields .help, .setup-fields .error { min-height: 20px; } .setup-fields form > p { margin-top: var(--space-2); }
+.setup-fields .note { flex-wrap: nowrap; align-items: flex-start; gap: var(--space-3); min-height: 74px; padding: var(--space-4); }
+.setup-fields .note .pulse { flex: none; margin-top: calc((var(--leading-small) - 8px) / 2); }
+.setup-link { width: fit-content; font-size: var(--text-small); line-height: var(--leading-small); }
+.setup .limits { margin: 0; }
+.setup-nav { display: flex; justify-content: space-between; margin: var(--space-6) calc(-1 * var(--space-4)) 0; min-height: 40px; }
+.setup-nav > :only-child:not(:has(svg)) { margin-left: auto; }
+
 /* Chat */
 .chat { display: flex; flex-direction: column; height: 100%; }
 .scroller { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
